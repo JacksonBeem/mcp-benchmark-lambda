@@ -1,0 +1,768 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "id": 1,
+      "slug": "bibliomantic-mcp-server",
+      "display_name": "Bibliomantic",
+      "category": "Divination",
+      "domain": "divination",
+      "tool_count": 4,
+      "repo_url": "https://github.com/d4nshields/bibliomantic-mcp-server",
+      "repo_dir": "bibliomantic-mcp-server",
+      "runtime": "node",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "node servers/bibliomantic-mcp-server/build/index.js",
+        "node servers/bibliomantic-mcp-server/dist/index.js",
+        "python servers/bibliomantic-mcp-server/server.py"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      },
+      "notes": "Command and tool names may require refinement after first clone."
+    },
+    {
+      "id": 2,
+      "slug": "math-mcp",
+      "display_name": "Math MCP",
+      "category": "Mathematics",
+      "domain": "mathematics",
+      "tool_count": 13,
+      "repo_url": "https://github.com/EthanHenrickson/math-mcp",
+      "repo_dir": "math-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/math-mcp/build/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [
+        "add"
+      ],
+      "probe": {
+        "tool_name": "add",
+        "arguments": {
+          "firstNumber": 1,
+          "secondNumber": 2
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "biomcp",
+      "display_name": "BioMCP",
+      "category": "Health / Research",
+      "domain": "health_research",
+      "tool_count": 14,
+      "repo_url": "https://github.com/genomoncology/biomcp",
+      "repo_dir": "biomcp",
+      "runtime": "python",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "biomcp serve",
+        "python -m biomcp",
+        "python servers/biomcp/server.py"
+      ],
+      "build_commands": [
+        "python -m pip install -e ."
+      ],
+      "required_env": [],
+      "expected_tools": [
+        "search_trial",
+        "search_trials"
+      ],
+      "probe": {
+        "tool_name": "search_trial",
+        "arguments": {
+          "query": "cancer immunotherapy"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "slug": "call-for-papers-mcp",
+      "display_name": "Call for Papers",
+      "category": "Research",
+      "domain": "research",
+      "tool_count": 1,
+      "repo_url": "https://github.com/iremert/call-for-papers-mcp",
+      "repo_dir": "call-for-papers-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/call-for-papers-mcp/build/index.js",
+        "node servers/call-for-papers-mcp/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 5,
+      "slug": "car-price-mcp-main",
+      "display_name": "Car Price Evaluator",
+      "category": "Finance",
+      "domain": "finance",
+      "tool_count": 3,
+      "repo_url": "https://github.com/yusaaztrk/car-price-mcp-main",
+      "repo_dir": "car-price-mcp-main",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/car-price-mcp-main/build/index.js",
+        "node servers/car-price-mcp-main/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 6,
+      "slug": "context7",
+      "display_name": "Context7",
+      "category": "Software Dev",
+      "domain": "software_dev",
+      "tool_count": 2,
+      "repo_url": "https://github.com/upstash/context7",
+      "repo_dir": "context7",
+      "runtime": "node",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "node servers/context7/build/index.js",
+        "node servers/context7/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 7,
+      "slug": "dexpaprika-mcp",
+      "display_name": "DEX Paprika",
+      "category": "Finance / Crypto",
+      "domain": "finance_crypto",
+      "tool_count": 11,
+      "repo_url": "https://github.com/coinpaprika/dexpaprika-mcp",
+      "repo_dir": "dexpaprika-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_image",
+      "start_commands": [
+        "node servers/dexpaprika-mcp/build/index.js",
+        "node servers/dexpaprika-mcp/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 8,
+      "slug": "fruityvice-mcp",
+      "display_name": "FruityVice",
+      "category": "Health / Nutrition",
+      "domain": "health_nutrition",
+      "tool_count": 1,
+      "repo_url": "https://github.com/CelalKhalilov/fruityvice-mcp",
+      "repo_dir": "fruityvice-mcp",
+      "runtime": "python",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "python servers/fruityvice-mcp/server.py"
+      ],
+      "build_commands": [
+        "python -m pip install -r requirements.txt"
+      ],
+      "required_env": [],
+      "expected_tools": [
+        "get_fruit_nutrition"
+      ],
+      "probe": {
+        "tool_name": "get_fruit_nutrition",
+        "arguments": {
+          "fruit_name": "banana"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "slug": "game-trends-mcp",
+      "display_name": "Game Trends",
+      "category": "Media & Entertainment",
+      "domain": "media_entertainment",
+      "tool_count": 7,
+      "repo_url": "https://github.com/halismertkir/game-trends-mcp",
+      "repo_dir": "game-trends-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_image",
+      "start_commands": [
+        "node servers/game-trends-mcp/build/index.js",
+        "node servers/game-trends-mcp/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 10,
+      "slug": "mcp-google-map",
+      "display_name": "Google Maps",
+      "category": "Geography & Travel",
+      "domain": "geography_travel",
+      "tool_count": 7,
+      "repo_url": "https://github.com/cablate/mcp-google-map",
+      "repo_dir": "mcp-google-map",
+      "runtime": "node",
+      "deploy_target": "lambda_image",
+      "start_commands": [
+        "node servers/mcp-google-map/build/index.js",
+        "node servers/mcp-google-map/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [
+        "GOOGLE_MAPS_API_KEY"
+      ],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 11,
+      "slug": "hugeicons-mcp-server",
+      "display_name": "Huge Icons",
+      "category": "Software Dev",
+      "domain": "software_dev",
+      "tool_count": 3,
+      "repo_url": "https://github.com/hugeicons/mcp-server",
+      "repo_dir": "hugeicons-mcp-server",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/hugeicons-mcp-server/build/index.js",
+        "node servers/hugeicons-mcp-server/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 12,
+      "slug": "huggingface-mcp-server",
+      "display_name": "Hugging Face",
+      "category": "Research / ML",
+      "domain": "research_ml",
+      "tool_count": 10,
+      "repo_url": "https://github.com/shreyaskarnik/huggingface-mcp-server",
+      "repo_dir": "huggingface-mcp-server",
+      "runtime": "python",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "python servers/huggingface-mcp-server/src/huggingface/server.py"
+      ],
+      "build_commands": [
+        "python -m pip install -r requirements.txt"
+      ],
+      "required_env": [],
+      "expected_tools": [
+        "search-models"
+      ],
+      "probe": {
+        "tool_name": "search-models",
+        "arguments": {
+          "query": "text-generation"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "slug": "mcp-osint-server",
+      "display_name": "OSINT Intelligence",
+      "category": "Social & Intelligence",
+      "domain": "social_intelligence",
+      "tool_count": 7,
+      "repo_url": "https://github.com/himanshusanecha/mcp-osint-server",
+      "repo_dir": "mcp-osint-server",
+      "runtime": "python",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "python servers/mcp-osint-server/server.py",
+        "node servers/mcp-osint-server/build/index.js"
+      ],
+      "build_commands": [
+        "python -m pip install -r requirements.txt"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 14,
+      "slug": "medcalc",
+      "display_name": "Medical Calculator",
+      "category": "Health",
+      "domain": "health",
+      "tool_count": 22,
+      "repo_url": "https://github.com/vitaldb/medcalc",
+      "repo_dir": "medcalc",
+      "runtime": "python",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "python -m medcalc",
+        "python servers/medcalc/server.py"
+      ],
+      "build_commands": [
+        "python -m pip install -e ."
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 15,
+      "slug": "metmuseum-mcp",
+      "display_name": "Metropolitan Museum",
+      "category": "Media & Entertainment",
+      "domain": "media_entertainment",
+      "tool_count": 3,
+      "repo_url": "https://github.com/mikechao/metmuseum-mcp",
+      "repo_dir": "metmuseum-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/metmuseum-mcp/build/index.js",
+        "node servers/metmuseum-mcp/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 16,
+      "slug": "movie-recommender-mcp",
+      "display_name": "Movie Recommender",
+      "category": "Media & Entertainment",
+      "domain": "media_entertainment",
+      "tool_count": 1,
+      "repo_url": "https://github.com/iremert/movie-recommender-mcp",
+      "repo_dir": "movie-recommender-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/movie-recommender-mcp/build/index.js",
+        "node servers/movie-recommender-mcp/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 17,
+      "slug": "mcp-server-nationalparks",
+      "display_name": "National Parks",
+      "category": "Geography & Travel",
+      "domain": "geography_travel",
+      "tool_count": 6,
+      "repo_url": "https://github.com/KyrieTangSheng/mcp-server-nationalparks",
+      "repo_dir": "mcp-server-nationalparks",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/mcp-server-nationalparks/build/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [
+        "NPS_API_KEY"
+      ],
+      "expected_tools": [
+        "findParks"
+      ],
+      "probe": {
+        "tool_name": "findParks",
+        "arguments": {
+          "q": "Yellowstone"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "slug": "openapi-mcp-server",
+      "display_name": "OpenAPI Explorer",
+      "category": "Software Dev",
+      "domain": "software_dev",
+      "tool_count": 2,
+      "repo_url": "https://github.com/janwilmake/openapi-mcp-server",
+      "repo_dir": "openapi-mcp-server",
+      "runtime": "node",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "node servers/openapi-mcp-server/build/index.js",
+        "node servers/openapi-mcp-server/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 19,
+      "slug": "nasa-mcp",
+      "display_name": "NASA Data",
+      "category": "Science",
+      "domain": "science",
+      "tool_count": 21,
+      "repo_url": "https://github.com/AnCode666/nasa-mcp",
+      "repo_dir": "nasa-mcp",
+      "runtime": "python",
+      "deploy_target": "lambda_image",
+      "start_commands": [
+        "python servers/nasa-mcp/run_stdio.py"
+      ],
+      "build_commands": [
+        "python -m pip install -r requirements.txt"
+      ],
+      "required_env": [
+        "NASA_API_KEY"
+      ],
+      "expected_tools": [
+        "get_astronomy_picture_of_day"
+      ],
+      "probe": {
+        "tool_name": "get_astronomy_picture_of_day",
+        "arguments": {}
+      }
+    },
+    {
+      "id": 20,
+      "slug": "mcp-nixos",
+      "display_name": "NixOS",
+      "category": "Software Dev",
+      "domain": "software_dev",
+      "tool_count": 18,
+      "repo_url": "https://github.com/utensils/mcp-nixos",
+      "repo_dir": "mcp-nixos",
+      "runtime": "node",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "node servers/mcp-nixos/build/index.js",
+        "node servers/mcp-nixos/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 21,
+      "slug": "okx-mcp",
+      "display_name": "OKX Exchange",
+      "category": "Finance / Crypto",
+      "domain": "finance_crypto",
+      "tool_count": 2,
+      "repo_url": "https://github.com/esshka/okx-mcp",
+      "repo_dir": "okx-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/okx-mcp/build/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [
+        "get_price"
+      ],
+      "probe": {
+        "tool_name": "get_price",
+        "arguments": {
+          "instrument": "BTC-USDT"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "slug": "paper-search-mcp",
+      "display_name": "Paper Search",
+      "category": "Research",
+      "domain": "research",
+      "tool_count": 19,
+      "repo_url": "https://github.com/openags/paper-search-mcp",
+      "repo_dir": "paper-search-mcp",
+      "runtime": "python",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "python servers/paper-search-mcp/run_stdio.py"
+      ],
+      "build_commands": [
+        "python -m pip install -r requirements.txt"
+      ],
+      "required_env": [],
+      "expected_tools": [
+        "search_papers"
+      ],
+      "probe": {
+        "tool_name": "search_papers",
+        "arguments": {
+          "query": "transformer attention mechanism",
+          "max_results_per_source": 5
+        }
+      }
+    },
+    {
+      "id": 23,
+      "slug": "mcp-reddit",
+      "display_name": "Reddit",
+      "category": "Social & Intelligence",
+      "domain": "social_intelligence",
+      "tool_count": 2,
+      "repo_url": "https://github.com/dumyCq/mcp-reddit",
+      "repo_dir": "mcp-reddit",
+      "runtime": "node",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "node servers/mcp-reddit/build/index.js",
+        "node servers/mcp-reddit/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [
+        "REDDIT_CLIENT_ID",
+        "REDDIT_CLIENT_SECRET"
+      ],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 24,
+      "slug": "scientific_computation_mcp",
+      "display_name": "Scientific Computing",
+      "category": "Science",
+      "domain": "science",
+      "tool_count": 26,
+      "repo_url": "https://github.com/Aman-Amith-Shastry/scientific_computation_mcp",
+      "repo_dir": "scientific_computation_mcp",
+      "runtime": "python",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "python servers/scientific_computation_mcp/server.py"
+      ],
+      "build_commands": [
+        "python -m pip install -r requirements.txt"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 25,
+      "slug": "time-mcp",
+      "display_name": "Time MCP",
+      "category": "Time",
+      "domain": "time",
+      "tool_count": 2,
+      "repo_url": "https://github.com/dumyCq/time-mcp",
+      "repo_dir": "time-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/time-mcp/build/index.js",
+        "node servers/time-mcp/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 26,
+      "slug": "unit-converter-mcp",
+      "display_name": "Unit Converter",
+      "category": "Mathematics",
+      "domain": "mathematics",
+      "tool_count": 16,
+      "repo_url": "https://github.com/zazencodes/unit-converter-mcp",
+      "repo_dir": "unit-converter-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/unit-converter-mcp/build/index.js",
+        "node servers/unit-converter-mcp/dist/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [],
+      "expected_tools": [],
+      "probe": {
+        "tool_name": null,
+        "arguments": {}
+      }
+    },
+    {
+      "id": 27,
+      "slug": "weather_mcp",
+      "display_name": "Weather Data",
+      "category": "Weather",
+      "domain": "weather",
+      "tool_count": 4,
+      "repo_url": "https://github.com/HarunGuclu/weather_mcp",
+      "repo_dir": "weather_mcp",
+      "runtime": "python",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "python servers/weather_mcp/server.py"
+      ],
+      "build_commands": [
+        "python -m pip install -r requirements.txt"
+      ],
+      "required_env": [],
+      "expected_tools": [
+        "get_current_weather_tool",
+        "get_live_temp"
+      ],
+      "probe": {
+        "tool_name": "get_current_weather_tool",
+        "arguments": {
+          "city": "Detroit"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "slug": "wikipedia-mcp",
+      "display_name": "Wikipedia",
+      "category": "Research & Knowledge",
+      "domain": "research_knowledge",
+      "tool_count": 9,
+      "repo_url": "https://github.com/Rudra-ravi/wikipedia-mcp",
+      "repo_dir": "wikipedia-mcp",
+      "runtime": "python",
+      "deploy_target": "ec2",
+      "start_commands": [
+        "python servers/wikipedia-mcp/run_stdio.py"
+      ],
+      "build_commands": [
+        "python -m pip install -r requirements.txt"
+      ],
+      "required_env": [],
+      "expected_tools": [
+        "search_wikipedia",
+        "wikipedia_search_wikipedia"
+      ],
+      "probe": {
+        "tool_name": "search_wikipedia",
+        "arguments": {
+          "query": "machine learning"
+        }
+      }
+    }
+  ]
+}

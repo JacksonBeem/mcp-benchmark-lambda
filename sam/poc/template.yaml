@@ -1,0 +1,137 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: MCP Benchmark PoC - 3 Lambdas (light/medium/heavy)
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Architectures: [arm64]
+    Timeout: 30
+    Handler: wrapper/dist/lambda-handler.handler
+
+Parameters:
+  ColdStartNonce:
+    Type: String
+    Default: "initial"
+    Description: Change this value to force cold starts on all Lambdas
+
+Resources:
+  McpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: prod
+
+  LightFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: mcp-bench-light
+      MemorySize: 256
+      CodeUri: runtime/light
+      Environment:
+        Variables:
+          TIER: light
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "math-mcp:node servers/math-mcp/build/index.js"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /mcp
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /mcp
+            Method: HEAD
+        RootDiscoveryHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /
+            Method: HEAD
+        LightProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /light/{proxy+}
+            Method: POST
+        LightHealth:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /light/health
+            Method: GET
+
+  MediumFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: mcp-bench-medium
+      MemorySize: 512
+      CodeUri: runtime/medium
+      Environment:
+        Variables:
+          TIER: medium
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "mcp-server-nationalparks:node servers/mcp-server-nationalparks/build/index.js,okx-mcp:node servers/okx-mcp/build/index.js"
+      Events:
+        MediumProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /medium/{proxy+}
+            Method: POST
+        MediumMcpHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /medium/mcp
+            Method: HEAD
+        MediumHealth:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /medium/health
+            Method: GET
+
+  HeavyFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: mcp-bench-heavy
+      MemorySize: 1024
+      CodeUri: runtime/heavy
+      Environment:
+        Variables:
+          TIER: heavy
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "math-mcp:node servers/math-mcp/build/index.js"
+      Events:
+        HeavyProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /heavy/{proxy+}
+            Method: POST
+        HeavyMcpHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /heavy/mcp
+            Method: HEAD
+        HeavyHealth:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: /heavy/health
+            Method: GET
+
+Outputs:
+  ApiEndpoint:
+    Value: !Sub "https://${McpApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  LightFunctionArn:
+    Value: !GetAtt LightFunction.Arn
+  MediumFunctionArn:
+    Value: !GetAtt MediumFunction.Arn
+  HeavyFunctionArn:
+    Value: !GetAtt HeavyFunction.Arn

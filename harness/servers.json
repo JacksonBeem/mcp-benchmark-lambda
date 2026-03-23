@@ -1,0 +1,13 @@
+{
+  "wikipedia": {
+    "name": "wikipedia",
+    "endpoint": "https://example.execute-api.us-east-1.amazonaws.com/Prod",
+    "tools": ["get_summary"],
+    "fixtures_key": "wikipedia",
+    "rate_limit": {
+      "inter_call_delay_s": 175,
+      "daily_budget": 100,
+      "strategy": "1 tool only; spread across 2 days"
+    }
+  }
+}

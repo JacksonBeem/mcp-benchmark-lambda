@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+**/node_modules/
+*.tsbuildinfo
+
+# Build and SAM
+.aws-sam/
+**/.aws-sam/
+dist/
+coverage/
+
+# Benchmark outputs
+profiling_data/
+results/
+logs/
+
+# Secrets and envs
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+*.crt
+*.cer
+*.csr
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Legacy runtime bundle folder
+sam/poc/runtime/

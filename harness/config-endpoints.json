@@ -1,0 +1,5 @@
+{
+  "lambda-config-a": {
+    "wikipedia": "https://example.execute-api.us-east-1.amazonaws.com/Prod"
+  }
+}

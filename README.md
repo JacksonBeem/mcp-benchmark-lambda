@@ -1,0 +1,138 @@
+# MCP Benchmark (Prompt 1)
+
+Local foundation for benchmarking MCP servers across infrastructure substrates.
+
+This repository contains:
+- A TypeScript stdio bridge (`wrapper/`) that adapts MCP stdio servers.
+- A Python local harness (`harness/`) that executes tool calls and records JSONL.
+- Deterministic payload fixtures (`fixtures/`).
+- Server installation scripts (`servers/`) for PoC and full sets.
+- AWS deployment assets (`sam/`) for Lambda + EC2.
+- Orchestration utilities (`orchestrator/`) for health checks and cold-start forcing.
+
+## Structure
+
+```text
+mcp-benchmark/
+├── CLAUDE.md
+├── README.md
+├── pyproject.toml
+├── requirements.txt
+├── wrapper/
+├── servers/
+├── harness/
+├── fixtures/
+├── logs/
+└── results/
+```
+
+## Quick Start
+
+1. Install Python dependencies:
+```bash
+python -m pip install -r requirements.txt
+```
+
+2. Install wrapper dependencies:
+```bash
+cd wrapper
+npm install
+npm run build
+```
+
+3. Clone/build PoC servers:
+```bash
+cd ../servers
+bash install-poc.sh
+```
+
+4. Run TypeScript tests:
+```bash
+cd ../wrapper
+npx vitest run
+```
+
+5. Validate locally:
+```bash
+cd ..
+python -m harness.cli validate
+```
+
+6. Run baseline:
+```bash
+python -m harness.cli baseline --iterations 5
+```
+
+7. Audit all registered MCP servers (compatibility matrix):
+```bash
+python -m harness.cli compatibility-audit
+```
+
+This reads `servers/registry.yaml` and writes:
+- `results/compatibility_matrix.json` (machine-readable matrix)
+- `logs/local/compatibility/*.jsonl` (one probe log per server)
+
+## Prompt 2 Commands
+
+Build PoC deployment artifacts:
+
+```bash
+bash sam/poc/buildspec.sh
+```
+
+This script now stages runtime-only Lambda payloads under `sam/poc/runtime/`
+to avoid packaging the entire repository (which exceeds Lambda zip size limits).
+Run `bash sam/poc/buildspec.sh` before `sam deploy`.
+
+If `bash` cannot find `sam` on Windows, run this from PowerShell instead:
+
+```powershell
+sam build --template-file sam/poc/template.yaml --use-container
+```
+
+Deploy PoC stack:
+
+```bash
+cd sam/poc
+sam deploy --guided
+```
+
+Provision EC2 benchmark target:
+
+```bash
+python sam/ec2/provision.py --config-name G_micro --repo-url <repo-url> --key-name <keypair> --harness-ip <your-ip>
+```
+
+Run deployment health checks:
+
+```bash
+python orchestrator/health_check.py --lambda-endpoint <api-url> --ec2-endpoint <ec2-url>
+```
+
+## Prompt 3 Commands
+
+Generate all benchmark fixtures:
+
+```bash
+python fixtures/generator.py
+```
+
+Run full orchestrator:
+
+```bash
+python orchestrator/run_all.py --lambda-endpoint <api-url> --ec2-endpoint <ec2-url>
+```
+
+Generate analysis report from raw data:
+
+```bash
+python -c "from pathlib import Path; from analysis.report import generate_report; print(generate_report(Path('results/raw')))"
+```
+
+## Contracts
+
+The following are contract artifacts for Prompts 2 and 3:
+- `wrapper/src/stdio-bridge.ts`
+- `harness/models.py`
+- `harness/recorder.py`
+- `fixtures/tool_payloads.py`

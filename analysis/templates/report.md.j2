@@ -1,0 +1,52 @@
+# MCP Infrastructure Benchmark Report
+
+## 1. Executive Summary
+{{ executive_summary }}
+
+## 2. Methodology
+This benchmark follows the phased experiment design from the MCP infrastructure comparison methodology:
+- Phase 0: local validation and wrapper-baseline checks
+- Phase 1: deployment preparation for Lambda and EC2
+- Phase 2: readiness and pilot tier validation
+- Phase 3: full scenario execution (sequential, parallel, burst, ramp)
+- Phase 4: analysis, visualization, and decision support
+
+## 3. Tier Validation
+{{ tier_validation_table }}
+
+## 4. Sequential Latency Results
+{{ warm_metrics_table }}
+
+## 5. Cold Start Analysis
+{{ cold_metrics_table }}
+
+## 6. Concurrency Scaling
+Latency-vs-concurrency charts:
+{% for path in chart_paths if "latency_vs_concurrency" in path %}
+- `{{ path }}`
+{% endfor %}
+
+## 7. Throughput Ceiling
+{{ throughput_table }}
+
+## 8. Cost Crossover Analysis
+{{ crossover_table }}
+
+## 9. Decision Framework
+- Favor Lambda for low-to-moderate request volumes where operational simplicity and burst elasticity matter.
+- Favor EC2 when sustained request volume is above crossover thresholds or when predictable long-lived process reuse is required.
+- Re-evaluate per tier after empirical reclassification to avoid overgeneralizing from hypothesis tiers.
+
+## 10. Threats to Validity
+{% for threat in threats_to_validity %}
+- {{ threat }}
+{% endfor %}
+
+## 11. Appendix
+### Error Metrics
+{{ error_metrics_table }}
+
+### Chart Gallery
+{% for path in chart_paths %}
+- `{{ path }}`
+{% endfor %}

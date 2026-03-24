@@ -10,12 +10,11 @@
       "tool_count": 4,
       "repo_url": "https://github.com/d4nshields/bibliomantic-mcp-server",
       "repo_dir": "bibliomantic-mcp-server",
-      "runtime": "node",
-      "deploy_target": "ec2",
+      "runtime": "python",
+      "deploy_target": "lambda_zip",
       "start_commands": [
-        "node servers/bibliomantic-mcp-server/build/index.js",
-        "node servers/bibliomantic-mcp-server/dist/index.js",
-        "python servers/bibliomantic-mcp-server/server.py"
+        "python servers/bibliomantic-mcp-server/bibliomantic_server.py",
+        "python servers/bibliomantic-mcp-server/enhanced_bibliomantic_server.py"
       ],
       "build_commands": [
         "npm install",
@@ -69,8 +68,9 @@
       "repo_url": "https://github.com/genomoncology/biomcp",
       "repo_dir": "biomcp",
       "runtime": "python",
-      "deploy_target": "ec2",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "wsl /bin/bash -lc biomcp\\ serve",
         "biomcp serve",
         "python -m biomcp",
         "python servers/biomcp/server.py"
@@ -88,7 +88,8 @@
         "arguments": {
           "query": "cancer immunotherapy"
         }
-      }
+      },
+      "notes": "Uses WSL fallback launch on Windows; native Windows build requires Rust/Cargo toolchain."
     },
     {
       "id": 4,
@@ -99,11 +100,10 @@
       "tool_count": 1,
       "repo_url": "https://github.com/iremert/call-for-papers-mcp",
       "repo_dir": "call-for-papers-mcp",
-      "runtime": "node",
+      "runtime": "python",
       "deploy_target": "lambda_zip",
       "start_commands": [
-        "node servers/call-for-papers-mcp/build/index.js",
-        "node servers/call-for-papers-mcp/dist/index.js"
+        "python servers/call-for-papers-mcp/call-for-papers-mcp-main/server.py"
       ],
       "build_commands": [
         "npm install",
@@ -125,11 +125,10 @@
       "tool_count": 3,
       "repo_url": "https://github.com/yusaaztrk/car-price-mcp-main",
       "repo_dir": "car-price-mcp-main",
-      "runtime": "node",
+      "runtime": "python",
       "deploy_target": "lambda_zip",
       "start_commands": [
-        "node servers/car-price-mcp-main/build/index.js",
-        "node servers/car-price-mcp-main/dist/index.js"
+        "python servers/car-price-mcp-main/server.py"
       ],
       "build_commands": [
         "npm install",
@@ -152,14 +151,14 @@
       "repo_url": "https://github.com/upstash/context7",
       "repo_dir": "context7",
       "runtime": "node",
-      "deploy_target": "ec2",
+      "deploy_target": "lambda_zip",
       "start_commands": [
-        "node servers/context7/build/index.js",
-        "node servers/context7/dist/index.js"
+        "node servers/context7/packages/mcp/dist/index.js",
+        "node servers/context7/packages/mcp/dist/index.js --transport stdio"
       ],
       "build_commands": [
-        "npm install",
-        "npm run build"
+        "npx pnpm install",
+        "npx pnpm --filter @upstash/context7-mcp exec tsc"
       ],
       "required_env": [],
       "expected_tools": [],
@@ -180,8 +179,8 @@
       "runtime": "node",
       "deploy_target": "lambda_image",
       "start_commands": [
-        "node servers/dexpaprika-mcp/build/index.js",
-        "node servers/dexpaprika-mcp/dist/index.js"
+        "node servers/dexpaprika-mcp/dist/index.js",
+        "node servers/dexpaprika-mcp/build/index.js"
       ],
       "build_commands": [
         "npm install",
@@ -231,11 +230,11 @@
       "tool_count": 7,
       "repo_url": "https://github.com/halismertkir/game-trends-mcp",
       "repo_dir": "game-trends-mcp",
-      "runtime": "node",
+      "runtime": "python",
       "deploy_target": "lambda_image",
       "start_commands": [
-        "node servers/game-trends-mcp/build/index.js",
-        "node servers/game-trends-mcp/dist/index.js"
+        "python servers/src/entrypoints/game_trends_stdio.py",
+        "python servers/game-trends-mcp/server.py"
       ],
       "build_commands": [
         "npm install",
@@ -260,7 +259,7 @@
       "runtime": "node",
       "deploy_target": "lambda_image",
       "start_commands": [
-        "node servers/mcp-google-map/build/index.js",
+        "node servers/mcp-google-map/dist/cli.js --stdio",
         "node servers/mcp-google-map/dist/index.js"
       ],
       "build_commands": [
@@ -342,8 +341,8 @@
       "runtime": "python",
       "deploy_target": "ec2",
       "start_commands": [
-        "python servers/mcp-osint-server/server.py",
-        "node servers/mcp-osint-server/build/index.js"
+        "python servers/mcp-osint-server/mcp_osint_server/mcp_osint_server/main.py",
+        "python servers/mcp-osint-server/server.py"
       ],
       "build_commands": [
         "python -m pip install -r requirements.txt"
@@ -367,8 +366,8 @@
       "runtime": "python",
       "deploy_target": "ec2",
       "start_commands": [
-        "python -m medcalc",
-        "python servers/medcalc/server.py"
+        "python servers/medcalc/medcalc/__main__.py",
+        "python -m medcalc"
       ],
       "build_commands": [
         "python -m pip install -e ."
@@ -392,8 +391,8 @@
       "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
-        "node servers/metmuseum-mcp/build/index.js",
-        "node servers/metmuseum-mcp/dist/index.js"
+        "node servers/metmuseum-mcp/dist/index.js",
+        "node servers/metmuseum-mcp/build/index.js"
       ],
       "build_commands": [
         "npm install",
@@ -415,11 +414,10 @@
       "tool_count": 1,
       "repo_url": "https://github.com/iremert/movie-recommender-mcp",
       "repo_dir": "movie-recommender-mcp",
-      "runtime": "node",
+      "runtime": "python",
       "deploy_target": "lambda_zip",
       "start_commands": [
-        "node servers/movie-recommender-mcp/build/index.js",
-        "node servers/movie-recommender-mcp/dist/index.js"
+        "python servers/movie-recommender-mcp/movie-reccomender-mcp/server.py"
       ],
       "build_commands": [
         "npm install",
@@ -473,8 +471,10 @@
       "repo_url": "https://github.com/janwilmake/openapi-mcp-server",
       "repo_dir": "openapi-mcp-server",
       "runtime": "node",
-      "deploy_target": "ec2",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/openapi-mcp-server/stdio-adapter.mjs",
+        "wsl /bin/bash -lc npx\\ -y\\ openapi-mcp-server",
         "node servers/openapi-mcp-server/build/index.js",
         "node servers/openapi-mcp-server/dist/index.js"
       ],
@@ -487,7 +487,8 @@
       "probe": {
         "tool_name": null,
         "arguments": {}
-      }
+      },
+      "notes": "Local stdio adapter added for Lambda zip/runtime packaging; WSL+npx remains fallback on Windows."
     },
     {
       "id": 19,
@@ -526,11 +527,11 @@
       "tool_count": 18,
       "repo_url": "https://github.com/utensils/mcp-nixos",
       "repo_dir": "mcp-nixos",
-      "runtime": "node",
+      "runtime": "python",
       "deploy_target": "ec2",
       "start_commands": [
-        "node servers/mcp-nixos/build/index.js",
-        "node servers/mcp-nixos/dist/index.js"
+        "python servers/src/entrypoints/mcp_nixos_stdio.py",
+        "python servers/mcp-nixos/mcp_nixos/server.py"
       ],
       "build_commands": [
         "npm install",
@@ -610,11 +611,11 @@
       "tool_count": 2,
       "repo_url": "https://github.com/dumyCq/mcp-reddit",
       "repo_dir": "mcp-reddit",
-      "runtime": "node",
+      "runtime": "python",
       "deploy_target": "ec2",
       "start_commands": [
-        "node servers/mcp-reddit/build/index.js",
-        "node servers/mcp-reddit/dist/index.js"
+        "python servers/src/entrypoints/mcp_reddit_stdio.py",
+        "python servers/mcp-reddit/src/mcp_reddit/__main__.py"
       ],
       "build_commands": [
         "npm install",
@@ -642,7 +643,8 @@
       "runtime": "python",
       "deploy_target": "ec2",
       "start_commands": [
-        "python servers/scientific_computation_mcp/server.py"
+        "python servers/src/entrypoints/scientific_computation_stdio.py",
+        "python servers/scientific_computation_mcp/src/main.py"
       ],
       "build_commands": [
         "python -m pip install -r requirements.txt"
@@ -663,11 +665,11 @@
       "tool_count": 2,
       "repo_url": "https://github.com/dumyCq/time-mcp",
       "repo_dir": "time-mcp",
-      "runtime": "node",
+      "runtime": "python",
       "deploy_target": "lambda_zip",
       "start_commands": [
-        "node servers/time-mcp/build/index.js",
-        "node servers/time-mcp/dist/index.js"
+        "python servers/src/entrypoints/time_mcp_stdio.py",
+        "python servers/time-mcp/src/mcp_server_time/server.py"
       ],
       "build_commands": [
         "npm install",
@@ -689,11 +691,11 @@
       "tool_count": 16,
       "repo_url": "https://github.com/zazencodes/unit-converter-mcp",
       "repo_dir": "unit-converter-mcp",
-      "runtime": "node",
+      "runtime": "python",
       "deploy_target": "lambda_zip",
       "start_commands": [
-        "node servers/unit-converter-mcp/build/index.js",
-        "node servers/unit-converter-mcp/dist/index.js"
+        "python servers/src/entrypoints/unit_converter_stdio.py",
+        "python servers/unit-converter-mcp/src/unit_converter_mcp/server.py"
       ],
       "build_commands": [
         "npm install",

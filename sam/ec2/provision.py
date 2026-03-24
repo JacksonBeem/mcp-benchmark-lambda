@@ -17,6 +17,19 @@ EC2_INSTANCE_TYPES: dict[str, str] = {
     "G_small": "t3.small",
 }
 
+POC_SLUGS: tuple[str, ...] = (
+    "math-mcp",
+    "fruityvice-mcp",
+    "weather_mcp",
+    "mcp-server-nationalparks",
+    "wikipedia-mcp",
+    "okx-mcp",
+    "huggingface-mcp-server",
+    "paper-search-mcp",
+    "nasa-mcp",
+    "biomcp",
+)
+
 USER_DATA_TEMPLATE = """#!/bin/bash
 set -euo pipefail
 exec > /var/log/mcp-setup.log 2>&1
@@ -32,8 +45,8 @@ npm install -g pm2
 git clone --depth 1 {repo_url} /app
 cd /app
 
-# Install PoC servers
-bash servers/install-poc.sh
+# Install servers
+bash servers/{install_script}
 
 # Build wrapper
 cd wrapper && npm ci && npm run build && cd ..
@@ -51,24 +64,47 @@ pm2 save
 pm2 startup
 """
 
-SERVER_CONFIGS: list[dict[str, str]] = [
-    {"name": "math-mcp", "command": "node /app/servers/math-mcp/build/index.js"},
-    {"name": "fruityvice-mcp", "command": "node /app/servers/fruityvice-mcp/build/index.js"},
-    {"name": "weather_mcp", "command": "node /app/servers/weather_mcp/build/index.js"},
-    {
-        "name": "mcp-server-nationalparks",
-        "command": "node /app/servers/mcp-server-nationalparks/build/index.js",
-    },
-    {"name": "wikipedia-mcp", "command": "node /app/servers/wikipedia-mcp/build/index.js"},
-    {"name": "okx-mcp", "command": "node /app/servers/okx-mcp/build/index.js"},
-    {
-        "name": "huggingface-mcp-server",
-        "command": "node /app/servers/huggingface-mcp-server/build/index.js",
-    },
-    {"name": "paper-search-mcp", "command": "node /app/servers/paper-search-mcp/build/index.js"},
-    {"name": "nasa-mcp", "command": "node /app/servers/nasa-mcp/build/index.js"},
-    {"name": "biomcp", "command": "node /app/servers/biomcp/build/index.js"},
-]
+def _rewrite_command_for_ec2(command: str) -> str:
+    normalized = command.strip()
+    if not normalized:
+        return normalized
+    return normalized.replace(" servers/", " /app/servers/")
+
+
+def _load_server_configs(registry_path: Path, profile: str) -> list[dict[str, str]]:
+    raw = json.loads(registry_path.read_text(encoding="utf-8"))
+    servers_raw = raw.get("servers", [])
+    if not isinstance(servers_raw, list):
+        raise ValueError("Registry file is missing servers list")
+
+    if profile == "poc":
+        allowed = set(POC_SLUGS)
+    else:
+        allowed = None
+
+    configs: list[dict[str, str]] = []
+    for entry in servers_raw:
+        if not isinstance(entry, dict):
+            continue
+        slug = str(entry.get("slug", "")).strip()
+        if not slug:
+            continue
+        if allowed is not None and slug not in allowed:
+            continue
+        start_commands = entry.get("start_commands", [])
+        if not isinstance(start_commands, list) or not start_commands:
+            continue
+        first_cmd = str(start_commands[0]).strip()
+        if not first_cmd:
+            continue
+        configs.append({"name": slug, "command": _rewrite_command_for_ec2(first_cmd)})
+
+    if profile == "poc":
+        rank = {slug: idx for idx, slug in enumerate(POC_SLUGS)}
+        configs.sort(key=lambda item: rank.get(item["name"], 999))
+    else:
+        configs.sort(key=lambda item: item["name"])
+    return configs
 
 
 @click.command()
@@ -76,12 +112,38 @@ SERVER_CONFIGS: list[dict[str, str]] = [
 @click.option("--repo-url", type=str, required=True, help="Git repo URL for project")
 @click.option("--key-name", type=str, required=True, help="EC2 key pair name")
 @click.option("--harness-ip", type=str, required=True, help="Harness machine public IPv4 address")
-def provision(config_name: str, repo_url: str, key_name: str, harness_ip: str) -> None:
+@click.option(
+    "--server-profile",
+    type=click.Choice(["poc", "all"]),
+    default="poc",
+    show_default=True,
+    help="Which registry server set to provision on EC2.",
+)
+@click.option(
+    "--registry-path",
+    type=click.Path(path_type=Path, exists=True, dir_okay=False),
+    default=Path("servers/registry.yaml"),
+    show_default=True,
+    help="Path to registry file (JSON-compatible YAML).",
+)
+def provision(
+    config_name: str,
+    repo_url: str,
+    key_name: str,
+    harness_ip: str,
+    server_profile: str,
+    registry_path: Path,
+) -> None:
     """Launch and configure an EC2 instance for MCP benchmarking."""
     ec2 = boto3.client("ec2", region_name="us-east-1")
     ssm = boto3.client("ssm", region_name="us-east-1")
     instance_type = EC2_INSTANCE_TYPES[config_name]
     workers = 2 if "micro" in instance_type else 4
+    server_configs = _load_server_configs(registry_path, profile=server_profile)
+    if not server_configs:
+        raise click.ClickException(
+            f"No server configs resolved from {registry_path} for profile '{server_profile}'"
+        )
 
     ami_param = ssm.get_parameter(
         Name="/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-arm64"
@@ -113,7 +175,8 @@ def provision(config_name: str, repo_url: str, key_name: str, harness_ip: str) -
 
     user_data = USER_DATA_TEMPLATE.format(
         repo_url=repo_url,
-        server_configs_json=json.dumps(SERVER_CONFIGS),
+        install_script="install-all.sh" if server_profile == "all" else "install-poc.sh",
+        server_configs_json=json.dumps(server_configs),
         workers=workers,
     )
 
@@ -154,6 +217,8 @@ def provision(config_name: str, repo_url: str, key_name: str, harness_ip: str) -
         json.dumps(
             {
                 "config": config_name,
+                "server_profile": server_profile,
+                "server_count": len(server_configs),
                 "instance_id": instance_id,
                 "instance_type": instance_type,
                 "public_ip": public_ip,

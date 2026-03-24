@@ -46,6 +46,12 @@ cd ../servers
 bash install-poc.sh
 ```
 
+Registry-driven install options:
+```bash
+bash servers/install-poc.sh   # PoC subset from servers/registry.yaml
+bash servers/install-all.sh   # All registered servers from servers/registry.yaml
+```
+
 4. Run TypeScript tests:
 ```bash
 cd ../wrapper
@@ -72,6 +78,23 @@ This reads `servers/registry.yaml` and writes:
 - `results/compatibility_matrix.json` (machine-readable matrix)
 - `logs/local/compatibility/*.jsonl` (one probe log per server)
 
+Generate deployment manifests from the same registry source:
+```bash
+python servers/registry_tools.py manifest --profile poc --output results/deployment_manifest_poc.json
+python servers/registry_tools.py manifest --profile all --output results/deployment_manifest_all.json
+```
+
+Generate `MCP_SERVERS` env strings for Light/Medium/Heavy from a manifest:
+```bash
+python servers/registry_tools.py lambda-env --manifest results/deployment_manifest_poc.json --output results/lambda_env_from_manifest_poc.json --node-only
+python servers/registry_tools.py lambda-env --manifest results/deployment_manifest_all.json --output results/lambda_env_from_manifest_all.json --node-only
+```
+
+Apply generated env strings into `sam/poc/template.yaml` automatically:
+```bash
+python servers/registry_tools.py apply-template-env --env-json results/lambda_env_from_manifest_poc.json --template sam/poc/template.yaml
+```
+
 ## Prompt 2 Commands
 
 Build PoC deployment artifacts:
@@ -81,7 +104,8 @@ bash sam/poc/buildspec.sh
 ```
 
 This script now stages runtime-only Lambda payloads under `sam/poc/runtime/`
-to avoid packaging the entire repository (which exceeds Lambda zip size limits).
+to avoid packaging the entire repository (which exceeds Lambda zip size limits),
+and it derives which servers to stage directly from `MCP_SERVERS` in `sam/poc/template.yaml`.
 Run `bash sam/poc/buildspec.sh` before `sam deploy`.
 
 If `bash` cannot find `sam` on Windows, run this from PowerShell instead:
@@ -100,7 +124,7 @@ sam deploy --guided
 Provision EC2 benchmark target:
 
 ```bash
-python sam/ec2/provision.py --config-name G_micro --repo-url <repo-url> --key-name <keypair> --harness-ip <your-ip>
+python sam/ec2/provision.py --config-name G_micro --repo-url <repo-url> --key-name <keypair> --harness-ip <your-ip> --server-profile all
 ```
 
 Run deployment health checks:

@@ -2,33 +2,29 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-declare -A REPOS=(
-  ["math-mcp"]="https://github.com/EthanHenrickson/math-mcp.git"
-  ["fruityvice-mcp"]="https://github.com/CelalKhalilov/fruityvice-mcp.git"
-  ["weather_mcp"]="https://github.com/HarunGuclu/weather_mcp.git"
-  ["mcp-server-nationalparks"]="https://github.com/KyrieTangSheng/mcp-server-nationalparks.git"
-  ["wikipedia-mcp"]="https://github.com/Rudra-ravi/wikipedia-mcp.git"
-  ["okx-mcp"]="https://github.com/esshka/okx-mcp.git"
-  ["huggingface-mcp-server"]="https://github.com/shreyaskarnik/huggingface-mcp-server.git"
-  ["paper-search-mcp"]="https://github.com/openags/paper-search-mcp.git"
-  ["nasa-mcp"]="https://github.com/AnCode666/nasa-mcp.git"
-  ["biomcp"]="https://github.com/genomoncology/biomcp.git"
-)
+if [ -z "${PYTHON_BIN:-}" ]; then
+  PYTHON_BIN="python"
+  if command -v python3 >/dev/null 2>&1; then
+    PYTHON_BIN="python3"
+  fi
+fi
+REGISTRY_TOOL="${PWD}/registry_tools.py"
 
-PYTHON_BIN="python"
-if command -v python3 >/dev/null 2>&1; then
-  PYTHON_BIN="python3"
+if [ ! -f "${REGISTRY_TOOL}" ]; then
+  echo "ERROR: Missing registry helper at ${REGISTRY_TOOL}"
+  exit 1
 fi
 
 try_python_setup() {
   local name="$1"
 
   if [ -f "pyproject.toml" ] || [ -f "setup.py" ]; then
-    if "$PYTHON_BIN" -m pip install -e . 2>&1 | tail -3; then
+    echo "INFO: Installing Python package (editable) for $name"
+    if "$PYTHON_BIN" -m pip install -e .; then
       echo "INFO: Installed Python package for $name"
       return 0
     fi
-    if "$PYTHON_BIN" -m pip install --break-system-packages -e . 2>&1 | tail -3; then
+    if "$PYTHON_BIN" -m pip install --break-system-packages -e .; then
       echo "INFO: Installed Python package for $name using --break-system-packages"
       return 0
     fi
@@ -38,7 +34,16 @@ try_python_setup() {
   fi
 
   if [ -f "requirements.txt" ] && { [ -f "server.py" ] || [ -f "app.py" ] || [ -f "main.py" ]; }; then
-    echo "INFO: Source-based Python server detected in $name; no build step required"
+    echo "INFO: Installing Python requirements for $name"
+    if "$PYTHON_BIN" -m pip install -r requirements.txt; then
+      echo "INFO: Installed requirements for $name"
+      return 0
+    fi
+    if "$PYTHON_BIN" -m pip install --break-system-packages -r requirements.txt; then
+      echo "INFO: Installed requirements for $name using --break-system-packages"
+      return 0
+    fi
+    echo "WARN: requirements.txt install failed for $name; continuing as skipped"
     SKIPPED+=("$name")
     return 0
   fi
@@ -62,10 +67,19 @@ cleanup_packaging_artifacts() {
 
 FAILED=()
 SKIPPED=()
-for name in $(printf "%s\n" "${!REPOS[@]}" | sort); do
+echo "INFO: Loading repo list from registry..."
+REPO_LIST_FILE="$(mktemp)"
+"$PYTHON_BIN" "${REGISTRY_TOOL}" repos --profile poc > "${REPO_LIST_FILE}"
+TOTAL_REPOS="$(wc -l < "${REPO_LIST_FILE}" | tr -d '[:space:]')"
+echo "INFO: ${TOTAL_REPOS} repos to process"
+
+while IFS=$'\t' read -r name repo; do
+  if [ -z "${name}" ] || [ -z "${repo}" ]; then
+    continue
+  fi
   echo "=== $name ==="
   if [ ! -d "$name" ]; then
-    git clone --depth 1 "${REPOS[$name]}" "$name"
+    git clone --depth 1 "$repo" "$name"
   fi
   cd "$name"
 
@@ -73,34 +87,80 @@ for name in $(printf "%s\n" "${!REPOS[@]}" | sort); do
   cleanup_packaging_artifacts
 
   if [ -f "package.json" ]; then
-    if ! npm install 2>&1 | tail -3; then
-      echo "WARN: npm install failed for $name"
-      FAILED+=("$name")
-      cd ..
-      continue
-    fi
+    if [ -f "pnpm-workspace.yaml" ]; then
+      echo "INFO: pnpm workspace detected ($name)"
+      if ! npx pnpm install; then
+        echo "WARN: pnpm install failed for $name"
+        FAILED+=("$name")
+        cd ..
+        continue
+      fi
 
-    if has_npm_script "build:stdio"; then
-      if ! npm run build:stdio 2>&1 | tail -3; then
-        echo "WARN: npm run build:stdio failed for $name"
-        FAILED+=("$name")
-        cd ..
-        continue
+      if [ "$name" = "context7" ]; then
+        echo "INFO: building Context7 MCP package via pnpm+tsc ($name)"
+        if ! npx pnpm --filter @upstash/context7-mcp exec tsc; then
+          echo "WARN: context7 MCP build failed for $name"
+          FAILED+=("$name")
+          cd ..
+          continue
+        fi
+      elif has_npm_script "build:stdio"; then
+        echo "INFO: pnpm run build:stdio ($name)"
+        if ! npx pnpm run build:stdio; then
+          echo "WARN: pnpm run build:stdio failed for $name"
+          FAILED+=("$name")
+          cd ..
+          continue
+        fi
+      elif has_npm_script "build"; then
+        echo "INFO: pnpm run build ($name)"
+        if ! npx pnpm run build; then
+          echo "WARN: pnpm run build failed for $name"
+          FAILED+=("$name")
+          cd ..
+          continue
+        fi
+      elif has_entrypoint_hint; then
+        echo "INFO: No workspace build script in $name; using existing source/entrypoint files"
+      elif try_python_setup "$name"; then
+        :
+      else
+        echo "WARN: No recognized build script or entrypoint in $name; skipping"
+        SKIPPED+=("$name")
       fi
-    elif has_npm_script "build"; then
-      if ! npm run build 2>&1 | tail -3; then
-        echo "WARN: npm run build failed for $name"
-        FAILED+=("$name")
-        cd ..
-        continue
-      fi
-    elif has_entrypoint_hint; then
-      echo "INFO: No npm build script in $name; using existing source/entrypoint files"
-    elif try_python_setup "$name"; then
-      :
     else
-      echo "WARN: No recognized build script or entrypoint in $name; skipping"
-      SKIPPED+=("$name")
+      echo "INFO: npm install ($name)"
+      if ! npm install; then
+        echo "WARN: npm install failed for $name"
+        FAILED+=("$name")
+        cd ..
+        continue
+      fi
+
+      if has_npm_script "build:stdio"; then
+        echo "INFO: npm run build:stdio ($name)"
+        if ! npm run build:stdio; then
+          echo "WARN: npm run build:stdio failed for $name"
+          FAILED+=("$name")
+          cd ..
+          continue
+        fi
+      elif has_npm_script "build"; then
+        echo "INFO: npm run build ($name)"
+        if ! npm run build; then
+          echo "WARN: npm run build failed for $name"
+          FAILED+=("$name")
+          cd ..
+          continue
+        fi
+      elif has_entrypoint_hint; then
+        echo "INFO: No npm build script in $name; using existing source/entrypoint files"
+      elif try_python_setup "$name"; then
+        :
+      else
+        echo "WARN: No recognized build script or entrypoint in $name; skipping"
+        SKIPPED+=("$name")
+      fi
     fi
   elif try_python_setup "$name"; then
     :
@@ -113,10 +173,12 @@ for name in $(printf "%s\n" "${!REPOS[@]}" | sort); do
   cleanup_packaging_artifacts
 
   cd ..
-done
+done < "${REPO_LIST_FILE}"
+
+rm -f "${REPO_LIST_FILE}"
 
 if [ ${#SKIPPED[@]} -gt 0 ]; then
-  echo "SKIPPED (non-Node repos): ${SKIPPED[*]}"
+  echo "SKIPPED: ${SKIPPED[*]}"
 fi
 
 if [ ${#FAILED[@]} -gt 0 ]; then

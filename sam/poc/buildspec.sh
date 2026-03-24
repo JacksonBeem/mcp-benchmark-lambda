@@ -4,6 +4,16 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 cd "${PROJECT_ROOT}"
 
+PYTHON_BIN="${PYTHON_BIN:-python}"
+if ! command -v "${PYTHON_BIN}" >/dev/null 2>&1; then
+    if command -v python3 >/dev/null 2>&1; then
+        PYTHON_BIN="python3"
+    else
+        echo "ERROR: Python not found in PATH."
+        exit 1
+    fi
+fi
+
 echo "=== Building wrapper ==="
 cd wrapper && npm ci && npm run build && cd ..
 
@@ -25,9 +35,60 @@ require_any() {
     exit 1
 }
 
-require_any "math-mcp" "servers/math-mcp/build/index.js" "servers/math-mcp/dist/index.js"
-require_any "mcp-server-nationalparks" "servers/mcp-server-nationalparks/build/index.js"
-require_any "okx-mcp" "servers/okx-mcp/build/index.js"
+runtime_candidates() {
+    local server="$1"
+    case "$server" in
+        context7)
+            printf '%s\n' \
+                "servers/${server}/packages/mcp/dist/index.js" \
+                "servers/${server}/packages/mcp/package.json"
+            ;;
+        openapi-mcp-server)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs" \
+                "servers/${server}/package.json"
+            ;;
+        *)
+            printf '%s\n' \
+                "servers/${server}/build/index.js" \
+                "servers/${server}/dist/index.js"
+            ;;
+    esac
+}
+
+read_template_tier_servers() {
+    "$PYTHON_BIN" - <<'PY'
+import pathlib
+import re
+
+template_path = pathlib.Path("sam/poc/template.yaml")
+text = template_path.read_text(encoding="utf-8")
+lines = text.splitlines()
+
+function_to_tier = {
+    "LightFunction": "light",
+    "MediumFunction": "medium",
+    "HeavyFunction": "heavy",
+}
+
+current_function = None
+for line in lines:
+    m_fn = re.match(r"^  ([A-Za-z0-9]+Function):\s*$", line)
+    if m_fn:
+        current_function = m_fn.group(1)
+        continue
+
+    m_env = re.match(r'^\s*MCP_SERVERS:\s*"([^"]*)"\s*$', line)
+    if m_env and current_function in function_to_tier:
+        tier = function_to_tier[current_function]
+        specs = [item.strip() for item in m_env.group(1).split(",") if item.strip()]
+        for spec in specs:
+            name = spec.split(":", 1)[0].strip()
+            if name:
+                print(f"{tier}\t{name}")
+        current_function = None
+PY
+}
 
 RUNTIME_ROOT="sam/poc/runtime"
 echo "=== Building runtime-only Lambda payloads at ${RUNTIME_ROOT} ==="
@@ -64,6 +125,33 @@ copy_node_server_runtime() {
 
     mkdir -p "${dst}"
 
+    if [ "${server}" = "context7" ]; then
+        mkdir -p "${dst}/dist"
+        cp -R "${src}/packages/mcp/dist/." "${dst}/dist/"
+        cp "${src}/packages/mcp/package.json" "${dst}/package.json"
+        if [ -f "${src}/packages/mcp/package-lock.json" ]; then
+            cp "${src}/packages/mcp/package-lock.json" "${dst}/package-lock.json"
+        fi
+        install_prod_deps "${dst}"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "openapi-mcp-server" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        cp "${src}/package.json" "${dst}/package.json"
+        if [ -f "${src}/package-lock.json" ]; then
+            cp "${src}/package-lock.json" "${dst}/package-lock.json"
+        fi
+        install_prod_deps "${dst}"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
     if [ -d "${src}/build" ]; then
         mkdir -p "${dst}/build"
         cp -R "${src}/build/." "${dst}/build/"
@@ -83,18 +171,32 @@ copy_node_server_runtime() {
     install_prod_deps "${dst}"
 
     rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+    # Windows/SAM upload can fail on nested .bin shims/reparse points inside node_modules.
+    find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
     find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
 }
 
 # Deployable subset that fits Lambda zip size constraints on Windows/SAM.
+# Keep this mapping aligned with MCP_SERVERS in sam/poc/template.yaml.
 copy_wrapper_dist "light"
 copy_wrapper_dist "medium"
 copy_wrapper_dist "heavy"
 
-copy_node_server_runtime "light" "math-mcp"
-copy_node_server_runtime "medium" "mcp-server-nationalparks"
-copy_node_server_runtime "medium" "okx-mcp"
-copy_node_server_runtime "heavy" "math-mcp"
+declare -A STAGED=()
+while IFS=$'\t' read -r tier server; do
+    if [ -z "${tier}" ] || [ -z "${server}" ]; then
+        continue
+    fi
+    key="${tier}:${server}"
+    if [ "${STAGED[$key]+set}" = "set" ]; then
+        continue
+    fi
+
+    mapfile -t candidates < <(runtime_candidates "$server")
+    require_any "$server" "${candidates[@]}"
+    copy_node_server_runtime "${tier}" "${server}"
+    STAGED[$key]=1
+done < <(read_template_tier_servers)
 
 echo "=== SAM build ==="
 SAM_BIN=""

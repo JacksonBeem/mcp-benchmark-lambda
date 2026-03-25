@@ -48,6 +48,55 @@ runtime_candidates() {
                 "servers/${server}/stdio-adapter.mjs" \
                 "servers/${server}/package.json"
             ;;
+        time-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        unit-converter-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        weather_mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        fruityvice-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        movie-recommender-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        car-price-mcp-main)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        call-for-papers-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        bibliomantic-mcp-server)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs" \
+                "servers/${server}/iching.py"
+            ;;
+        mcp-nixos)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        medcalc)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        nasa-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        wikipedia-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
         *)
             printf '%s\n' \
                 "servers/${server}/build/index.js" \
@@ -146,6 +195,103 @@ copy_node_server_runtime() {
             cp "${src}/package-lock.json" "${dst}/package-lock.json"
         fi
         install_prod_deps "${dst}"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "time-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "unit-converter-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "weather_mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "fruityvice-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "movie-recommender-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "car-price-mcp-main" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "call-for-papers-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "bibliomantic-mcp-server" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        cp "${src}/iching.py" "${dst}/iching.py"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "mcp-nixos" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "medcalc" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "nasa-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "wikipedia-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
         rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
         find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
         find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true

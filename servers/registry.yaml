@@ -10,9 +10,10 @@
       "tool_count": 4,
       "repo_url": "https://github.com/d4nshields/bibliomantic-mcp-server",
       "repo_dir": "bibliomantic-mcp-server",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/bibliomantic-mcp-server/stdio-adapter.mjs",
         "python servers/bibliomantic-mcp-server/bibliomantic_server.py",
         "python servers/bibliomantic-mcp-server/enhanced_bibliomantic_server.py"
       ],
@@ -100,9 +101,10 @@
       "tool_count": 1,
       "repo_url": "https://github.com/iremert/call-for-papers-mcp",
       "repo_dir": "call-for-papers-mcp",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/call-for-papers-mcp/stdio-adapter.mjs",
         "python servers/call-for-papers-mcp/call-for-papers-mcp-main/server.py"
       ],
       "build_commands": [
@@ -125,9 +127,10 @@
       "tool_count": 3,
       "repo_url": "https://github.com/yusaaztrk/car-price-mcp-main",
       "repo_dir": "car-price-mcp-main",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/car-price-mcp-main/stdio-adapter.mjs",
         "python servers/car-price-mcp-main/server.py"
       ],
       "build_commands": [
@@ -202,9 +205,10 @@
       "tool_count": 1,
       "repo_url": "https://github.com/CelalKhalilov/fruityvice-mcp",
       "repo_dir": "fruityvice-mcp",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/fruityvice-mcp/stdio-adapter.mjs",
         "python servers/fruityvice-mcp/server.py"
       ],
       "build_commands": [
@@ -363,9 +367,10 @@
       "tool_count": 22,
       "repo_url": "https://github.com/vitaldb/medcalc",
       "repo_dir": "medcalc",
-      "runtime": "python",
-      "deploy_target": "ec2",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/medcalc/stdio-adapter.mjs",
         "python servers/medcalc/medcalc/__main__.py",
         "python -m medcalc"
       ],
@@ -414,9 +419,10 @@
       "tool_count": 1,
       "repo_url": "https://github.com/iremert/movie-recommender-mcp",
       "repo_dir": "movie-recommender-mcp",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/movie-recommender-mcp/stdio-adapter.mjs",
         "python servers/movie-recommender-mcp/movie-reccomender-mcp/server.py"
       ],
       "build_commands": [
@@ -499,9 +505,10 @@
       "tool_count": 21,
       "repo_url": "https://github.com/AnCode666/nasa-mcp",
       "repo_dir": "nasa-mcp",
-      "runtime": "python",
-      "deploy_target": "lambda_image",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/nasa-mcp/stdio-adapter.mjs",
         "python servers/nasa-mcp/run_stdio.py"
       ],
       "build_commands": [
@@ -527,9 +534,10 @@
       "tool_count": 18,
       "repo_url": "https://github.com/utensils/mcp-nixos",
       "repo_dir": "mcp-nixos",
-      "runtime": "python",
-      "deploy_target": "ec2",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/mcp-nixos/stdio-adapter.mjs",
         "python servers/src/entrypoints/mcp_nixos_stdio.py",
         "python servers/mcp-nixos/mcp_nixos/server.py"
       ],
@@ -665,9 +673,10 @@
       "tool_count": 2,
       "repo_url": "https://github.com/dumyCq/time-mcp",
       "repo_dir": "time-mcp",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/time-mcp/stdio-adapter.mjs",
         "python servers/src/entrypoints/time_mcp_stdio.py",
         "python servers/time-mcp/src/mcp_server_time/server.py"
       ],
@@ -691,9 +700,10 @@
       "tool_count": 16,
       "repo_url": "https://github.com/zazencodes/unit-converter-mcp",
       "repo_dir": "unit-converter-mcp",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/unit-converter-mcp/stdio-adapter.mjs",
         "python servers/src/entrypoints/unit_converter_stdio.py",
         "python servers/unit-converter-mcp/src/unit_converter_mcp/server.py"
       ],
@@ -717,9 +727,10 @@
       "tool_count": 4,
       "repo_url": "https://github.com/HarunGuclu/weather_mcp",
       "repo_dir": "weather_mcp",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/weather_mcp/stdio-adapter.mjs",
         "python servers/weather_mcp/server.py"
       ],
       "build_commands": [
@@ -746,9 +757,10 @@
       "tool_count": 9,
       "repo_url": "https://github.com/Rudra-ravi/wikipedia-mcp",
       "repo_dir": "wikipedia-mcp",
-      "runtime": "python",
-      "deploy_target": "ec2",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/wikipedia-mcp/stdio-adapter.mjs",
         "python servers/wikipedia-mcp/run_stdio.py"
       ],
       "build_commands": [

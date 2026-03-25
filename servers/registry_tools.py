@@ -24,8 +24,26 @@ POC_SLUGS: tuple[str, ...] = (
 )
 
 LAMBDA_COMMAND_OVERRIDES: dict[str, str] = {
+    "bibliomantic-mcp-server": "node servers/bibliomantic-mcp-server/stdio-adapter.mjs",
+    "call-for-papers-mcp": "node servers/call-for-papers-mcp/stdio-adapter.mjs",
+    "car-price-mcp-main": "node servers/car-price-mcp-main/stdio-adapter.mjs",
     "context7": "node servers/context7/dist/index.js",
+    "fruityvice-mcp": "node servers/fruityvice-mcp/stdio-adapter.mjs",
+    "medcalc": "node servers/medcalc/stdio-adapter.mjs",
+    "mcp-nixos": "node servers/mcp-nixos/stdio-adapter.mjs",
+    "movie-recommender-mcp": "node servers/movie-recommender-mcp/stdio-adapter.mjs",
+    "nasa-mcp": "node servers/nasa-mcp/stdio-adapter.mjs",
     "openapi-mcp-server": "node servers/openapi-mcp-server/stdio-adapter.mjs",
+    "time-mcp": "node servers/time-mcp/stdio-adapter.mjs",
+    "unit-converter-mcp": "node servers/unit-converter-mcp/stdio-adapter.mjs",
+    "weather_mcp": "node servers/weather_mcp/stdio-adapter.mjs",
+    "wikipedia-mcp": "node servers/wikipedia-mcp/stdio-adapter.mjs",
+}
+
+LAMBDA_TIER_OVERRIDES: dict[str, str] = {
+    "bibliomantic-mcp-server": "light",
+    "mcp-nixos": "medium",
+    "unit-converter-mcp": "light",
 }
 
 
@@ -222,6 +240,10 @@ def _collect_lambda_entries_from_manifest(
 
 
 def _tier_from_entry(entry: dict[str, Any]) -> str:
+    slug = str(entry.get("slug", "")).strip()
+    if slug in LAMBDA_TIER_OVERRIDES:
+        return LAMBDA_TIER_OVERRIDES[slug]
+
     tier = str(entry.get("suggested_tier", "medium")).strip().lower()
     if tier in {"light", "medium", "heavy"}:
         return tier

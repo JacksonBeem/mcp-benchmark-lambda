@@ -1,0 +1,601 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "results/deployed_compatibility_matrix.json",
+  "tier": "light",
+  "serverCount": 13,
+  "toolCount": 47,
+  "tools": [
+    {
+      "name": "bibliomantic-mcp-server__i_ching_divination",
+      "description": "Tool i_ching_divination from bibliomantic-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "bibliomantic-mcp-server/i_ching_divination"
+      }
+    },
+    {
+      "name": "bibliomantic-mcp-server__bibliomantic_consultation",
+      "description": "Tool bibliomantic_consultation from bibliomantic-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "bibliomantic-mcp-server/bibliomantic_consultation"
+      }
+    },
+    {
+      "name": "bibliomantic-mcp-server__get_hexagram_details",
+      "description": "Tool get_hexagram_details from bibliomantic-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "bibliomantic-mcp-server/get_hexagram_details"
+      }
+    },
+    {
+      "name": "bibliomantic-mcp-server__server_statistics",
+      "description": "Tool server_statistics from bibliomantic-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "bibliomantic-mcp-server/server_statistics"
+      }
+    },
+    {
+      "name": "call-for-papers-mcp__get_events",
+      "description": "Tool get_events from call-for-papers-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "call-for-papers-mcp/get_events"
+      }
+    },
+    {
+      "name": "car-price-mcp-main__get_car_brands",
+      "description": "Tool get_car_brands from car-price-mcp-main",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "car-price-mcp-main/get_car_brands"
+      }
+    },
+    {
+      "name": "car-price-mcp-main__search_car_price",
+      "description": "Tool search_car_price from car-price-mcp-main",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "car-price-mcp-main/search_car_price"
+      }
+    },
+    {
+      "name": "car-price-mcp-main__get_vehicles_by_type",
+      "description": "Tool get_vehicles_by_type from car-price-mcp-main",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "car-price-mcp-main/get_vehicles_by_type"
+      }
+    },
+    {
+      "name": "context7__resolve-library-id",
+      "description": "Tool resolve-library-id from context7",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "context7/resolve-library-id"
+      }
+    },
+    {
+      "name": "context7__query-docs",
+      "description": "Tool query-docs from context7",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "context7/query-docs"
+      }
+    },
+    {
+      "name": "fruityvice-mcp__get_fruit_nutrition",
+      "description": "Tool get_fruit_nutrition from fruityvice-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "fruityvice-mcp/get_fruit_nutrition"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__list_icons",
+      "description": "Tool list_icons from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/list_icons"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__search_icons",
+      "description": "Tool search_icons from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/search_icons"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__get_platform_usage",
+      "description": "Tool get_platform_usage from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/get_platform_usage"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__get_icon_glyphs",
+      "description": "Tool get_icon_glyphs from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/get_icon_glyphs"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__get_icon_glyph_by_style",
+      "description": "Tool get_icon_glyph_by_style from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/get_icon_glyph_by_style"
+      }
+    },
+    {
+      "name": "metmuseum-mcp__list-departments",
+      "description": "Tool list-departments from metmuseum-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "metmuseum-mcp/list-departments"
+      }
+    },
+    {
+      "name": "metmuseum-mcp__search-museum-objects",
+      "description": "Tool search-museum-objects from metmuseum-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "metmuseum-mcp/search-museum-objects"
+      }
+    },
+    {
+      "name": "metmuseum-mcp__get-museum-object",
+      "description": "Tool get-museum-object from metmuseum-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "metmuseum-mcp/get-museum-object"
+      }
+    },
+    {
+      "name": "metmuseum-mcp__open-met-explorer",
+      "description": "Tool open-met-explorer from metmuseum-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "metmuseum-mcp/open-met-explorer"
+      }
+    },
+    {
+      "name": "movie-recommender-mcp__get_movies",
+      "description": "Tool get_movies from movie-recommender-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "movie-recommender-mcp/get_movies"
+      }
+    },
+    {
+      "name": "okx-mcp__get_price",
+      "description": "Tool get_price from okx-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "okx-mcp/get_price"
+      }
+    },
+    {
+      "name": "okx-mcp__get_candlesticks",
+      "description": "Tool get_candlesticks from okx-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "okx-mcp/get_candlesticks"
+      }
+    },
+    {
+      "name": "openapi-mcp-server__getApiOverview",
+      "description": "Tool getApiOverview from openapi-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "openapi-mcp-server/getApiOverview"
+      }
+    },
+    {
+      "name": "openapi-mcp-server__getApiOperation",
+      "description": "Tool getApiOperation from openapi-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "openapi-mcp-server/getApiOperation"
+      }
+    },
+    {
+      "name": "time-mcp__get_current_time",
+      "description": "Tool get_current_time from time-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "time-mcp/get_current_time"
+      }
+    },
+    {
+      "name": "time-mcp__convert_time",
+      "description": "Tool convert_time from time-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "time-mcp/convert_time"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_temperature",
+      "description": "Tool convert_temperature from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_temperature"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_angle",
+      "description": "Tool convert_angle from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_angle"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_length",
+      "description": "Tool convert_length from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_length"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_energy",
+      "description": "Tool convert_energy from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_energy"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_force",
+      "description": "Tool convert_force from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_force"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_pressure",
+      "description": "Tool convert_pressure from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_pressure"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_power",
+      "description": "Tool convert_power from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_power"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_speed",
+      "description": "Tool convert_speed from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_speed"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_area",
+      "description": "Tool convert_area from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_area"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_mass",
+      "description": "Tool convert_mass from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_mass"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_volume",
+      "description": "Tool convert_volume from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_volume"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_computer_data",
+      "description": "Tool convert_computer_data from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_computer_data"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_density",
+      "description": "Tool convert_density from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_density"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_time",
+      "description": "Tool convert_time from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_time"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_batch",
+      "description": "Tool convert_batch from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_batch"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__list_supported_units",
+      "description": "Tool list_supported_units from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/list_supported_units"
+      }
+    },
+    {
+      "name": "weather_mcp__get_current_weather_tool",
+      "description": "Tool get_current_weather_tool from weather_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "weather_mcp/get_current_weather_tool"
+      }
+    },
+    {
+      "name": "weather_mcp__get_weather_forecast_tool",
+      "description": "Tool get_weather_forecast_tool from weather_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "weather_mcp/get_weather_forecast_tool"
+      }
+    },
+    {
+      "name": "weather_mcp__search_locations_tool",
+      "description": "Tool search_locations_tool from weather_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "weather_mcp/search_locations_tool"
+      }
+    },
+    {
+      "name": "weather_mcp__get_live_temp",
+      "description": "Tool get_live_temp from weather_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "weather_mcp/get_live_temp"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "bibliomantic-mcp-server": [
+      "i_ching_divination",
+      "bibliomantic_consultation",
+      "get_hexagram_details",
+      "server_statistics"
+    ],
+    "call-for-papers-mcp": [
+      "get_events"
+    ],
+    "car-price-mcp-main": [
+      "get_car_brands",
+      "search_car_price",
+      "get_vehicles_by_type"
+    ],
+    "context7": [
+      "resolve-library-id",
+      "query-docs"
+    ],
+    "fruityvice-mcp": [
+      "get_fruit_nutrition"
+    ],
+    "hugeicons-mcp-server": [
+      "list_icons",
+      "search_icons",
+      "get_platform_usage",
+      "get_icon_glyphs",
+      "get_icon_glyph_by_style"
+    ],
+    "metmuseum-mcp": [
+      "list-departments",
+      "search-museum-objects",
+      "get-museum-object",
+      "open-met-explorer"
+    ],
+    "movie-recommender-mcp": [
+      "get_movies"
+    ],
+    "okx-mcp": [
+      "get_price",
+      "get_candlesticks"
+    ],
+    "openapi-mcp-server": [
+      "getApiOverview",
+      "getApiOperation"
+    ],
+    "time-mcp": [
+      "get_current_time",
+      "convert_time"
+    ],
+    "unit-converter-mcp": [
+      "convert_temperature",
+      "convert_angle",
+      "convert_length",
+      "convert_energy",
+      "convert_force",
+      "convert_pressure",
+      "convert_power",
+      "convert_speed",
+      "convert_area",
+      "convert_mass",
+      "convert_volume",
+      "convert_computer_data",
+      "convert_density",
+      "convert_time",
+      "convert_batch",
+      "list_supported_units"
+    ],
+    "weather_mcp": [
+      "get_current_weather_tool",
+      "get_weather_forecast_tool",
+      "search_locations_tool",
+      "get_live_temp"
+    ]
+  }
+}

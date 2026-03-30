@@ -43,6 +43,10 @@ runtime_candidates() {
                 "servers/${server}/packages/mcp/dist/index.js" \
                 "servers/${server}/packages/mcp/package.json"
             ;;
+        biomcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
         openapi-mcp-server)
             printf '%s\n' \
                 "servers/${server}/stdio-adapter.mjs" \
@@ -61,6 +65,18 @@ runtime_candidates() {
                 "servers/${server}/stdio-adapter.mjs"
             ;;
         fruityvice-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        game-trends-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        huggingface-mcp-server)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        mcp-osint-server)
             printf '%s\n' \
                 "servers/${server}/stdio-adapter.mjs"
             ;;
@@ -90,6 +106,14 @@ runtime_candidates() {
                 "servers/${server}/stdio-adapter.mjs"
             ;;
         nasa-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        paper-search-mcp)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        scientific_computation_mcp)
             printf '%s\n' \
                 "servers/${server}/stdio-adapter.mjs"
             ;;
@@ -188,6 +212,14 @@ copy_node_server_runtime() {
         return 0
     fi
 
+    if [ "${server}" = "biomcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
     if [ "${server}" = "openapi-mcp-server" ]; then
         cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
         cp "${src}/package.json" "${dst}/package.json"
@@ -226,6 +258,30 @@ copy_node_server_runtime() {
     fi
 
     if [ "${server}" = "fruityvice-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "game-trends-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "huggingface-mcp-server" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "mcp-osint-server" ]; then
         cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
         rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
         find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
@@ -290,6 +346,22 @@ copy_node_server_runtime() {
         return 0
     fi
 
+    if [ "${server}" = "paper-search-mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "scientific_computation_mcp" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
     if [ "${server}" = "wikipedia-mcp" ]; then
         cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
         rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
@@ -343,6 +415,17 @@ while IFS=$'\t' read -r tier server; do
     copy_node_server_runtime "${tier}" "${server}"
     STAGED[$key]=1
 done < <(read_template_tier_servers)
+
+echo "=== Copying static tool manifests ==="
+for tier in light medium heavy; do
+    manifest_path="sam/poc/manifests/${tier}.tool-manifest.json"
+    if [ ! -f "${manifest_path}" ]; then
+        echo "ERROR: Missing static manifest ${manifest_path}"
+        echo "Run: python sam/poc/build-static-tool-manifests.py"
+        exit 1
+    fi
+    cp "${manifest_path}" "${RUNTIME_ROOT}/${tier}/tool-manifest.json"
+done
 
 echo "=== SAM build ==="
 SAM_BIN=""

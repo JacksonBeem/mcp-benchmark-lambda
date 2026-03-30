@@ -320,5 +320,56 @@ def compatibility_audit(
         click.echo(f"  {status}: {count}")
 
 
+@main.command(name="deployed-compatibility")
+@click.option("--endpoint", required=True, type=str)
+@click.option(
+    "--registry",
+    type=click.Path(path_type=Path, exists=True, dir_okay=False),
+    default=Path("servers/registry.yaml"),
+    show_default=True,
+)
+@click.option(
+    "--template",
+    type=click.Path(path_type=Path, exists=True, dir_okay=False),
+    default=Path("sam/poc/template.yaml"),
+    show_default=True,
+)
+@click.option(
+    "--output",
+    type=click.Path(path_type=Path, dir_okay=False),
+    default=Path("results/deployed_compatibility_matrix.json"),
+    show_default=True,
+)
+def deployed_compatibility(
+    endpoint: str,
+    registry: Path,
+    template: Path,
+    output: Path,
+) -> None:
+    """
+    Probe the deployed Lambda MCP transport directly via /light|medium|heavy/mcp.
+    Writes a stable pass/fail matrix for the current cloud deployment.
+    """
+    from harness.deployed_compatibility import run_deployed_compatibility_audit_sync
+
+    report = run_deployed_compatibility_audit_sync(
+        endpoint_url=endpoint,
+        registry_path=registry,
+        template_path=template,
+        output_path=output,
+    )
+    click.echo(f"Deployed compatibility report written to: {output}")
+    click.echo(f"Endpoint: {endpoint}")
+    click.echo(f"Total servers: {report.total_servers}")
+    for tier_status in report.tier_transport:
+        click.echo(
+            f"  tier={tier_status.tier} head={tier_status.head_status} "
+            f"init={tier_status.initialize_status} list={tier_status.list_status} "
+            f"tools={tier_status.tool_count}"
+        )
+    for status, count in sorted(report.status_counts.items()):
+        click.echo(f"  {status}: {count}")
+
+
 if __name__ == "__main__":
     main()

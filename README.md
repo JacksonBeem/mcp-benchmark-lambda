@@ -78,6 +78,76 @@ This reads `servers/registry.yaml` and writes:
 - `results/compatibility_matrix.json` (machine-readable matrix)
 - `logs/local/compatibility/*.jsonl` (one probe log per server)
 
+Audit the deployed Lambda MCP transport directly:
+```bash
+python -m harness.cli deployed-compatibility --endpoint https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod
+```
+
+This writes:
+- `results/deployed_compatibility_matrix.json` (machine-readable deployed pass/fail matrix)
+- includes per-tier MCP transport health for `light`, `medium`, and `heavy`
+
+## Current Lambda Workflow
+
+Use this when you want to rebuild the current Lambda MCP stack, deploy it, and verify that the
+`light`, `medium`, and `heavy` MCP endpoints are healthy.
+
+1. Build runtime payloads and wrapper output:
+```bash
+bash sam/poc/buildspec.sh
+```
+
+2. Build the SAM application:
+```powershell
+sam build --template-file sam/poc/template.yaml
+```
+
+If you need containerized SAM builds on Windows:
+```powershell
+sam build --template-file sam/poc/template.yaml --use-container
+```
+
+3. Deploy the stack:
+```powershell
+sam deploy --template-file .aws-sam/build/template.yaml --stack-name mcp-benchmark --region us-east-1 --capabilities CAPABILITY_IAM --resolve-s3
+```
+
+4. Get the deployed API endpoint:
+```powershell
+aws cloudformation describe-stacks --stack-name mcp-benchmark --region us-east-1 --query "Stacks[0].Outputs[?OutputKey=='ApiEndpoint'].OutputValue" --output text
+```
+
+5. Run the deployed MCP compatibility sweep:
+```bash
+python -m harness.cli deployed-compatibility --endpoint https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod
+```
+
+6. Check the three MCP transport endpoints directly:
+```bash
+curl.exe -i -I "https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/light/mcp"
+curl.exe -i -I "https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/medium/mcp"
+curl.exe -i -I "https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/heavy/mcp"
+```
+
+7. Tail CloudWatch logs while debugging a tier:
+```powershell
+aws logs tail /aws/lambda/mcp-bench-light --since 10m --follow --region us-east-1
+aws logs tail /aws/lambda/mcp-bench-medium --since 10m --follow --region us-east-1
+aws logs tail /aws/lambda/mcp-bench-heavy --since 10m --follow --region us-east-1
+```
+
+8. Verify deployed timeout and memory settings:
+```powershell
+aws lambda get-function-configuration --function-name mcp-bench-light --region us-east-1 --query "{Timeout:Timeout,MemorySize:MemorySize}"
+aws lambda get-function-configuration --function-name mcp-bench-medium --region us-east-1 --query "{Timeout:Timeout,MemorySize:MemorySize}"
+aws lambda get-function-configuration --function-name mcp-bench-heavy --region us-east-1 --query "{Timeout:Timeout,MemorySize:MemorySize}"
+```
+
+Notes:
+- The current template sets all benchmark Lambdas to the maximum timeout of `900` seconds.
+- `sam/poc/template.yaml` is the source of truth for which servers are assigned to each tier.
+- `results/deployed_compatibility_matrix.json` is the best current source of truth for live Lambda MCP health.
+
 Generate deployment manifests from the same registry source:
 ```bash
 python servers/registry_tools.py manifest --profile poc --output results/deployment_manifest_poc.json

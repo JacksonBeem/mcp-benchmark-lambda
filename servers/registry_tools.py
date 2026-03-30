@@ -24,16 +24,22 @@ POC_SLUGS: tuple[str, ...] = (
 )
 
 LAMBDA_COMMAND_OVERRIDES: dict[str, str] = {
+    "biomcp": "node servers/biomcp/stdio-adapter.mjs",
     "bibliomantic-mcp-server": "node servers/bibliomantic-mcp-server/stdio-adapter.mjs",
     "call-for-papers-mcp": "node servers/call-for-papers-mcp/stdio-adapter.mjs",
     "car-price-mcp-main": "node servers/car-price-mcp-main/stdio-adapter.mjs",
     "context7": "node servers/context7/dist/index.js",
     "fruityvice-mcp": "node servers/fruityvice-mcp/stdio-adapter.mjs",
+    "game-trends-mcp": "node servers/game-trends-mcp/stdio-adapter.mjs",
+    "huggingface-mcp-server": "node servers/huggingface-mcp-server/stdio-adapter.mjs",
     "medcalc": "node servers/medcalc/stdio-adapter.mjs",
     "mcp-nixos": "node servers/mcp-nixos/stdio-adapter.mjs",
+    "mcp-osint-server": "node servers/mcp-osint-server/stdio-adapter.mjs",
     "movie-recommender-mcp": "node servers/movie-recommender-mcp/stdio-adapter.mjs",
     "nasa-mcp": "node servers/nasa-mcp/stdio-adapter.mjs",
     "openapi-mcp-server": "node servers/openapi-mcp-server/stdio-adapter.mjs",
+    "paper-search-mcp": "node servers/paper-search-mcp/stdio-adapter.mjs",
+    "scientific_computation_mcp": "node servers/scientific_computation_mcp/stdio-adapter.mjs",
     "time-mcp": "node servers/time-mcp/stdio-adapter.mjs",
     "unit-converter-mcp": "node servers/unit-converter-mcp/stdio-adapter.mjs",
     "weather_mcp": "node servers/weather_mcp/stdio-adapter.mjs",
@@ -41,8 +47,10 @@ LAMBDA_COMMAND_OVERRIDES: dict[str, str] = {
 }
 
 LAMBDA_TIER_OVERRIDES: dict[str, str] = {
+    "biomcp": "medium",
     "bibliomantic-mcp-server": "light",
     "mcp-nixos": "medium",
+    "mcp-osint-server": "medium",
     "unit-converter-mcp": "light",
 }
 

@@ -68,9 +68,10 @@
       "tool_count": 14,
       "repo_url": "https://github.com/genomoncology/biomcp",
       "repo_dir": "biomcp",
-      "runtime": "python",
+      "runtime": "node",
       "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/biomcp/stdio-adapter.mjs",
         "wsl /bin/bash -lc biomcp\\ serve",
         "biomcp serve",
         "python -m biomcp",
@@ -114,8 +115,11 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "get_events",
+        "arguments": {
+          "keywords": "machine learning",
+          "limit": 3
+        }
       }
     },
     {
@@ -234,9 +238,10 @@
       "tool_count": 7,
       "repo_url": "https://github.com/halismertkir/game-trends-mcp",
       "repo_dir": "game-trends-mcp",
-      "runtime": "python",
-      "deploy_target": "lambda_image",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/game-trends-mcp/stdio-adapter.mjs",
         "python servers/src/entrypoints/game_trends_stdio.py",
         "python servers/game-trends-mcp/server.py"
       ],
@@ -301,8 +306,10 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "get_platform_usage",
+        "arguments": {
+          "platform": "react"
+        }
       }
     },
     {
@@ -314,9 +321,10 @@
       "tool_count": 10,
       "repo_url": "https://github.com/shreyaskarnik/huggingface-mcp-server",
       "repo_dir": "huggingface-mcp-server",
-      "runtime": "python",
-      "deploy_target": "ec2",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/huggingface-mcp-server/stdio-adapter.mjs",
         "python servers/huggingface-mcp-server/src/huggingface/server.py"
       ],
       "build_commands": [
@@ -342,9 +350,10 @@
       "tool_count": 7,
       "repo_url": "https://github.com/himanshusanecha/mcp-osint-server",
       "repo_dir": "mcp-osint-server",
-      "runtime": "python",
-      "deploy_target": "ec2",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/mcp-osint-server/stdio-adapter.mjs",
         "python servers/mcp-osint-server/mcp_osint_server/mcp_osint_server/main.py",
         "python servers/mcp-osint-server/server.py"
       ],
@@ -354,8 +363,10 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "whois_lookup",
+        "arguments": {
+          "target": "example.com"
+        }
       }
     },
     {
@@ -432,8 +443,10 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "get_movies",
+        "arguments": {
+          "keyword": "space"
+        }
       }
     },
     {
@@ -590,9 +603,10 @@
       "tool_count": 19,
       "repo_url": "https://github.com/openags/paper-search-mcp",
       "repo_dir": "paper-search-mcp",
-      "runtime": "python",
-      "deploy_target": "ec2",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/paper-search-mcp/stdio-adapter.mjs",
         "python servers/paper-search-mcp/run_stdio.py"
       ],
       "build_commands": [
@@ -648,9 +662,10 @@
       "tool_count": 26,
       "repo_url": "https://github.com/Aman-Amith-Shastry/scientific_computation_mcp",
       "repo_dir": "scientific_computation_mcp",
-      "runtime": "python",
-      "deploy_target": "ec2",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
       "start_commands": [
+        "node servers/scientific_computation_mcp/stdio-adapter.mjs",
         "python servers/src/entrypoints/scientific_computation_stdio.py",
         "python servers/scientific_computation_mcp/src/main.py"
       ],
@@ -660,9 +675,17 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
-      }
+        "tool_name": "gradient",
+        "arguments": {
+          "f_str": "x^2 + y^2 + z^2",
+          "point": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "notes": "Tensor-operator validation is workflow-based. Use gradient as stateless reachability probe; tensor creation/view flows may be blocked or require multi-step stateful execution in some environments."
     },
     {
       "id": 25,
@@ -687,8 +710,10 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "get_current_time",
+        "arguments": {
+          "timezone": "UTC"
+        }
       }
     },
     {
@@ -714,8 +739,12 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "convert_length",
+        "arguments": {
+          "value": 10,
+          "from_unit": "meter",
+          "to_unit": "foot"
+        }
       }
     },
     {

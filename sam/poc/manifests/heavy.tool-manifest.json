@@ -1,0 +1,907 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "results/deployed_compatibility_matrix.json",
+  "tier": "heavy",
+  "serverCount": 4,
+  "toolCount": 74,
+  "tools": [
+    {
+      "name": "medcalc__egfr_epi",
+      "description": "Tool egfr_epi from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/egfr_epi"
+      }
+    },
+    {
+      "name": "medcalc__egfr_epi_cr_cys",
+      "description": "Tool egfr_epi_cr_cys from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/egfr_epi_cr_cys"
+      }
+    },
+    {
+      "name": "medcalc__bp_children",
+      "description": "Tool bp_children from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/bp_children"
+      }
+    },
+    {
+      "name": "medcalc__bmi_bsa_calculator",
+      "description": "Tool bmi_bsa_calculator from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/bmi_bsa_calculator"
+      }
+    },
+    {
+      "name": "medcalc__crcl_cockcroft_gault",
+      "description": "Tool crcl_cockcroft_gault from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/crcl_cockcroft_gault"
+      }
+    },
+    {
+      "name": "medcalc__map_calculator",
+      "description": "Tool map_calculator from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/map_calculator"
+      }
+    },
+    {
+      "name": "medcalc__chads2_vasc_score",
+      "description": "Tool chads2_vasc_score from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/chads2_vasc_score"
+      }
+    },
+    {
+      "name": "medcalc__corrected_calcium",
+      "description": "Tool corrected_calcium from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/corrected_calcium"
+      }
+    },
+    {
+      "name": "medcalc__qtc_calculator",
+      "description": "Tool qtc_calculator from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/qtc_calculator"
+      }
+    },
+    {
+      "name": "medcalc__wells_pe_criteria",
+      "description": "Tool wells_pe_criteria from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/wells_pe_criteria"
+      }
+    },
+    {
+      "name": "medcalc__ibw_abw_calculator",
+      "description": "Tool ibw_abw_calculator from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/ibw_abw_calculator"
+      }
+    },
+    {
+      "name": "medcalc__pregnancy_calculator",
+      "description": "Tool pregnancy_calculator from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/pregnancy_calculator"
+      }
+    },
+    {
+      "name": "medcalc__revised_cardiac_risk_index",
+      "description": "Tool revised_cardiac_risk_index from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/revised_cardiac_risk_index"
+      }
+    },
+    {
+      "name": "medcalc__child_pugh_score",
+      "description": "Tool child_pugh_score from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/child_pugh_score"
+      }
+    },
+    {
+      "name": "medcalc__steroid_conversion",
+      "description": "Tool steroid_conversion from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/steroid_conversion"
+      }
+    },
+    {
+      "name": "medcalc__calculate_mme",
+      "description": "Tool calculate_mme from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/calculate_mme"
+      }
+    },
+    {
+      "name": "medcalc__maintenance_fluids",
+      "description": "Tool maintenance_fluids from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/maintenance_fluids"
+      }
+    },
+    {
+      "name": "medcalc__corrected_sodium",
+      "description": "Tool corrected_sodium from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/corrected_sodium"
+      }
+    },
+    {
+      "name": "medcalc__meld_3",
+      "description": "Tool meld_3 from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/meld_3"
+      }
+    },
+    {
+      "name": "medcalc__framingham_risk_score",
+      "description": "Tool framingham_risk_score from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/framingham_risk_score"
+      }
+    },
+    {
+      "name": "medcalc__homa_ir",
+      "description": "Tool homa_ir from medcalc",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "medcalc/homa_ir"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_astronomy_picture_of_day",
+      "description": "Tool get_astronomy_picture_of_day from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_astronomy_picture_of_day"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_asteroids_feed",
+      "description": "Tool get_asteroids_feed from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_asteroids_feed"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_asteroid_lookup",
+      "description": "Tool get_asteroid_lookup from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_asteroid_lookup"
+      }
+    },
+    {
+      "name": "nasa-mcp__browse_asteroids",
+      "description": "Tool browse_asteroids from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/browse_asteroids"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_coronal_mass_ejection",
+      "description": "Tool get_coronal_mass_ejection from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_coronal_mass_ejection"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_geomagnetic_storm",
+      "description": "Tool get_geomagnetic_storm from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_geomagnetic_storm"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_solar_flare",
+      "description": "Tool get_solar_flare from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_solar_flare"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_solar_energetic_particle",
+      "description": "Tool get_solar_energetic_particle from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_solar_energetic_particle"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_magnetopause_crossing",
+      "description": "Tool get_magnetopause_crossing from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_magnetopause_crossing"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_radiation_belt_enhancement",
+      "description": "Tool get_radiation_belt_enhancement from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_radiation_belt_enhancement"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_hight_speed_stream",
+      "description": "Tool get_hight_speed_stream from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_hight_speed_stream"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_wsa_enlil_simulation",
+      "description": "Tool get_wsa_enlil_simulation from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_wsa_enlil_simulation"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_notifications",
+      "description": "Tool get_notifications from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_notifications"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_earth_imagery",
+      "description": "Tool get_earth_imagery from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_earth_imagery"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_earth_assets",
+      "description": "Tool get_earth_assets from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_earth_assets"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_epic_imagery",
+      "description": "Tool get_epic_imagery from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_epic_imagery"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_epic_imagery_by_date",
+      "description": "Tool get_epic_imagery_by_date from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_epic_imagery_by_date"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_epic_dates",
+      "description": "Tool get_epic_dates from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_epic_dates"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_exoplanet_data",
+      "description": "Tool get_exoplanet_data from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_exoplanet_data"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_mars_rover_photos",
+      "description": "Tool get_mars_rover_photos from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_mars_rover_photos"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_mars_rover_manifest",
+      "description": "Tool get_mars_rover_manifest from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_mars_rover_manifest"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_papers",
+      "description": "Tool search_papers from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_papers"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_arxiv",
+      "description": "Tool search_arxiv from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_arxiv"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_semantic",
+      "description": "Tool search_semantic from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_semantic"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_openalex",
+      "description": "Tool search_openalex from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_openalex"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_pubmed",
+      "description": "Tool search_pubmed from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_pubmed"
+      }
+    },
+    {
+      "name": "paper-search-mcp__download_with_fallback",
+      "description": "Tool download_with_fallback from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/download_with_fallback"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__create_tensor",
+      "description": "Tool create_tensor from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/create_tensor"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__view_tensor",
+      "description": "Tool view_tensor from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/view_tensor"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__delete_tensor",
+      "description": "Tool delete_tensor from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/delete_tensor"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__add_matrices",
+      "description": "Tool add_matrices from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/add_matrices"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__subtract_matrices",
+      "description": "Tool subtract_matrices from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/subtract_matrices"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__multiply_matrices",
+      "description": "Tool multiply_matrices from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/multiply_matrices"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__scale_matrix",
+      "description": "Tool scale_matrix from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/scale_matrix"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__matrix_inverse",
+      "description": "Tool matrix_inverse from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/matrix_inverse"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__transpose",
+      "description": "Tool transpose from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/transpose"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__determinant",
+      "description": "Tool determinant from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/determinant"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__rank",
+      "description": "Tool rank from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/rank"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__compute_eigen",
+      "description": "Tool compute_eigen from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/compute_eigen"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__qr_decompose",
+      "description": "Tool qr_decompose from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/qr_decompose"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__svd_decompose",
+      "description": "Tool svd_decompose from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/svd_decompose"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__find_orthonormal_basis",
+      "description": "Tool find_orthonormal_basis from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/find_orthonormal_basis"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__change_basis",
+      "description": "Tool change_basis from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/change_basis"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__vector_project",
+      "description": "Tool vector_project from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/vector_project"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__vector_dot_product",
+      "description": "Tool vector_dot_product from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/vector_dot_product"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__vector_cross_product",
+      "description": "Tool vector_cross_product from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/vector_cross_product"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__gradient",
+      "description": "Tool gradient from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/gradient"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__curl",
+      "description": "Tool curl from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/curl"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__divergence",
+      "description": "Tool divergence from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/divergence"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__laplacian",
+      "description": "Tool laplacian from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/laplacian"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__directional_deriv",
+      "description": "Tool directional_deriv from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/directional_deriv"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__plot_vector_field",
+      "description": "Tool plot_vector_field from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/plot_vector_field"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__plot_function",
+      "description": "Tool plot_function from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/plot_function"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "medcalc": [
+      "egfr_epi",
+      "egfr_epi_cr_cys",
+      "bp_children",
+      "bmi_bsa_calculator",
+      "crcl_cockcroft_gault",
+      "map_calculator",
+      "chads2_vasc_score",
+      "corrected_calcium",
+      "qtc_calculator",
+      "wells_pe_criteria",
+      "ibw_abw_calculator",
+      "pregnancy_calculator",
+      "revised_cardiac_risk_index",
+      "child_pugh_score",
+      "steroid_conversion",
+      "calculate_mme",
+      "maintenance_fluids",
+      "corrected_sodium",
+      "meld_3",
+      "framingham_risk_score",
+      "homa_ir"
+    ],
+    "nasa-mcp": [
+      "get_astronomy_picture_of_day",
+      "get_asteroids_feed",
+      "get_asteroid_lookup",
+      "browse_asteroids",
+      "get_coronal_mass_ejection",
+      "get_geomagnetic_storm",
+      "get_solar_flare",
+      "get_solar_energetic_particle",
+      "get_magnetopause_crossing",
+      "get_radiation_belt_enhancement",
+      "get_hight_speed_stream",
+      "get_wsa_enlil_simulation",
+      "get_notifications",
+      "get_earth_imagery",
+      "get_earth_assets",
+      "get_epic_imagery",
+      "get_epic_imagery_by_date",
+      "get_epic_dates",
+      "get_exoplanet_data",
+      "get_mars_rover_photos",
+      "get_mars_rover_manifest"
+    ],
+    "paper-search-mcp": [
+      "search_papers",
+      "search_arxiv",
+      "search_semantic",
+      "search_openalex",
+      "search_pubmed",
+      "download_with_fallback"
+    ],
+    "scientific_computation_mcp": [
+      "create_tensor",
+      "view_tensor",
+      "delete_tensor",
+      "add_matrices",
+      "subtract_matrices",
+      "multiply_matrices",
+      "scale_matrix",
+      "matrix_inverse",
+      "transpose",
+      "determinant",
+      "rank",
+      "compute_eigen",
+      "qr_decompose",
+      "svd_decompose",
+      "find_orthonormal_basis",
+      "change_basis",
+      "vector_project",
+      "vector_dot_product",
+      "vector_cross_product",
+      "gradient",
+      "curl",
+      "divergence",
+      "laplacian",
+      "directional_deriv",
+      "plot_vector_field",
+      "plot_function"
+    ]
+  }
+}

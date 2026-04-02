@@ -61,21 +61,7 @@ export class StdioBridge {
 
   /** Kills child process. */
   kill(): void {
-    this.initialized = false;
-    this.buffer = "";
-    this.toolCache = [];
-    this.rejectPending(new Error("Bridge killed"));
-
-    if (this.child && this.isChildAlive()) {
-      this.child.kill("SIGTERM");
-      setTimeout(() => {
-        if (this.child && this.isChildAlive()) {
-          this.child.kill("SIGKILL");
-        }
-      }, 3_000);
-    }
-
-    this.child = null;
+    this.invalidateBridge(new Error("Bridge killed"));
     this.initPromise = null;
   }
 
@@ -103,15 +89,7 @@ export class StdioBridge {
   }
 
   private async spawnAndInitialize(): Promise<void> {
-    this.initialized = false;
-    this.buffer = "";
-    this.toolCache = [];
-
-    if (this.child && this.isChildAlive()) {
-      this.child.kill("SIGTERM");
-    }
-    this.child = null;
-    this.rejectPending(new Error("Bridge reinitializing"));
+    this.invalidateBridge(new Error("Bridge reinitializing"));
 
     const spawnedChild = spawn(this.command, this.args, {
       stdio: ["pipe", "pipe", "pipe"],
@@ -139,6 +117,7 @@ export class StdioBridge {
         return;
       }
       console.error(`[mcp-child-error] ${error.message}`);
+      this.invalidateBridge(new Error(`MCP child process error: ${error.message}`), spawnedChild);
     });
 
     spawnedChild.on("exit", (code: number | null, signal: NodeJS.Signals | null) => {
@@ -147,9 +126,7 @@ export class StdioBridge {
       }
       const reason = signal ? `signal ${signal}` : `code ${code}`;
       console.error(`[mcp-exit] Child exited with ${reason}`);
-      this.initialized = false;
-      this.child = null;
-      this.rejectPending(new Error(`MCP server exited with ${reason}`));
+      this.invalidateBridge(new Error(`MCP server exited with ${reason}`), spawnedChild, false);
     });
 
     await this.sendRequest(
@@ -188,6 +165,12 @@ export class StdioBridge {
         method,
         params,
       })}\n`,
+      (error?: Error | null) => {
+        if (!error) {
+          return;
+        }
+        this.invalidateBridge(new Error(`Failed to write MCP notification "${method}": ${error.message}`));
+      },
     );
   }
 
@@ -204,9 +187,16 @@ export class StdioBridge {
 
       const id = randomUUID();
       const timeout = timeoutMs ?? this.requestTimeoutMs;
+      const activeChild = this.child;
       const timer = setTimeout(() => {
+        const timeoutError = new Error(`MCP "${method}" timed out after ${timeout}ms`);
+        const pending = this.pending.get(id);
+        if (!pending) {
+          return;
+        }
         this.pending.delete(id);
-        reject(new Error(`MCP "${method}" timed out after ${timeout}ms`));
+        pending.reject(timeoutError);
+        this.invalidateBridge(timeoutError, activeChild);
       }, timeout);
 
       this.pending.set(id, { resolve, reject, timer });
@@ -218,7 +208,9 @@ export class StdioBridge {
         }
         clearTimeout(timer);
         this.pending.delete(id);
-        reject(new Error(`Failed to write MCP "${method}" request: ${error.message}`));
+        const writeError = new Error(`Failed to write MCP "${method}" request: ${error.message}`);
+        reject(writeError);
+        this.invalidateBridge(writeError, activeChild);
       });
     });
   }
@@ -246,13 +238,40 @@ export class StdioBridge {
       } catch {
         const preview = line.slice(0, 200);
         console.error(`[mcp-parse] Non-JSON line from child stdout: ${preview}`);
-        this.rejectPending(new Error("Failed to parse JSON from MCP server stdout"));
+        this.invalidateBridge(new Error("Failed to parse JSON from MCP server stdout"));
       }
     }
   }
 
   private isChildAlive(): boolean {
     return this.child !== null && this.child.exitCode === null && !this.child.killed;
+  }
+
+  private invalidateBridge(
+    error: Error,
+    child: ChildProcess | null = this.child,
+    terminateChild = true,
+  ): void {
+    this.initialized = false;
+    this.buffer = "";
+    this.toolCache = [];
+
+    if (this.child === child) {
+      this.child = null;
+    }
+
+    this.rejectPending(error);
+
+    if (!terminateChild || !child || child.exitCode !== null || child.killed) {
+      return;
+    }
+
+    child.kill("SIGTERM");
+    setTimeout(() => {
+      if (child.exitCode === null && !child.killed) {
+        child.kill("SIGKILL");
+      }
+    }, 3_000);
   }
 
   private rejectPending(error: Error): void {

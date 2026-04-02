@@ -1,54 +1,11 @@
 {
   "generatedAt": "2026-03-26T15:25:34.990843+00:00",
   "source": "results/deployed_compatibility_matrix.json",
+  "template": "sam/poc/template.yaml",
   "tier": "light",
-  "serverCount": 13,
-  "toolCount": 47,
+  "serverCount": 10,
+  "toolCount": 68,
   "tools": [
-    {
-      "name": "bibliomantic-mcp-server__i_ching_divination",
-      "description": "Tool i_ching_divination from bibliomantic-mcp-server",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "bibliomantic-mcp-server/i_ching_divination"
-      }
-    },
-    {
-      "name": "bibliomantic-mcp-server__bibliomantic_consultation",
-      "description": "Tool bibliomantic_consultation from bibliomantic-mcp-server",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "bibliomantic-mcp-server/bibliomantic_consultation"
-      }
-    },
-    {
-      "name": "bibliomantic-mcp-server__get_hexagram_details",
-      "description": "Tool get_hexagram_details from bibliomantic-mcp-server",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "bibliomantic-mcp-server/get_hexagram_details"
-      }
-    },
-    {
-      "name": "bibliomantic-mcp-server__server_statistics",
-      "description": "Tool server_statistics from bibliomantic-mcp-server",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "bibliomantic-mcp-server/server_statistics"
-      }
-    },
     {
       "name": "call-for-papers-mcp__get_events",
       "description": "Tool get_events from call-for-papers-mcp",
@@ -58,61 +15,6 @@
       },
       "annotations": {
         "legacy_name": "call-for-papers-mcp/get_events"
-      }
-    },
-    {
-      "name": "car-price-mcp-main__get_car_brands",
-      "description": "Tool get_car_brands from car-price-mcp-main",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "car-price-mcp-main/get_car_brands"
-      }
-    },
-    {
-      "name": "car-price-mcp-main__search_car_price",
-      "description": "Tool search_car_price from car-price-mcp-main",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "car-price-mcp-main/search_car_price"
-      }
-    },
-    {
-      "name": "car-price-mcp-main__get_vehicles_by_type",
-      "description": "Tool get_vehicles_by_type from car-price-mcp-main",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "car-price-mcp-main/get_vehicles_by_type"
-      }
-    },
-    {
-      "name": "context7__resolve-library-id",
-      "description": "Tool resolve-library-id from context7",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "context7/resolve-library-id"
-      }
-    },
-    {
-      "name": "context7__query-docs",
-      "description": "Tool query-docs from context7",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "context7/query-docs"
       }
     },
     {
@@ -182,47 +84,245 @@
       }
     },
     {
-      "name": "metmuseum-mcp__list-departments",
-      "description": "Tool list-departments from metmuseum-mcp",
+      "name": "math-mcp__add",
+      "description": "Tool add from math-mcp",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
       },
       "annotations": {
-        "legacy_name": "metmuseum-mcp/list-departments"
+        "legacy_name": "math-mcp/add"
       }
     },
     {
-      "name": "metmuseum-mcp__search-museum-objects",
-      "description": "Tool search-museum-objects from metmuseum-mcp",
+      "name": "math-mcp__subtract",
+      "description": "Tool subtract from math-mcp",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
       },
       "annotations": {
-        "legacy_name": "metmuseum-mcp/search-museum-objects"
+        "legacy_name": "math-mcp/subtract"
       }
     },
     {
-      "name": "metmuseum-mcp__get-museum-object",
-      "description": "Tool get-museum-object from metmuseum-mcp",
+      "name": "math-mcp__multiply",
+      "description": "Tool multiply from math-mcp",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
       },
       "annotations": {
-        "legacy_name": "metmuseum-mcp/get-museum-object"
+        "legacy_name": "math-mcp/multiply"
       }
     },
     {
-      "name": "metmuseum-mcp__open-met-explorer",
-      "description": "Tool open-met-explorer from metmuseum-mcp",
+      "name": "math-mcp__division",
+      "description": "Tool division from math-mcp",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
       },
       "annotations": {
-        "legacy_name": "metmuseum-mcp/open-met-explorer"
+        "legacy_name": "math-mcp/division"
+      }
+    },
+    {
+      "name": "math-mcp__sum",
+      "description": "Tool sum from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/sum"
+      }
+    },
+    {
+      "name": "math-mcp__modulo",
+      "description": "Tool modulo from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/modulo"
+      }
+    },
+    {
+      "name": "math-mcp__mean",
+      "description": "Tool mean from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/mean"
+      }
+    },
+    {
+      "name": "math-mcp__median",
+      "description": "Tool median from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/median"
+      }
+    },
+    {
+      "name": "math-mcp__mode",
+      "description": "Tool mode from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/mode"
+      }
+    },
+    {
+      "name": "math-mcp__min",
+      "description": "Tool min from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/min"
+      }
+    },
+    {
+      "name": "math-mcp__max",
+      "description": "Tool max from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/max"
+      }
+    },
+    {
+      "name": "math-mcp__floor",
+      "description": "Tool floor from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/floor"
+      }
+    },
+    {
+      "name": "math-mcp__ceiling",
+      "description": "Tool ceiling from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/ceiling"
+      }
+    },
+    {
+      "name": "math-mcp__round",
+      "description": "Tool round from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/round"
+      }
+    },
+    {
+      "name": "math-mcp__sin",
+      "description": "Tool sin from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/sin"
+      }
+    },
+    {
+      "name": "math-mcp__arcsin",
+      "description": "Tool arcsin from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/arcsin"
+      }
+    },
+    {
+      "name": "math-mcp__cos",
+      "description": "Tool cos from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/cos"
+      }
+    },
+    {
+      "name": "math-mcp__arccos",
+      "description": "Tool arccos from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/arccos"
+      }
+    },
+    {
+      "name": "math-mcp__tan",
+      "description": "Tool tan from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/tan"
+      }
+    },
+    {
+      "name": "math-mcp__arctan",
+      "description": "Tool arctan from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/arctan"
+      }
+    },
+    {
+      "name": "math-mcp__radiansToDegrees",
+      "description": "Tool radiansToDegrees from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/radiansToDegrees"
+      }
+    },
+    {
+      "name": "math-mcp__degreesToRadians",
+      "description": "Tool degreesToRadians from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/degreesToRadians"
       }
     },
     {
@@ -256,28 +356,6 @@
       },
       "annotations": {
         "legacy_name": "okx-mcp/get_candlesticks"
-      }
-    },
-    {
-      "name": "openapi-mcp-server__getApiOverview",
-      "description": "Tool getApiOverview from openapi-mcp-server",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "openapi-mcp-server/getApiOverview"
-      }
-    },
-    {
-      "name": "openapi-mcp-server__getApiOperation",
-      "description": "Tool getApiOperation from openapi-mcp-server",
-      "inputSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "annotations": {
-        "legacy_name": "openapi-mcp-server/getApiOperation"
       }
     },
     {
@@ -479,68 +557,207 @@
       }
     },
     {
-      "name": "weather_mcp__get_current_weather_tool",
-      "description": "Tool get_current_weather_tool from weather_mcp",
+      "name": "wikipedia-mcp__search_wikipedia",
+      "description": "Tool search_wikipedia from wikipedia-mcp",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
       },
       "annotations": {
-        "legacy_name": "weather_mcp/get_current_weather_tool"
+        "legacy_name": "wikipedia-mcp/search_wikipedia"
       }
     },
     {
-      "name": "weather_mcp__get_weather_forecast_tool",
-      "description": "Tool get_weather_forecast_tool from weather_mcp",
+      "name": "wikipedia-mcp__wikipedia_search_wikipedia",
+      "description": "Tool wikipedia_search_wikipedia from wikipedia-mcp",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
       },
       "annotations": {
-        "legacy_name": "weather_mcp/get_weather_forecast_tool"
+        "legacy_name": "wikipedia-mcp/wikipedia_search_wikipedia"
       }
     },
     {
-      "name": "weather_mcp__search_locations_tool",
-      "description": "Tool search_locations_tool from weather_mcp",
+      "name": "wikipedia-mcp__test_wikipedia_connectivity",
+      "description": "Tool test_wikipedia_connectivity from wikipedia-mcp",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
       },
       "annotations": {
-        "legacy_name": "weather_mcp/search_locations_tool"
+        "legacy_name": "wikipedia-mcp/test_wikipedia_connectivity"
       }
     },
     {
-      "name": "weather_mcp__get_live_temp",
-      "description": "Tool get_live_temp from weather_mcp",
+      "name": "wikipedia-mcp__wikipedia_test_wikipedia_connectivity",
+      "description": "Tool wikipedia_test_wikipedia_connectivity from wikipedia-mcp",
       "inputSchema": {
         "type": "object",
         "additionalProperties": true
       },
       "annotations": {
-        "legacy_name": "weather_mcp/get_live_temp"
+        "legacy_name": "wikipedia-mcp/wikipedia_test_wikipedia_connectivity"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_article",
+      "description": "Tool get_article from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_article"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_article",
+      "description": "Tool wikipedia_get_article from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_article"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_summary",
+      "description": "Tool get_summary from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_summary"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_summary",
+      "description": "Tool wikipedia_get_summary from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_summary"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_sections",
+      "description": "Tool get_sections from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_sections"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_sections",
+      "description": "Tool wikipedia_get_sections from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_sections"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_links",
+      "description": "Tool get_links from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_links"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_links",
+      "description": "Tool wikipedia_get_links from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_links"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_coordinates",
+      "description": "Tool get_coordinates from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_coordinates"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_coordinates",
+      "description": "Tool wikipedia_get_coordinates from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_coordinates"
+      }
+    },
+    {
+      "name": "mcp-hn__get_stories",
+      "description": "Tool get_stories from mcp-hn",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-hn/get_stories"
+      }
+    },
+    {
+      "name": "mcp-hn__get_user_info",
+      "description": "Tool get_user_info from mcp-hn",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-hn/get_user_info"
+      }
+    },
+    {
+      "name": "mcp-hn__search_stories",
+      "description": "Tool search_stories from mcp-hn",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-hn/search_stories"
+      }
+    },
+    {
+      "name": "mcp-hn__get_story_info",
+      "description": "Tool get_story_info from mcp-hn",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-hn/get_story_info"
       }
     }
   ],
   "toolsByServer": {
-    "bibliomantic-mcp-server": [
-      "i_ching_divination",
-      "bibliomantic_consultation",
-      "get_hexagram_details",
-      "server_statistics"
-    ],
     "call-for-papers-mcp": [
       "get_events"
-    ],
-    "car-price-mcp-main": [
-      "get_car_brands",
-      "search_car_price",
-      "get_vehicles_by_type"
-    ],
-    "context7": [
-      "resolve-library-id",
-      "query-docs"
     ],
     "fruityvice-mcp": [
       "get_fruit_nutrition"
@@ -552,11 +769,35 @@
       "get_icon_glyphs",
       "get_icon_glyph_by_style"
     ],
-    "metmuseum-mcp": [
-      "list-departments",
-      "search-museum-objects",
-      "get-museum-object",
-      "open-met-explorer"
+    "math-mcp": [
+      "add",
+      "subtract",
+      "multiply",
+      "division",
+      "sum",
+      "modulo",
+      "mean",
+      "median",
+      "mode",
+      "min",
+      "max",
+      "floor",
+      "ceiling",
+      "round",
+      "sin",
+      "arcsin",
+      "cos",
+      "arccos",
+      "tan",
+      "arctan",
+      "radiansToDegrees",
+      "degreesToRadians"
+    ],
+    "mcp-hn": [
+      "get_stories",
+      "get_user_info",
+      "search_stories",
+      "get_story_info"
     ],
     "movie-recommender-mcp": [
       "get_movies"
@@ -564,10 +805,6 @@
     "okx-mcp": [
       "get_price",
       "get_candlesticks"
-    ],
-    "openapi-mcp-server": [
-      "getApiOverview",
-      "getApiOperation"
     ],
     "time-mcp": [
       "get_current_time",
@@ -591,11 +828,21 @@
       "convert_batch",
       "list_supported_units"
     ],
-    "weather_mcp": [
-      "get_current_weather_tool",
-      "get_weather_forecast_tool",
-      "search_locations_tool",
-      "get_live_temp"
+    "wikipedia-mcp": [
+      "search_wikipedia",
+      "wikipedia_search_wikipedia",
+      "test_wikipedia_connectivity",
+      "wikipedia_test_wikipedia_connectivity",
+      "get_article",
+      "wikipedia_get_article",
+      "get_summary",
+      "wikipedia_get_summary",
+      "get_sections",
+      "wikipedia_get_sections",
+      "get_links",
+      "wikipedia_get_links",
+      "get_coordinates",
+      "wikipedia_get_coordinates"
     ]
   }
 }

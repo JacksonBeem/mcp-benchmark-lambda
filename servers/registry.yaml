@@ -144,8 +144,11 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "resolve-library-id",
+        "arguments": {
+          "query": "Next.js authentication",
+          "libraryName": "next.js"
+        }
       }
     },
     {
@@ -170,8 +173,11 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "resolve-library-id",
+        "arguments": {
+          "query": "Next.js authentication",
+          "libraryName": "next.js"
+        }
       }
     },
     {
@@ -196,8 +202,14 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "nix",
+        "arguments": {
+          "action": "search",
+          "query": "firefox",
+          "source": "nixos",
+          "type": "packages",
+          "limit": 5
+        }
       }
     },
     {
@@ -252,8 +264,14 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "nix",
+        "arguments": {
+          "action": "search",
+          "query": "firefox",
+          "source": "nixos",
+          "type": "packages",
+          "limit": 5
+        }
       }
     },
     {
@@ -280,8 +298,15 @@
       ],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "maps_search_nearby",
+        "arguments": {
+          "center": {
+            "value": "40.7580,-73.9855",
+            "isCoordinates": true
+          },
+          "keyword": "restaurant",
+          "radius": 500
+        }
       }
     },
     {
@@ -504,8 +529,10 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "getApiOverview",
+        "arguments": {
+          "id": "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/main/examples/v3.0/petstore.json"
+        }
       },
       "notes": "Local stdio adapter added for Lambda zip/runtime packaging; WSL+npx remains fallback on Windows."
     },
@@ -561,8 +588,14 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "nix",
+        "arguments": {
+          "action": "search",
+          "query": "firefox",
+          "source": "nixos",
+          "type": "packages",
+          "limit": 5
+        }
       }
     },
     {
@@ -806,6 +839,107 @@
           "query": "machine learning"
         }
       }
+    },
+    {
+      "id": 29,
+      "slug": "steam-mcp",
+      "display_name": "Steam MCP",
+      "category": "Media & Entertainment",
+      "domain": "media_entertainment",
+      "tool_count": 10,
+      "repo_url": "https://github.com/algorhythmic/steam-mcp",
+      "repo_dir": "steam-mcp",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/steam-mcp/build/index.js"
+      ],
+      "build_commands": [
+        "npm install",
+        "npm run build"
+      ],
+      "required_env": [
+        "STEAM_API_KEY"
+      ],
+      "expected_tools": [
+        "getCurrentPlayers",
+        "getAppList",
+        "getGameSchema",
+        "getAppDetails",
+        "getGameNews",
+        "getPlayerAchievements",
+        "getUserStatsForGame",
+        "getGlobalStatsForGame",
+        "getSupportedApiList",
+        "getGlobalAchievementPercentages"
+      ],
+      "probe": {
+        "tool_name": "getSupportedApiList",
+        "arguments": {}
+      }
+    },
+    {
+      "id": 30,
+      "slug": "mcp-hn",
+      "display_name": "Hacker News",
+      "category": "Research & Knowledge",
+      "domain": "research_knowledge",
+      "tool_count": 4,
+      "repo_url": "https://github.com/erithwik/mcp-hn",
+      "repo_dir": "mcp-hn",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/mcp-hn/stdio-adapter.mjs",
+        "python -m mcp_hn.server"
+      ],
+      "build_commands": [],
+      "required_env": [],
+      "expected_tools": [
+        "get_stories",
+        "get_user_info",
+        "search_stories",
+        "get_story_info"
+      ],
+      "probe": {
+        "tool_name": "get_stories",
+        "arguments": {
+          "story_type": "top",
+          "num_stories": 3
+        }
+      }
+    },
+    {
+      "id": 31,
+      "slug": "arxiv-mcp-server",
+      "display_name": "ArXiv",
+      "category": "Research",
+      "domain": "research",
+      "tool_count": 4,
+      "repo_url": "https://github.com/blazickjp/arxiv-mcp-server",
+      "repo_dir": "arxiv-mcp-server",
+      "runtime": "node",
+      "deploy_target": "lambda_zip",
+      "start_commands": [
+        "node servers/arxiv-mcp-server/stdio-adapter.mjs",
+        "python -m arxiv_mcp_server"
+      ],
+      "build_commands": [],
+      "required_env": [],
+      "expected_tools": [
+        "search_papers",
+        "download_paper",
+        "list_papers",
+        "read_paper"
+      ],
+      "probe": {
+        "tool_name": "search_papers",
+        "arguments": {
+          "query": "transformer architecture",
+          "max_results": 3
+        }
+      },
+      "notes": "Lambda adapter preserves the core tool names and local-storage workflow using arXiv HTTP plus local metadata caching."
     }
   ]
 }

@@ -122,21 +122,51 @@ aws cloudformation describe-stacks --stack-name mcp-benchmark --region us-east-1
 python -m harness.cli deployed-compatibility --endpoint https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod
 ```
 
-6. Check the three MCP transport endpoints directly:
+6. Run the deployed evaluation harness across assigned servers:
+```bash
+python -m harness.cli deployed-eval --endpoint https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod --mode auto
+```
+
+Probe-only evaluation:
+```bash
+python -m harness.cli deployed-eval --endpoint https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod --mode probe
+```
+
+Chain-only evaluation:
+```bash
+python -m harness.cli deployed-eval --endpoint https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod --mode chain
+```
+
+Target a single deployed server:
+```bash
+python -m harness.cli deployed-eval --endpoint https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod --mode auto --server arxiv-mcp-server
+```
+
+Include Lambda config and CloudWatch REPORT metrics in the evaluation report:
+```bash
+python -m harness.cli deployed-eval --endpoint https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod --mode auto --lambda-metrics --aws-region us-east-1
+```
+
+This writes:
+- `results/deployed_chain_report.json` (machine-readable deployed scenario/probe report)
+- per-step request/response sizes, durations, and tool outputs
+- optional Lambda config plus CloudWatch-derived duration, billed duration, init duration, and memory metrics
+
+7. Check the three MCP transport endpoints directly:
 ```bash
 curl.exe -i -I "https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/light/mcp"
 curl.exe -i -I "https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/medium/mcp"
 curl.exe -i -I "https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/heavy/mcp"
 ```
 
-7. Tail CloudWatch logs while debugging a tier:
+8. Tail CloudWatch logs while debugging a tier:
 ```powershell
 aws logs tail /aws/lambda/mcp-bench-light --since 10m --follow --region us-east-1
 aws logs tail /aws/lambda/mcp-bench-medium --since 10m --follow --region us-east-1
 aws logs tail /aws/lambda/mcp-bench-heavy --since 10m --follow --region us-east-1
 ```
 
-8. Verify deployed timeout and memory settings:
+9. Verify deployed timeout and memory settings:
 ```powershell
 aws lambda get-function-configuration --function-name mcp-bench-light --region us-east-1 --query "{Timeout:Timeout,MemorySize:MemorySize}"
 aws lambda get-function-configuration --function-name mcp-bench-medium --region us-east-1 --query "{Timeout:Timeout,MemorySize:MemorySize}"
@@ -147,6 +177,7 @@ Notes:
 - The current template sets all benchmark Lambdas to the maximum timeout of `900` seconds.
 - `sam/poc/template.yaml` is the source of truth for which servers are assigned to each tier.
 - `results/deployed_compatibility_matrix.json` is the best current source of truth for live Lambda MCP health.
+- `results/deployed_chain_report.json` is the best current source of truth for deployed tool-call and chained-scenario behavior.
 
 Generate deployment manifests from the same registry source:
 ```bash

@@ -280,6 +280,7 @@ async function resolveToolCall(toolName: string): Promise<{ serverName: string; 
     if (matches.length > 1) {
       throw new Error(`Ambiguous tool "${toolName}". Use "server${TOOL_NAME_SEPARATOR}tool" format.`);
     }
+    throw new Error(`Unknown tool "${toolName}"`);
   }
 
   const matches: Array<{ serverName: string; bareToolName: string }> = [];

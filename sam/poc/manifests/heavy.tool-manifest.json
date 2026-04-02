@@ -1,10 +1,627 @@
 {
   "generatedAt": "2026-03-26T15:25:34.990843+00:00",
   "source": "results/deployed_compatibility_matrix.json",
+  "template": "sam/poc/template.yaml",
   "tier": "heavy",
-  "serverCount": 4,
-  "toolCount": 74,
+  "serverCount": 10,
+  "toolCount": 134,
   "tools": [
+    {
+      "name": "biomcp__search_trial",
+      "description": "Tool search_trial from biomcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "biomcp/search_trial"
+      }
+    },
+    {
+      "name": "biomcp__search_trials",
+      "description": "Tool search_trials from biomcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "biomcp/search_trials"
+      }
+    },
+    {
+      "name": "biomcp__get_trial",
+      "description": "Tool get_trial from biomcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "biomcp/get_trial"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getNetworks",
+      "description": "Tool getNetworks from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getNetworks"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getCapabilities",
+      "description": "Tool getCapabilities from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getCapabilities"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getNetworkDexes",
+      "description": "Tool getNetworkDexes from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getNetworkDexes"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getNetworkPools",
+      "description": "Tool getNetworkPools from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getNetworkPools"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getDexPools",
+      "description": "Tool getDexPools from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getDexPools"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getNetworkPoolsFilter",
+      "description": "Tool getNetworkPoolsFilter from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getNetworkPoolsFilter"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getPoolDetails",
+      "description": "Tool getPoolDetails from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getPoolDetails"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getPoolOHLCV",
+      "description": "Tool getPoolOHLCV from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getPoolOHLCV"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getPoolTransactions",
+      "description": "Tool getPoolTransactions from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getPoolTransactions"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getTokenDetails",
+      "description": "Tool getTokenDetails from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getTokenDetails"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getTokenPools",
+      "description": "Tool getTokenPools from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getTokenPools"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getTokenMultiPrices",
+      "description": "Tool getTokenMultiPrices from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getTokenMultiPrices"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__search",
+      "description": "Tool search from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/search"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getStats",
+      "description": "Tool getStats from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getStats"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__search-models",
+      "description": "Tool search-models from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/search-models"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get-model-info",
+      "description": "Tool get-model-info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get-model-info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__search-datasets",
+      "description": "Tool search-datasets from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/search-datasets"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get-dataset-info",
+      "description": "Tool get-dataset-info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get-dataset-info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__search-spaces",
+      "description": "Tool search-spaces from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/search-spaces"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get-space-info",
+      "description": "Tool get-space-info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get-space-info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get-paper-info",
+      "description": "Tool get-paper-info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get-paper-info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get-daily-papers",
+      "description": "Tool get-daily-papers from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get-daily-papers"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__search-collections",
+      "description": "Tool search-collections from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/search-collections"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get-collection-info",
+      "description": "Tool get-collection-info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get-collection-info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__search_models",
+      "description": "Tool search_models from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/search_models"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get_model_info",
+      "description": "Tool get_model_info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get_model_info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__search_datasets",
+      "description": "Tool search_datasets from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/search_datasets"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get_dataset_info",
+      "description": "Tool get_dataset_info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get_dataset_info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__search_spaces",
+      "description": "Tool search_spaces from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/search_spaces"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get_space_info",
+      "description": "Tool get_space_info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get_space_info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get_paper_info",
+      "description": "Tool get_paper_info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get_paper_info"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get_daily_papers",
+      "description": "Tool get_daily_papers from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get_daily_papers"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__search_collections",
+      "description": "Tool search_collections from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/search_collections"
+      }
+    },
+    {
+      "name": "huggingface-mcp-server__get_collection_info",
+      "description": "Tool get_collection_info from huggingface-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "huggingface-mcp-server/get_collection_info"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_search_nearby",
+      "description": "Tool maps_search_nearby from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_search_nearby"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_place_details",
+      "description": "Tool maps_place_details from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_place_details"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_geocode",
+      "description": "Tool maps_geocode from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_geocode"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_reverse_geocode",
+      "description": "Tool maps_reverse_geocode from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_reverse_geocode"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_distance_matrix",
+      "description": "Tool maps_distance_matrix from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_distance_matrix"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_directions",
+      "description": "Tool maps_directions from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_directions"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_elevation",
+      "description": "Tool maps_elevation from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_elevation"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_search_places",
+      "description": "Tool maps_search_places from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_search_places"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_timezone",
+      "description": "Tool maps_timezone from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_timezone"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_weather",
+      "description": "Tool maps_weather from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_weather"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_explore_area",
+      "description": "Tool maps_explore_area from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_explore_area"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_plan_route",
+      "description": "Tool maps_plan_route from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_plan_route"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_compare_places",
+      "description": "Tool maps_compare_places from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_compare_places"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_air_quality",
+      "description": "Tool maps_air_quality from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_air_quality"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_static_map",
+      "description": "Tool maps_static_map from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_static_map"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_batch_geocode",
+      "description": "Tool maps_batch_geocode from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_batch_geocode"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_search_along_route",
+      "description": "Tool maps_search_along_route from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_search_along_route"
+      }
+    },
+    {
+      "name": "mcp-nixos__nix",
+      "description": "Tool nix from mcp-nixos",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-nixos/nix"
+      }
+    },
+    {
+      "name": "mcp-nixos__nix_versions",
+      "description": "Tool nix_versions from mcp-nixos",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-nixos/nix_versions"
+      }
+    },
     {
       "name": "medcalc__egfr_epi",
       "description": "Tool egfr_epi from medcalc",
@@ -818,9 +1435,125 @@
       "annotations": {
         "legacy_name": "scientific_computation_mcp/plot_function"
       }
+    },
+    {
+      "name": "arxiv-mcp-server__search_papers",
+      "description": "Tool search_papers from arxiv-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "arxiv-mcp-server/search_papers"
+      }
+    },
+    {
+      "name": "arxiv-mcp-server__download_paper",
+      "description": "Tool download_paper from arxiv-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "arxiv-mcp-server/download_paper"
+      }
+    },
+    {
+      "name": "arxiv-mcp-server__list_papers",
+      "description": "Tool list_papers from arxiv-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "arxiv-mcp-server/list_papers"
+      }
+    },
+    {
+      "name": "arxiv-mcp-server__read_paper",
+      "description": "Tool read_paper from arxiv-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "arxiv-mcp-server/read_paper"
+      }
     }
   ],
   "toolsByServer": {
+    "arxiv-mcp-server": [
+      "search_papers",
+      "download_paper",
+      "list_papers",
+      "read_paper"
+    ],
+    "biomcp": [
+      "search_trial",
+      "search_trials",
+      "get_trial"
+    ],
+    "dexpaprika-mcp": [
+      "getNetworks",
+      "getCapabilities",
+      "getNetworkDexes",
+      "getNetworkPools",
+      "getDexPools",
+      "getNetworkPoolsFilter",
+      "getPoolDetails",
+      "getPoolOHLCV",
+      "getPoolTransactions",
+      "getTokenDetails",
+      "getTokenPools",
+      "getTokenMultiPrices",
+      "search",
+      "getStats"
+    ],
+    "huggingface-mcp-server": [
+      "search-models",
+      "get-model-info",
+      "search-datasets",
+      "get-dataset-info",
+      "search-spaces",
+      "get-space-info",
+      "get-paper-info",
+      "get-daily-papers",
+      "search-collections",
+      "get-collection-info",
+      "search_models",
+      "get_model_info",
+      "search_datasets",
+      "get_dataset_info",
+      "search_spaces",
+      "get_space_info",
+      "get_paper_info",
+      "get_daily_papers",
+      "search_collections",
+      "get_collection_info"
+    ],
+    "mcp-google-map": [
+      "maps_search_nearby",
+      "maps_place_details",
+      "maps_geocode",
+      "maps_reverse_geocode",
+      "maps_distance_matrix",
+      "maps_directions",
+      "maps_elevation",
+      "maps_search_places",
+      "maps_timezone",
+      "maps_weather",
+      "maps_explore_area",
+      "maps_plan_route",
+      "maps_compare_places",
+      "maps_air_quality",
+      "maps_static_map",
+      "maps_batch_geocode",
+      "maps_search_along_route"
+    ],
+    "mcp-nixos": [
+      "nix",
+      "nix_versions"
+    ],
     "medcalc": [
       "egfr_epi",
       "egfr_epi_cr_cys",

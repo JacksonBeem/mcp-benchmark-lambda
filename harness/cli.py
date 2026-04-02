@@ -371,5 +371,93 @@ def deployed_compatibility(
         click.echo(f"  {status}: {count}")
 
 
+@main.command(name="deployed-eval")
+@click.option("--endpoint", required=True, type=str)
+@click.option(
+    "--registry",
+    type=click.Path(path_type=Path, exists=True, dir_okay=False),
+    default=Path("servers/registry.yaml"),
+    show_default=True,
+)
+@click.option(
+    "--template",
+    type=click.Path(path_type=Path, exists=True, dir_okay=False),
+    default=Path("sam/poc/template.yaml"),
+    show_default=True,
+)
+@click.option(
+    "--output",
+    type=click.Path(path_type=Path, dir_okay=False),
+    default=Path("results/deployed_chain_report.json"),
+    show_default=True,
+)
+@click.option(
+    "--mode",
+    type=click.Choice(["auto", "probe", "chain"], case_sensitive=False),
+    default="auto",
+    show_default=True,
+    help="auto: use built-in chains when available and probe fallback for the rest.",
+)
+@click.option(
+    "--server",
+    "servers",
+    multiple=True,
+    help="Optional slug filter. Repeat to target a subset of deployed servers.",
+)
+@click.option(
+    "--lambda-metrics/--no-lambda-metrics",
+    default=False,
+    show_default=True,
+    help="Enrich the report with Lambda config and CloudWatch REPORT metrics via AWS CLI.",
+)
+@click.option(
+    "--aws-region",
+    type=str,
+    default="us-east-1",
+    show_default=True,
+    help="AWS region used when collecting Lambda metrics.",
+)
+def deployed_eval(
+    endpoint: str,
+    registry: Path,
+    template: Path,
+    output: Path,
+    mode: str,
+    servers: tuple[str, ...],
+    lambda_metrics: bool,
+    aws_region: str,
+) -> None:
+    """
+    Run deterministic deployed MCP evaluation against every assigned server.
+    Supports single-step probes and built-in chained tool scenarios.
+    """
+    from harness.deployed_chains import run_deployed_chain_report_sync
+
+    report = run_deployed_chain_report_sync(
+        endpoint_url=endpoint,
+        registry_path=registry,
+        template_path=template,
+        output_path=output,
+        mode=mode,
+        include_servers=list(servers),
+        lambda_metrics=lambda_metrics,
+        aws_region=aws_region,
+    )
+    click.echo(f"Deployed evaluation report written to: {output}")
+    click.echo(f"Endpoint: {endpoint}")
+    click.echo(f"Mode: {mode}")
+    click.echo(f"Total servers: {report.total_servers}")
+    if report.lambda_metrics_enabled:
+        click.echo(f"Lambda metrics region: {aws_region}")
+        for metric in report.lambda_metrics:
+            click.echo(
+                f"  lambda tier={metric.tier} samples={metric.samples} "
+                f"mem={metric.configured_memory_mb or 'n/a'}MB "
+                f"peak_mem={metric.max_memory_used_max_mb or 'n/a'}MB"
+            )
+    for status, count in sorted(report.status_counts.items()):
+        click.echo(f"  {status}: {count}")
+
+
 if __name__ == "__main__":
     main()

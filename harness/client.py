@@ -5,6 +5,7 @@ Measures t_connect, t_first_byte, t_total per request.
 
 from __future__ import annotations
 
+import json
 import time
 from typing import Any
 
@@ -25,19 +26,23 @@ class McpHttpClient:
     ) -> dict[str, Any]:
         """POST /{tier}/{server_name}/{tool_name}. Returns timing + result dict."""
         path = f"/{tier}/{server_name}/{tool_name}"
+        request_bytes = len(json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
         t_start = time.perf_counter_ns()
 
         try:
             response = await self.client.post(path, json=payload)
             t_end = time.perf_counter_ns()
             server_duration = float(response.headers.get("X-Duration-Ms", "0"))
+            response_bytes = len(response.content)
 
             return {
                 "t_connect_ms": 0.0,
                 "t_first_byte_ms": 0.0,
                 "t_total_ms": (t_end - t_start) / 1e6,
                 "status": response.status_code,
-                "payload_bytes": len(response.content),
+                "payload_bytes": response_bytes,
+                "request_bytes": request_bytes,
+                "response_bytes": response_bytes,
                 "body": response.content,
                 "error": None if response.status_code == 200 else response.text[:500],
                 "upstream_rate_limited": response.status_code == 429,
@@ -51,6 +56,8 @@ class McpHttpClient:
                 "t_total_ms": (t_end - t_start) / 1e6,
                 "status": 504,
                 "payload_bytes": 0,
+                "request_bytes": request_bytes,
+                "response_bytes": 0,
                 "body": b"",
                 "error": f"Timeout: {error}",
                 "upstream_rate_limited": False,
@@ -77,10 +84,12 @@ class McpHttpClient:
         if params is not None:
             body["params"] = params
 
+        request_bytes = len(json.dumps(body, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
         t_start = time.perf_counter_ns()
         try:
             response = await self.client.post(path, json=body, headers=headers)
             t_end = time.perf_counter_ns()
+            response_bytes = len(response.content)
             parsed_json: dict[str, Any] | None
             try:
                 maybe_json = response.json()
@@ -93,7 +102,9 @@ class McpHttpClient:
                 "t_first_byte_ms": 0.0,
                 "t_total_ms": (t_end - t_start) / 1e6,
                 "status": response.status_code,
-                "payload_bytes": len(response.content),
+                "payload_bytes": response_bytes,
+                "request_bytes": request_bytes,
+                "response_bytes": response_bytes,
                 "body": response.text,
                 "json": parsed_json,
                 "error": None if response.status_code == 200 else response.text[:500],
@@ -109,6 +120,8 @@ class McpHttpClient:
                 "t_total_ms": (t_end - t_start) / 1e6,
                 "status": 504,
                 "payload_bytes": 0,
+                "request_bytes": request_bytes,
+                "response_bytes": 0,
                 "body": "",
                 "json": None,
                 "error": f"Timeout: {error}",
@@ -116,6 +129,48 @@ class McpHttpClient:
                 "server_duration_ms": 0.0,
                 "session_id": session_id,
             }
+
+    async def mcp_initialize_session(self, tier: str) -> dict[str, Any]:
+        """Initialize an MCP session for a tier and send initialized notification."""
+        init_result = await self.mcp_request(tier, "initialize", params={}, rpc_id=1)
+        session_id = init_result.get("session_id")
+        notify_result = await self.mcp_request(
+            tier,
+            "notifications/initialized",
+            params={},
+            rpc_id=None,
+            session_id=session_id if isinstance(session_id, str) else None,
+        )
+        return {
+            "initialize": init_result,
+            "initialized_notification": notify_result,
+            "session_id": (
+                session_id
+                if isinstance(session_id, str) and session_id
+                else notify_result.get("session_id")
+            ),
+        }
+
+    async def mcp_list_tools(self, tier: str, session_id: str | None = None) -> dict[str, Any]:
+        """List tools for a tier over JSON-RPC."""
+        return await self.mcp_request(tier, "tools/list", params={}, rpc_id=2, session_id=session_id)
+
+    async def mcp_call_tool(
+        self,
+        tier: str,
+        tool_name: str,
+        arguments: dict[str, Any],
+        session_id: str | None = None,
+        rpc_id: str | int = 3,
+    ) -> dict[str, Any]:
+        """Call a single MCP tool over JSON-RPC."""
+        return await self.mcp_request(
+            tier,
+            "tools/call",
+            params={"name": tool_name, "arguments": arguments},
+            rpc_id=rpc_id,
+            session_id=session_id,
+        )
 
     async def mcp_head(self, tier: str) -> dict[str, Any]:
         """HEAD /{tier}/mcp. Useful for connector discovery checks."""

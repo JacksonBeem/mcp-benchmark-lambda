@@ -43,6 +43,14 @@ runtime_candidates() {
                 "servers/${server}/packages/mcp/dist/index.js" \
                 "servers/${server}/packages/mcp/package.json"
             ;;
+        arxiv-mcp-server)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
+        mcp-hn)
+            printf '%s\n' \
+                "servers/${server}/stdio-adapter.mjs"
+            ;;
         biomcp)
             printf '%s\n' \
                 "servers/${server}/stdio-adapter.mjs"
@@ -206,6 +214,22 @@ copy_node_server_runtime() {
             cp "${src}/packages/mcp/package-lock.json" "${dst}/package-lock.json"
         fi
         install_prod_deps "${dst}"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "arxiv-mcp-server" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
+        rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
+        find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
+        find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+        return 0
+    fi
+
+    if [ "${server}" = "mcp-hn" ]; then
+        cp "${src}/stdio-adapter.mjs" "${dst}/stdio-adapter.mjs"
         rm -rf "${dst}/.claude" "${dst}/.agents" "${dst}/wikipedia-mcp-env" "${dst}/node_modules/.bin" 2>/dev/null || true
         find "${dst}" -type d -path "*/node_modules/.bin" -prune -exec rm -rf {} + 2>/dev/null || true
         find "${dst}" -type d \( -name tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true

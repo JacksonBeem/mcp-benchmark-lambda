@@ -27,14 +27,12 @@ Resources:
       FunctionName: mcp-bench-light
       MemorySize: 512
       AutoPublishAlias: live
-      ProvisionedConcurrencyConfig:
-        ProvisionedConcurrentExecutions: 1
       CodeUri: runtime/light
       Environment:
         Variables:
           TIER: light
           COLD_START_NONCE: !Ref ColdStartNonce
-          MCP_SERVERS: "bibliomantic-mcp-server:node servers/bibliomantic-mcp-server/stdio-adapter.mjs,call-for-papers-mcp:node servers/call-for-papers-mcp/stdio-adapter.mjs,car-price-mcp-main:node servers/car-price-mcp-main/stdio-adapter.mjs,context7:node servers/context7/dist/index.js,fruityvice-mcp:node servers/fruityvice-mcp/stdio-adapter.mjs,hugeicons-mcp-server:node servers/hugeicons-mcp-server/build/index.js,metmuseum-mcp:node servers/metmuseum-mcp/dist/index.js,movie-recommender-mcp:node servers/movie-recommender-mcp/stdio-adapter.mjs,okx-mcp:node servers/okx-mcp/build/index.js,openapi-mcp-server:node servers/openapi-mcp-server/stdio-adapter.mjs,time-mcp:node servers/time-mcp/stdio-adapter.mjs,unit-converter-mcp:node servers/unit-converter-mcp/stdio-adapter.mjs,weather_mcp:node servers/weather_mcp/stdio-adapter.mjs"
+          MCP_SERVERS: "fruityvice-mcp:node servers/fruityvice-mcp/stdio-adapter.mjs,math-mcp:node servers/math-mcp/build/index.js,call-for-papers-mcp:node servers/call-for-papers-mcp/stdio-adapter.mjs,mcp-hn:node servers/mcp-hn/stdio-adapter.mjs,hugeicons-mcp-server:node servers/hugeicons-mcp-server/build/index.js,movie-recommender-mcp:node servers/movie-recommender-mcp/stdio-adapter.mjs,time-mcp:node servers/time-mcp/stdio-adapter.mjs,unit-converter-mcp:node servers/unit-converter-mcp/stdio-adapter.mjs,okx-mcp:node servers/okx-mcp/build/index.js,wikipedia-mcp:node servers/wikipedia-mcp/stdio-adapter.mjs"
       Events:
         McpTransport:
           Type: HttpApi
@@ -83,7 +81,7 @@ Resources:
         Variables:
           TIER: medium
           COLD_START_NONCE: !Ref ColdStartNonce
-          MCP_SERVERS: "biomcp:node servers/biomcp/stdio-adapter.mjs,dexpaprika-mcp:node servers/dexpaprika-mcp/dist/index.js,game-trends-mcp:node servers/game-trends-mcp/stdio-adapter.mjs,huggingface-mcp-server:node servers/huggingface-mcp-server/stdio-adapter.mjs,math-mcp:node servers/math-mcp/build/index.js,mcp-google-map:node servers/mcp-google-map/dist/cli.js --stdio,mcp-nixos:node servers/mcp-nixos/stdio-adapter.mjs,mcp-osint-server:node servers/mcp-osint-server/stdio-adapter.mjs,mcp-server-nationalparks:node servers/mcp-server-nationalparks/build/index.js,wikipedia-mcp:node servers/wikipedia-mcp/stdio-adapter.mjs"
+          MCP_SERVERS: "bibliomantic-mcp-server:node servers/bibliomantic-mcp-server/stdio-adapter.mjs,car-price-mcp-main:node servers/car-price-mcp-main/stdio-adapter.mjs,game-trends-mcp:node servers/game-trends-mcp/stdio-adapter.mjs,metmuseum-mcp:node servers/metmuseum-mcp/dist/index.js,mcp-server-nationalparks:node servers/mcp-server-nationalparks/build/index.js,openapi-mcp-server:node servers/openapi-mcp-server/stdio-adapter.mjs,weather_mcp:node servers/weather_mcp/stdio-adapter.mjs,mcp-osint-server:node servers/mcp-osint-server/stdio-adapter.mjs,context7:node servers/context7/dist/index.js,steam-mcp:node servers/steam-mcp/build/index.js"
       Events:
         MediumProxy:
           Type: HttpApi
@@ -114,7 +112,7 @@ Resources:
         Variables:
           TIER: heavy
           COLD_START_NONCE: !Ref ColdStartNonce
-          MCP_SERVERS: "medcalc:node servers/medcalc/stdio-adapter.mjs,nasa-mcp:node servers/nasa-mcp/stdio-adapter.mjs,paper-search-mcp:node servers/paper-search-mcp/stdio-adapter.mjs,scientific_computation_mcp:node servers/scientific_computation_mcp/stdio-adapter.mjs"
+          MCP_SERVERS: "biomcp:node servers/biomcp/stdio-adapter.mjs,dexpaprika-mcp:node servers/dexpaprika-mcp/dist/index.js,mcp-google-map:node servers/mcp-google-map/dist/cli.js --stdio,nasa-mcp:node servers/nasa-mcp/stdio-adapter.mjs,mcp-nixos:node servers/mcp-nixos/stdio-adapter.mjs,paper-search-mcp:node servers/paper-search-mcp/stdio-adapter.mjs,scientific_computation_mcp:node servers/scientific_computation_mcp/stdio-adapter.mjs,medcalc:node servers/medcalc/stdio-adapter.mjs,arxiv-mcp-server:node servers/arxiv-mcp-server/stdio-adapter.mjs,huggingface-mcp-server:node servers/huggingface-mcp-server/stdio-adapter.mjs"
       Events:
         HeavyProxy:
           Type: HttpApi

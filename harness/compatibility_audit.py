@@ -15,6 +15,7 @@ from harness.models import ToolCall
 
 
 class ProbeSpec(BaseModel):
+    id: str | None = None
     tool_name: str | None = None
     arguments: dict[str, object] = Field(default_factory=dict)
 
@@ -35,6 +36,7 @@ class ServerRegistryEntry(BaseModel):
     required_env: list[str] = Field(default_factory=list)
     expected_tools: list[str] = Field(default_factory=list)
     probe: ProbeSpec = Field(default_factory=ProbeSpec)
+    probe_variants: list[ProbeSpec] = Field(default_factory=list)
     notes: str | None = None
 
 
@@ -89,7 +91,10 @@ def _load_registry_document(path: Path) -> RegistryDocument:
     return RegistryDocument.model_validate(raw)
 
 
-def _pick_probe_tool(entry: ServerRegistryEntry, available_tools: list[str]) -> str | None:
+def _pick_probe_tool(entry: ServerRegistryEntry, available_tools: list[str], run_index: int = 0) -> str | None:
+    selected_probe, _ = select_probe_variant(entry, run_index=run_index)
+    if selected_probe and selected_probe.tool_name and selected_probe.tool_name in available_tools:
+        return selected_probe.tool_name
     if entry.probe.tool_name and entry.probe.tool_name in available_tools:
         return entry.probe.tool_name
     for expected in entry.expected_tools:
@@ -98,6 +103,24 @@ def _pick_probe_tool(entry: ServerRegistryEntry, available_tools: list[str]) -> 
     if available_tools:
         return available_tools[0]
     return None
+
+
+def get_probe_variants(entry: ServerRegistryEntry) -> list[ProbeSpec]:
+    if entry.probe_variants:
+        return entry.probe_variants
+    if entry.probe.tool_name is not None or entry.probe.arguments:
+        return [entry.probe]
+    return []
+
+
+def select_probe_variant(entry: ServerRegistryEntry, run_index: int = 0) -> tuple[ProbeSpec | None, str | None]:
+    variants = get_probe_variants(entry)
+    if not variants:
+        return None, None
+    selected = variants[run_index % len(variants)]
+    variant_index = run_index % len(variants)
+    variant_id = selected.id or f"variant_{variant_index + 1}"
+    return selected, variant_id
 
 
 async def _resolve_command(
@@ -121,6 +144,7 @@ async def run_compatibility_audit(
     output_path: Path,
     probe_logs_dir: Path,
     timeout_s: float = 25.0,
+    run_index: int = 0,
 ) -> CompatibilityReport:
     registry = _load_registry_document(registry_path)
     probe_logs_dir.mkdir(parents=True, exist_ok=True)
@@ -162,7 +186,8 @@ async def run_compatibility_audit(
             )
             continue
 
-        probe_tool = _pick_probe_tool(entry, available_tools)
+        selected_probe, _ = select_probe_variant(entry, run_index=run_index)
+        probe_tool = _pick_probe_tool(entry, available_tools, run_index=run_index)
         if not probe_tool:
             results.append(
                 CompatibilityResult(
@@ -179,7 +204,9 @@ async def run_compatibility_audit(
             continue
 
         payload: dict[str, object]
-        if entry.probe.tool_name and probe_tool == entry.probe.tool_name:
+        if selected_probe and selected_probe.tool_name and probe_tool == selected_probe.tool_name:
+            payload = dict(selected_probe.arguments)
+        elif entry.probe.tool_name and probe_tool == entry.probe.tool_name:
             payload = dict(entry.probe.arguments)
         else:
             payload = {}
@@ -234,6 +261,7 @@ def run_compatibility_audit_sync(
     output_path: Path,
     probe_logs_dir: Path,
     timeout_s: float = 25.0,
+    run_index: int = 0,
 ) -> CompatibilityReport:
     return asyncio.run(
         run_compatibility_audit(
@@ -241,5 +269,6 @@ def run_compatibility_audit_sync(
             output_path=output_path,
             probe_logs_dir=probe_logs_dir,
             timeout_s=timeout_s,
+            run_index=run_index,
         )
     )

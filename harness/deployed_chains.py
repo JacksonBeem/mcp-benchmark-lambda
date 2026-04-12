@@ -19,6 +19,7 @@ from harness.deployed_compatibility import (
     DeployedToolDefinition,
     _extract_tools,
     _tier_probe_tool,
+    _tool_matches_entry,
 )
 
 
@@ -26,6 +27,11 @@ class ScenarioStepSpec(BaseModel):
     tool_name: str
     arguments: dict[str, Any] = Field(default_factory=dict)
     save_as: str | None = None
+
+
+class ChainScenarioVariant(BaseModel):
+    id: str
+    steps: list[ScenarioStepSpec] = Field(default_factory=list)
 
 
 class ScenarioStepResult(BaseModel):
@@ -39,6 +45,7 @@ class ScenarioStepResult(BaseModel):
     http_status: int | None = None
     duration_ms: float | None = None
     server_duration_ms: float | None = None
+    reported_duration_ms: float | None = None
     status: str
     rpc_error_code: int | None = None
     rpc_error_message: str | None = None
@@ -54,6 +61,8 @@ class ServerChainResult(BaseModel):
     tier: str | None = None
     mode: str
     scenario_name: str | None = None
+    probe_variant_id: str | None = None
+    chain_variant_id: str | None = None
     listed_tools: list[str] = Field(default_factory=list)
     status: str
     steps: list[ScenarioStepResult] = Field(default_factory=list)
@@ -100,6 +109,7 @@ class DeployedChainReport(BaseModel):
     started_at: str | None = None
     finished_at: str | None = None
     deployment_mode: str | None = None
+    run_index: int = 0
     endpoint_url: str
     registry_path: str
     template_path: str
@@ -112,75 +122,256 @@ class DeployedChainReport(BaseModel):
     results: list[ServerChainResult]
 
 
-CHAIN_SCENARIOS: dict[str, list[ScenarioStepSpec]] = {
+CHAIN_SCENARIOS: dict[str, list[ChainScenarioVariant]] = {
     "arxiv-mcp-server": [
-        ScenarioStepSpec(
-            tool_name="search_papers",
-            arguments={"query": "transformer architecture", "max_results": 3},
-            save_as="search",
+        ChainScenarioVariant(
+            id="transformer_architecture",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_papers",
+                    arguments={"query": "transformer architecture", "max_results": 3},
+                    save_as="search",
+                ),
+                ScenarioStepSpec(
+                    tool_name="download_paper",
+                    arguments={"paper_id": "$search.0.paper_id"},
+                    save_as="download",
+                ),
+                ScenarioStepSpec(
+                    tool_name="read_paper",
+                    arguments={"paper_id": "$download.paper_id"},
+                ),
+            ],
         ),
-        ScenarioStepSpec(
-            tool_name="download_paper",
-            arguments={"paper_id": "$search.0.paper_id"},
-            save_as="download",
+        ChainScenarioVariant(
+            id="vision_transformer",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_papers",
+                    arguments={"query": "vision transformer", "max_results": 3},
+                    save_as="search",
+                ),
+                ScenarioStepSpec(
+                    tool_name="download_paper",
+                    arguments={"paper_id": "$search.0.paper_id"},
+                    save_as="download",
+                ),
+                ScenarioStepSpec(
+                    tool_name="read_paper",
+                    arguments={"paper_id": "$download.paper_id"},
+                ),
+            ],
         ),
-        ScenarioStepSpec(
-            tool_name="read_paper",
-            arguments={"paper_id": "$download.paper_id"},
+        ChainScenarioVariant(
+            id="reinforcement_learning",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_papers",
+                    arguments={"query": "reinforcement learning", "max_results": 3},
+                    save_as="search",
+                ),
+                ScenarioStepSpec(
+                    tool_name="download_paper",
+                    arguments={"paper_id": "$search.0.paper_id"},
+                    save_as="download",
+                ),
+                ScenarioStepSpec(
+                    tool_name="read_paper",
+                    arguments={"paper_id": "$download.paper_id"},
+                ),
+            ],
         ),
     ],
     "mcp-hn": [
-        ScenarioStepSpec(
-            tool_name="search_stories",
-            arguments={"query": "llm", "num_results": 3},
-            save_as="stories",
+        ChainScenarioVariant(
+            id="llm_story",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_stories",
+                    arguments={"query": "llm", "num_results": 3},
+                    save_as="stories",
+                ),
+                ScenarioStepSpec(
+                    tool_name="get_story_info",
+                    arguments={"story_id": "$stories.0.id"},
+                ),
+            ],
         ),
-        ScenarioStepSpec(
-            tool_name="get_story_info",
-            arguments={"story_id": "$stories.0.id"},
+        ChainScenarioVariant(
+            id="rust_story",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_stories",
+                    arguments={"query": "rust", "num_results": 3},
+                    save_as="stories",
+                ),
+                ScenarioStepSpec(
+                    tool_name="get_story_info",
+                    arguments={"story_id": "$stories.0.id"},
+                ),
+            ],
+        ),
+        ChainScenarioVariant(
+            id="database_story",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_stories",
+                    arguments={"query": "database", "num_results": 3},
+                    save_as="stories",
+                ),
+                ScenarioStepSpec(
+                    tool_name="get_story_info",
+                    arguments={"story_id": "$stories.0.id"},
+                ),
+            ],
         ),
     ],
     "wikipedia-mcp": [
-        ScenarioStepSpec(
-            tool_name="search_wikipedia",
-            arguments={"query": "machine learning"},
-            save_as="search",
+        ChainScenarioVariant(
+            id="machine_learning_summary",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_wikipedia",
+                    arguments={"query": "machine learning"},
+                    save_as="search",
+                ),
+                ScenarioStepSpec(
+                    tool_name="get_summary",
+                    arguments={"title": "$search.results.0.title"},
+                ),
+            ],
         ),
-        ScenarioStepSpec(
-            tool_name="get_summary",
-            arguments={"title": "$search.results.0.title"},
+        ChainScenarioVariant(
+            id="transformer_summary",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_wikipedia",
+                    arguments={"query": "transformer deep learning"},
+                    save_as="search",
+                ),
+                ScenarioStepSpec(
+                    tool_name="get_summary",
+                    arguments={"title": "$search.results.0.title"},
+                ),
+            ],
+        ),
+        ChainScenarioVariant(
+            id="computer_vision_summary",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_wikipedia",
+                    arguments={"query": "computer vision"},
+                    save_as="search",
+                ),
+                ScenarioStepSpec(
+                    tool_name="get_summary",
+                    arguments={"title": "$search.results.0.title"},
+                ),
+            ],
         ),
     ],
     "steam-mcp": [
-        ScenarioStepSpec(
-            tool_name="getCurrentPlayers",
-            arguments={"appid": 570},
-            save_as="players",
+        ChainScenarioVariant(
+            id="dota2_activity",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="getCurrentPlayers",
+                    arguments={"appid": 570},
+                    save_as="players",
+                ),
+                ScenarioStepSpec(
+                    tool_name="getGameNews",
+                    arguments={"appid": 570, "count": 2, "maxlength": 200},
+                ),
+            ],
         ),
-        ScenarioStepSpec(
-            tool_name="getGameNews",
-            arguments={"appid": 570, "count": 2, "maxlength": 200},
+        ChainScenarioVariant(
+            id="cs2_activity",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="getCurrentPlayers",
+                    arguments={"appid": 730},
+                    save_as="players",
+                ),
+                ScenarioStepSpec(
+                    tool_name="getGameNews",
+                    arguments={"appid": 730, "count": 2, "maxlength": 200},
+                ),
+            ],
         ),
     ],
     "paper-search-mcp": [
-        ScenarioStepSpec(
-            tool_name="search_papers",
-            arguments={"query": "transformer attention mechanism", "max_results_per_source": 3},
-            save_as="papers",
+        ChainScenarioVariant(
+            id="transformer_attention",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_papers",
+                    arguments={"query": "transformer attention mechanism", "max_results_per_source": 3},
+                    save_as="papers",
+                ),
+            ],
+        ),
+        ChainScenarioVariant(
+            id="rag_search",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_papers",
+                    arguments={"query": "retrieval augmented generation", "max_results_per_source": 3},
+                    save_as="papers",
+                ),
+            ],
+        ),
+        ChainScenarioVariant(
+            id="diffusion_models",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="search_papers",
+                    arguments={"query": "diffusion models image generation", "max_results_per_source": 3},
+                    save_as="papers",
+                ),
+            ],
         ),
     ],
     "nasa-mcp": [
-        ScenarioStepSpec(
-            tool_name="get_astronomy_picture_of_day",
-            arguments={},
-            save_as="apod",
+        ChainScenarioVariant(
+            id="apod_epic_natural",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="get_astronomy_picture_of_day",
+                    arguments={},
+                    save_as="apod",
+                ),
+                ScenarioStepSpec(
+                    tool_name="get_epic_dates",
+                    arguments={"collection": "natural"},
+                ),
+            ],
         ),
-        ScenarioStepSpec(
-            tool_name="get_epic_dates",
-            arguments={},
+        ChainScenarioVariant(
+            id="apod_epic_enhanced",
+            steps=[
+                ScenarioStepSpec(
+                    tool_name="get_astronomy_picture_of_day",
+                    arguments={"thumbs": True},
+                    save_as="apod",
+                ),
+                ScenarioStepSpec(
+                    tool_name="get_epic_dates",
+                    arguments={"collection": "enhanced"},
+                ),
+            ],
         ),
     ],
 }
+
+
+def _select_chain_variant(slug: str, run_index: int = 0) -> tuple[list[ScenarioStepSpec], str | None]:
+    variants = CHAIN_SCENARIOS.get(slug, [])
+    if not variants:
+        return [], None
+
+    selected = variants[run_index % len(variants)]
+    return [step.model_copy(deep=True) for step in selected.steps], selected.id
 
 
 def _parse_lambda_functions(template_path: Path) -> list[LambdaFunctionConfig]:
@@ -396,8 +587,12 @@ def _resolve_tool_for_server(
     tier_tools: list[DeployedToolDefinition],
 ) -> DeployedToolDefinition | None:
     for tool in tier_tools:
-        if not tool.name.startswith(f"{entry.slug}__") and tool.legacy_name != f"{entry.slug}/{requested_tool_name}":
+        if not _tool_matches_entry(entry, tool, requested_tool_name):
             continue
+        if tool.name == requested_tool_name:
+            return tool
+        if tool.name == entry.slug:
+            return tool
         suffix = tool.name.split("__", 1)[1] if "__" in tool.name else tool.name
         if suffix == requested_tool_name or tool.legacy_name == f"{entry.slug}/{requested_tool_name}":
             return tool
@@ -497,6 +692,15 @@ def _summary(value: Any) -> dict[str, Any] | list[Any] | str | None:
     return None
 
 
+def _extract_reported_duration_ms(payload: Any) -> float | None:
+    if not isinstance(payload, dict):
+        return None
+    duration_value = payload.get("duration_ms")
+    if isinstance(duration_value, (int, float)):
+        return float(duration_value)
+    return None
+
+
 def _detect_application_error(payload: Any) -> str | None:
     if payload is None:
         return "Tool returned no structured content"
@@ -571,13 +775,14 @@ def _resolve_refs(value: Any, context: dict[str, Any]) -> Any:
 def _fallback_probe_steps(
     entry: ServerRegistryEntry,
     tier_tools: list[DeployedToolDefinition],
-) -> tuple[list[ScenarioStepSpec], str]:
-    probe_tool, payload = _tier_probe_tool(entry, tier_tools)
+    run_index: int = 0,
+) -> tuple[list[ScenarioStepSpec], str, str | None]:
+    probe_tool, payload, probe_variant_id = _tier_probe_tool(entry, tier_tools, run_index=run_index)
     if probe_tool is None:
-        return [], "none"
+        return [], "none", probe_variant_id
 
     suffix = probe_tool.name.split("__", 1)[1] if "__" in probe_tool.name else probe_tool.name
-    return [ScenarioStepSpec(tool_name=suffix, arguments=payload)], "probe"
+    return [ScenarioStepSpec(tool_name=suffix, arguments=payload)], "probe", probe_variant_id
 
 
 async def _list_tools_for_tier(client: McpHttpClient, tier: str) -> list[DeployedToolDefinition]:
@@ -596,6 +801,7 @@ async def run_deployed_chain_report(
     include_servers: list[str] | None = None,
     lambda_metrics: bool = False,
     aws_region: str = "us-east-1",
+    run_index: int = 0,
 ) -> DeployedChainReport:
     started_at = datetime.now(timezone.utc)
     registry: RegistryDocument = _load_registry_document(registry_path)
@@ -643,21 +849,22 @@ async def run_deployed_chain_report(
             listed_tools = [
                 tool.name
                 for tool in tools
-                if tool.name.startswith(f"{entry.slug}__")
-                or (tool.legacy_name is not None and tool.legacy_name.startswith(f"{entry.slug}/"))
+                if _tool_matches_entry(entry, tool)
             ]
 
+            probe_variant_id: str | None = None
+            chain_variant_id: str | None = None
             if mode == "probe":
-                steps, scenario_name = _fallback_probe_steps(entry, tools)
+                steps, scenario_name, probe_variant_id = _fallback_probe_steps(entry, tools, run_index=run_index)
             elif mode == "chain":
-                steps = CHAIN_SCENARIOS.get(entry.slug, [])
+                steps, chain_variant_id = _select_chain_variant(entry.slug, run_index=run_index)
                 scenario_name = "chain" if steps else "none"
             else:
                 if entry.slug in CHAIN_SCENARIOS:
-                    steps = CHAIN_SCENARIOS[entry.slug]
+                    steps, chain_variant_id = _select_chain_variant(entry.slug, run_index=run_index)
                     scenario_name = "chain"
                 else:
-                    steps, scenario_name = _fallback_probe_steps(entry, tools)
+                    steps, scenario_name, probe_variant_id = _fallback_probe_steps(entry, tools, run_index=run_index)
 
             if not steps:
                 results.append(
@@ -668,6 +875,8 @@ async def run_deployed_chain_report(
                         tier=display_group,
                         mode=mode,
                         scenario_name=scenario_name,
+                        probe_variant_id=probe_variant_id,
+                        chain_variant_id=chain_variant_id,
                         listed_tools=listed_tools,
                         status="no_scenario",
                         error="No chain scenario or probe tool available",
@@ -728,6 +937,7 @@ async def run_deployed_chain_report(
                     rpc_id=index + 10,
                 )
                 parsed_payload = _parse_text_payload(_extract_text_result(call_result))
+                reported_duration_ms = _extract_reported_duration_ms(parsed_payload)
 
                 rpc_error_code: int | None = None
                 rpc_error_message: str | None = None
@@ -765,6 +975,7 @@ async def run_deployed_chain_report(
                         http_status=int(call_result["status"]),
                         duration_ms=float(call_result["t_total_ms"]),
                         server_duration_ms=float(call_result.get("server_duration_ms", 0.0)),
+                        reported_duration_ms=reported_duration_ms,
                         status=step_status,
                         rpc_error_code=rpc_error_code,
                         rpc_error_message=rpc_error_message,
@@ -790,6 +1001,8 @@ async def run_deployed_chain_report(
                     tier=display_group,
                     mode=mode,
                     scenario_name=scenario_name,
+                    probe_variant_id=probe_variant_id,
+                    chain_variant_id=chain_variant_id,
                     listed_tools=listed_tools,
                     status=server_status,
                     steps=step_results,
@@ -815,6 +1028,7 @@ async def run_deployed_chain_report(
             started_at=started_at.isoformat(),
             finished_at=finished_at.isoformat(),
             deployment_mode=deployment.deployment_mode,
+            run_index=run_index,
             endpoint_url=endpoint_url,
             registry_path=str(registry_path),
             template_path=str(template_path),
@@ -841,6 +1055,7 @@ def run_deployed_chain_report_sync(
     include_servers: list[str] | None = None,
     lambda_metrics: bool = False,
     aws_region: str = "us-east-1",
+    run_index: int = 0,
 ) -> DeployedChainReport:
     return asyncio.run(
         run_deployed_chain_report(
@@ -852,5 +1067,6 @@ def run_deployed_chain_report_sync(
             include_servers=include_servers,
             lambda_metrics=lambda_metrics,
             aws_region=aws_region,
+            run_index=run_index,
         )
     )

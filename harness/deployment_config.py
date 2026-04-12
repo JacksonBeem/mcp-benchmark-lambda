@@ -29,14 +29,14 @@ class DeploymentConfig(BaseModel):
     def server_route_assignments(self) -> dict[str, str]:
         assignments: dict[str, str] = {}
         for fn in self.functions:
-            if not fn.route_prefix:
+            if fn.route_prefix is None:
                 continue
             for slug in fn.assigned_servers:
                 assignments[slug] = fn.route_prefix
         return assignments
 
     def route_functions(self) -> list[DeployedFunctionConfig]:
-        return [fn for fn in self.functions if fn.route_prefix]
+        return [fn for fn in self.functions if fn.route_prefix is not None]
 
 
 def _normalize_route_prefix(path: str) -> str | None:

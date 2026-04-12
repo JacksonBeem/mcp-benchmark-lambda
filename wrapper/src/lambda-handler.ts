@@ -151,6 +151,16 @@ function jsonResponse(
   };
 }
 
+function withDurationHeaders(
+  startMs: number,
+  baseHeaders: Record<string, string> = {},
+): Record<string, string> {
+  return {
+    ...baseHeaders,
+    "X-Duration-Ms": (performance.now() - startMs).toFixed(2),
+  };
+}
+
 function logMcpEvent(
   phase: string,
   details: Record<string, unknown>,
@@ -315,7 +325,6 @@ async function handleMcpRequest(
   const selectedServerName: string | null = null;
   const baseHeaders: Record<string, string> = {
     "Mcp-Session-Id": sessionId,
-    "X-Duration-Ms": (performance.now() - startMs).toFixed(2),
   };
 
   logMcpEvent("request_start", {
@@ -337,10 +346,10 @@ async function handleMcpRequest(
     });
     return {
       statusCode: 200,
-      headers: {
+      headers: withDurationHeaders(startMs, {
         ...baseHeaders,
         "X-MCP-Transport": "streamable-http",
-      },
+      }),
     };
   }
 
@@ -356,7 +365,7 @@ async function handleMcpRequest(
     return jsonResponse(
       405,
       { error: "Method not allowed" },
-      { ...baseHeaders, Allow: "POST,HEAD" },
+      withDurationHeaders(startMs, { ...baseHeaders, Allow: "POST,HEAD" }),
     );
   }
 
@@ -375,7 +384,7 @@ async function handleMcpRequest(
     return jsonResponse(
       400,
       jsonRpcError(null, -32700, "Parse error"),
-      baseHeaders,
+      withDurationHeaders(startMs, baseHeaders),
     );
   }
 
@@ -394,7 +403,7 @@ async function handleMcpRequest(
     return jsonResponse(
       400,
       jsonRpcError(id, -32600, "Invalid Request"),
-      baseHeaders,
+      withDurationHeaders(startMs, baseHeaders),
     );
   }
 
@@ -418,7 +427,7 @@ async function handleMcpRequest(
             version: "1.0.0",
           },
         }),
-        baseHeaders,
+        withDurationHeaders(startMs, baseHeaders),
       );
     }
 
@@ -430,7 +439,7 @@ async function handleMcpRequest(
       });
       return {
         statusCode: 202,
-        headers: baseHeaders,
+        headers: withDurationHeaders(startMs, baseHeaders),
       };
     }
 
@@ -456,7 +465,7 @@ async function handleMcpRequest(
       return jsonResponse(
         200,
         jsonRpcResult(id, { tools }),
-        baseHeaders,
+        withDurationHeaders(startMs, baseHeaders),
       );
     }
 
@@ -476,7 +485,7 @@ async function handleMcpRequest(
         return jsonResponse(
           400,
           jsonRpcError(id, -32602, "Invalid params: name is required"),
-          baseHeaders,
+          withDurationHeaders(startMs, baseHeaders),
         );
       }
       logMcpEvent("rpc_tools_call_start", {
@@ -514,7 +523,7 @@ async function handleMcpRequest(
         return jsonResponse(
           200,
           jsonRpcError(id, bridgeResp.error.code, bridgeResp.error.message),
-          baseHeaders,
+          withDurationHeaders(startMs, baseHeaders),
         );
       }
       logMcpEvent("rpc_tools_call_success", {
@@ -530,7 +539,7 @@ async function handleMcpRequest(
       return jsonResponse(
         200,
         jsonRpcResult(id, (bridgeResp.result ?? {}) as Record<string, unknown>),
-        baseHeaders,
+        withDurationHeaders(startMs, baseHeaders),
       );
     }
 
@@ -546,7 +555,7 @@ async function handleMcpRequest(
     return jsonResponse(
       404,
       jsonRpcError(id, -32601, `Method not found: ${rpcMethod}`),
-      baseHeaders,
+      withDurationHeaders(startMs, baseHeaders),
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -562,7 +571,7 @@ async function handleMcpRequest(
     return jsonResponse(
       500,
       jsonRpcError(id, -32603, "Internal error", { message }),
-      baseHeaders,
+      withDurationHeaders(startMs, baseHeaders),
     );
   }
 }

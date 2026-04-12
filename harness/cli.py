@@ -296,11 +296,13 @@ async def _baseline_impl(iterations: int, output_dir: Path) -> None:
     show_default=True,
 )
 @click.option("--timeout-s", type=float, default=25.0, show_default=True)
+@click.option("--run-index", type=int, default=0, show_default=True)
 def compatibility_audit(
     registry: Path,
     output: Path,
     probe_logs_dir: Path,
     timeout_s: float,
+    run_index: int,
 ) -> None:
     """
     Run compatibility probes against all servers in servers/registry.yaml.
@@ -313,6 +315,7 @@ def compatibility_audit(
         output_path=output,
         probe_logs_dir=probe_logs_dir,
         timeout_s=timeout_s,
+        run_index=run_index,
     )
     click.echo(f"Compatibility audit written to: {output}")
     click.echo(f"Total servers: {report.total_servers}")
@@ -340,11 +343,13 @@ def compatibility_audit(
     default=Path("results/deployed_compatibility_matrix.json"),
     show_default=True,
 )
+@click.option("--run-index", type=int, default=0, show_default=True)
 def deployed_compatibility(
     endpoint: str,
     registry: Path,
     template: Path,
     output: Path,
+    run_index: int,
 ) -> None:
     """
     Probe the deployed MCP transport directly via the routes assigned in the SAM template.
@@ -357,11 +362,13 @@ def deployed_compatibility(
         registry_path=registry,
         template_path=template,
         output_path=output,
+        run_index=run_index,
     )
     click.echo(f"Deployed compatibility report written to: {output}")
     click.echo(f"Endpoint: {endpoint}")
     if report.deployment_mode:
         click.echo(f"Deployment mode: {report.deployment_mode}")
+    click.echo(f"Run index: {report.run_index}")
     click.echo(f"Total servers: {report.total_servers}")
     for tier_status in report.tier_transport:
         click.echo(
@@ -419,6 +426,7 @@ def deployed_compatibility(
     show_default=True,
     help="AWS region used when collecting Lambda metrics.",
 )
+@click.option("--run-index", type=int, default=0, show_default=True)
 def deployed_eval(
     endpoint: str,
     registry: Path,
@@ -428,6 +436,7 @@ def deployed_eval(
     servers: tuple[str, ...],
     lambda_metrics: bool,
     aws_region: str,
+    run_index: int,
 ) -> None:
     """
     Run deterministic deployed MCP evaluation against every server assigned in the SAM template.
@@ -444,11 +453,13 @@ def deployed_eval(
         include_servers=list(servers),
         lambda_metrics=lambda_metrics,
         aws_region=aws_region,
+        run_index=run_index,
     )
     click.echo(f"Deployed evaluation report written to: {output}")
     click.echo(f"Endpoint: {endpoint}")
     if report.deployment_mode:
         click.echo(f"Deployment mode: {report.deployment_mode}")
+    click.echo(f"Run index: {report.run_index}")
     click.echo(f"Mode: {mode}")
     click.echo(f"Total servers: {report.total_servers}")
     if report.lambda_metrics_enabled:
@@ -460,6 +471,60 @@ def deployed_eval(
                 f"peak_mem={metric.max_memory_used_max_mb or 'n/a'}MB"
             )
     for status, count in sorted(report.status_counts.items()):
+        click.echo(f"  {status}: {count}")
+
+
+@main.command(name="summarize-deployed-reports")
+@click.option(
+    "--report",
+    "reports",
+    multiple=True,
+    required=True,
+    type=click.Path(path_type=Path, exists=True, dir_okay=False),
+    help="Path to a deployed evaluation report JSON. Repeat for multiple runs.",
+)
+@click.option(
+    "--output",
+    type=click.Path(path_type=Path, dir_okay=False),
+    default=None,
+)
+@click.option(
+    "--csv-output",
+    type=click.Path(path_type=Path, dir_okay=False),
+    default=None,
+)
+@click.option(
+    "--config-label",
+    type=str,
+    default=None,
+    help="Optional explicit label for output filenames, e.g. per_server or tiered.",
+)
+def summarize_deployed_reports_cmd(
+    reports: tuple[Path, ...],
+    output: Path | None,
+    csv_output: Path | None,
+    config_label: str | None,
+) -> None:
+    """Aggregate multiple deployed evaluation reports into a single summary."""
+    from harness.report_summary import (
+        infer_deployed_report_family,
+        write_deployed_report_csv,
+        write_deployed_report_summary,
+    )
+
+    resolved_label = (config_label or infer_deployed_report_family(list(reports))).strip().lower()
+    if not resolved_label:
+        resolved_label = "custom"
+    resolved_output = output or Path(f"results/deployed_report_summary_{resolved_label}.json")
+    resolved_csv_output = csv_output or Path(f"results/reports_aggreated_{resolved_label}.csv")
+
+    summary = write_deployed_report_summary(list(reports), resolved_output)
+    write_deployed_report_csv(list(reports), resolved_csv_output)
+    click.echo(f"Deployed report summary written to: {resolved_output}")
+    click.echo(f"Spreadsheet CSV written to: {resolved_csv_output}")
+    click.echo(f"Reports summarized: {summary['total_reports']}")
+    click.echo(f"Config label: {summary['config_label']}")
+    for status, count in sorted(summary["overall_status_counts"].items()):
         click.echo(f"  {status}: {count}")
 
 

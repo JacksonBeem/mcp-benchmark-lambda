@@ -12,6 +12,28 @@ from typing import Any
 import httpx
 
 
+def _mcp_path(tier: str) -> str:
+    normalized = tier.strip("/")
+    return f"/{normalized}/mcp" if normalized else "/mcp"
+
+
+def _parse_sse_json_payload(body_text: str) -> dict[str, Any] | None:
+    for line in body_text.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("data:"):
+            continue
+        payload = stripped[len("data:") :].strip()
+        if not payload:
+            continue
+        try:
+            parsed = json.loads(payload)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+    return None
+
+
 class McpHttpClient:
     def __init__(self, base_url: str):
         self.base_url = base_url.rstrip("/")
@@ -73,8 +95,11 @@ class McpHttpClient:
         session_id: str | None = None,
     ) -> dict[str, Any]:
         """POST JSON-RPC request to /{tier}/mcp. Returns timing + parsed body."""
-        path = f"/{tier}/mcp"
-        headers: dict[str, str] = {"Content-Type": "application/json"}
+        path = _mcp_path(tier)
+        headers: dict[str, str] = {
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+        }
         if session_id:
             headers["Mcp-Session-Id"] = session_id
 
@@ -95,7 +120,7 @@ class McpHttpClient:
                 maybe_json = response.json()
                 parsed_json = maybe_json if isinstance(maybe_json, dict) else None
             except ValueError:
-                parsed_json = None
+                parsed_json = _parse_sse_json_payload(response.text)
 
             return {
                 "t_connect_ms": 0.0,
@@ -132,12 +157,21 @@ class McpHttpClient:
 
     async def mcp_initialize_session(self, tier: str) -> dict[str, Any]:
         """Initialize an MCP session for a tier and send initialized notification."""
-        init_result = await self.mcp_request(tier, "initialize", params={}, rpc_id=1)
+        init_result = await self.mcp_request(
+            tier,
+            "initialize",
+            params={
+                "protocolVersion": "2024-11-05",
+                "capabilities": {},
+                "clientInfo": {"name": "mcp-benchmark-harness", "version": "1.0"},
+            },
+            rpc_id=1,
+        )
         session_id = init_result.get("session_id")
         notify_result = await self.mcp_request(
             tier,
             "notifications/initialized",
-            params={},
+            params=None,
             rpc_id=None,
             session_id=session_id if isinstance(session_id, str) else None,
         )
@@ -174,10 +208,13 @@ class McpHttpClient:
 
     async def mcp_head(self, tier: str) -> dict[str, Any]:
         """HEAD /{tier}/mcp. Useful for connector discovery checks."""
-        path = f"/{tier}/mcp"
+        path = _mcp_path(tier)
         t_start = time.perf_counter_ns()
         try:
-            response = await self.client.head(path)
+            response = await self.client.head(
+                path,
+                headers={"Accept": "application/json, text/event-stream"},
+            )
             t_end = time.perf_counter_ns()
             return {
                 "t_total_ms": (t_end - t_start) / 1e6,

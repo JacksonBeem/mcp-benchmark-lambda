@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "id": 1,
+      "slug": "h1_ec2",
+      "display_name": "H1 EC2",
+      "category": "high_workload",
+      "domain": "research",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h1_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h1_ec2",
+        "arguments": {
+          "query": "serverless MCP",
+          "limit": 10,
+          "request_id": null
+        }
+      },
+      "notes": "arXiv search plus PDF download and text extraction"
+    },
+    {
+      "id": 2,
+      "slug": "h2_ec2",
+      "display_name": "H2 EC2",
+      "category": "high_workload",
+      "domain": "biomedical",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h2_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h2_ec2",
+        "arguments": {
+          "condition": "BRAF melanoma",
+          "limit": 5,
+          "request_id": null
+        }
+      },
+      "notes": "ClinicalTrials.gov sequential workflow"
+    },
+    {
+      "id": 3,
+      "slug": "h3_ec2",
+      "display_name": "H3 EC2",
+      "category": "high_workload",
+      "domain": "space",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h3_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h3_ec2",
+        "arguments": {
+          "request_id": null
+        }
+      },
+      "notes": "NASA asteroid workflow"
+    },
+    {
+      "id": 4,
+      "slug": "h4_ec2",
+      "display_name": "H4 EC2",
+      "category": "high_workload",
+      "domain": "biomedical",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h4_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h4_ec2",
+        "arguments": {
+          "gene": "BRAF",
+          "limit": 5,
+          "request_id": null
+        }
+      },
+      "notes": "PubMed plus arXiv cross-reference workflow"
+    },
+    {
+      "id": 5,
+      "slug": "h5_ec2",
+      "display_name": "H5 EC2",
+      "category": "high_workload",
+      "domain": "mapping",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h5_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h5_ec2",
+        "arguments": {
+          "request_id": null
+        }
+      },
+      "notes": "Google Maps multi-point routing workflow"
+    },
+    {
+      "id": 6,
+      "slug": "h6_ec2",
+      "display_name": "H6 EC2",
+      "category": "high_workload",
+      "domain": "crypto",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h6_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h6_ec2",
+        "arguments": {
+          "network": "ethereum",
+          "ohlcv_limit": 168,
+          "request_id": null
+        }
+      },
+      "notes": "DexPaprika chained workflow"
+    },
+    {
+      "id": 7,
+      "slug": "h7_ec2",
+      "display_name": "H7 EC2",
+      "category": "high_workload",
+      "domain": "packages",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h7_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h7_ec2",
+        "arguments": {
+          "package": "python",
+          "limit": 50,
+          "request_id": null
+        }
+      },
+      "notes": "NixOS and Repology workflow"
+    },
+    {
+      "id": 8,
+      "slug": "h8_ec2",
+      "display_name": "H8 EC2",
+      "category": "high_workload",
+      "domain": "news",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h8_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h8_ec2",
+        "arguments": {
+          "limit": 25,
+          "request_id": null
+        }
+      },
+      "notes": "Hacker News deep post workflow"
+    },
+    {
+      "id": 9,
+      "slug": "h9_ec2",
+      "display_name": "H9 EC2",
+      "category": "high_workload",
+      "domain": "research",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h9_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h9_ec2",
+        "arguments": {
+          "query": "serverless cloud",
+          "limit": 5,
+          "request_id": null
+        }
+      },
+      "notes": "PubMed plus bioRxiv plus arXiv workflow"
+    },
+    {
+      "id": 10,
+      "slug": "h10_ec2",
+      "display_name": "H10 EC2",
+      "category": "high_workload",
+      "domain": "cross_domain",
+      "tool_count": 1,
+      "repo_url": "https://d2plqe3qtelgql.cloudfront.net/mcp",
+      "repo_dir": "ec2-high-workload-mcp",
+      "runtime": "remote",
+      "deploy_target": "ec2_http",
+      "expected_tools": ["h10_ec2"],
+      "probe": {
+        "id": "default",
+        "tool_name": "h10_ec2",
+        "arguments": {
+          "chemical": "python bioinformatics",
+          "nix_package": "biopython",
+          "limit": 10,
+          "request_id": null
+        }
+      },
+      "notes": "PubMed plus NixOS cross-domain workflow"
+    }
+  ]
+}

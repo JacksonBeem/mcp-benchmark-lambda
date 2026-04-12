@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Synthetic deployment config for EC2-hosted MCP evaluation
+
+Globals:
+  Function:
+    Timeout: 900
+
+Resources:
+  Ec2SharedFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: ec2-high-workload-shared
+      MemorySize: 1024
+      Timeout: 900
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: ec2_shared
+          TIER: ec2
+          MCP_SERVERS: "h1_ec2:remote,h2_ec2:remote,h3_ec2:remote,h4_ec2:remote,h5_ec2:remote,h6_ec2:remote,h7_ec2:remote,h8_ec2:remote,h9_ec2:remote,h10_ec2:remote"
+      Events:
+        Mcp:
+          Type: HttpApi
+          Properties:
+            Path: /mcp
+            Method: POST
+        Health:
+          Type: HttpApi
+          Properties:
+            Path: /health
+            Method: GET

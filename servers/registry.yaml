@@ -24,9 +24,34 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
+        "tool_name": "get_hexagram_details",
+        "arguments": {
+          "hexagram_number": 1
+        }
       },
+      "probe_variants": [
+        {
+          "id": "hexagram_1",
+          "tool_name": "get_hexagram_details",
+          "arguments": {
+            "hexagram_number": 1
+          }
+        },
+        {
+          "id": "hexagram_24",
+          "tool_name": "get_hexagram_details",
+          "arguments": {
+            "hexagram_number": 24
+          }
+        },
+        {
+          "id": "hexagram_63",
+          "tool_name": "get_hexagram_details",
+          "arguments": {
+            "hexagram_number": 63
+          }
+        }
+      ],
       "notes": "Command and tool names may require refinement after first clone."
     },
     {
@@ -57,7 +82,33 @@
           "firstNumber": 1,
           "secondNumber": 2
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "add_small",
+          "tool_name": "add",
+          "arguments": {
+            "firstNumber": 1,
+            "secondNumber": 2
+          }
+        },
+        {
+          "id": "subtract_small",
+          "tool_name": "subtract",
+          "arguments": {
+            "minuend": 9,
+            "subtrahend": 4
+          }
+        },
+        {
+          "id": "multiply_small",
+          "tool_name": "multiply",
+          "arguments": {
+            "firstNumber": 3,
+            "SecondNumber": 7
+          }
+        }
+      ]
     },
     {
       "id": 3,
@@ -91,7 +142,30 @@
           "query": "cancer immunotherapy"
         }
       },
-      "notes": "Uses WSL fallback launch on Windows; native Windows build requires Rust/Cargo toolchain."
+      "notes": "Uses WSL fallback launch on Windows; native Windows build requires Rust/Cargo toolchain.",
+      "probe_variants": [
+        {
+          "id": "trial_cancer_immunotherapy",
+          "tool_name": "search_trial",
+          "arguments": {
+            "query": "cancer immunotherapy"
+          }
+        },
+        {
+          "id": "trial_breast_cancer",
+          "tool_name": "search_trial",
+          "arguments": {
+            "query": "breast cancer"
+          }
+        },
+        {
+          "id": "trial_melanoma",
+          "tool_name": "search_trial",
+          "arguments": {
+            "query": "melanoma"
+          }
+        }
+      ]
     },
     {
       "id": 4,
@@ -120,7 +194,33 @@
           "keywords": "machine learning",
           "limit": 3
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "ml_cfps",
+          "tool_name": "get_events",
+          "arguments": {
+            "keywords": "machine learning",
+            "limit": 3
+          }
+        },
+        {
+          "id": "security_cfps",
+          "tool_name": "get_events",
+          "arguments": {
+            "keywords": "cybersecurity",
+            "limit": 3
+          }
+        },
+        {
+          "id": "systems_cfps",
+          "tool_name": "get_events",
+          "arguments": {
+            "keywords": "distributed systems",
+            "limit": 3
+          }
+        }
+      ]
     },
     {
       "id": 5,
@@ -144,12 +244,34 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": "resolve-library-id",
+        "tool_name": "get_vehicles_by_type",
         "arguments": {
-          "query": "Next.js authentication",
-          "libraryName": "next.js"
+          "vehicle_type": "cars"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "vehicle_cars",
+          "tool_name": "get_vehicles_by_type",
+          "arguments": {
+            "vehicle_type": "cars"
+          }
+        },
+        {
+          "id": "vehicle_motorcycles",
+          "tool_name": "get_vehicles_by_type",
+          "arguments": {
+            "vehicle_type": "motorcycles"
+          }
+        },
+        {
+          "id": "vehicle_trucks",
+          "tool_name": "get_vehicles_by_type",
+          "arguments": {
+            "vehicle_type": "trucks"
+          }
+        }
+      ]
     },
     {
       "id": 6,
@@ -178,7 +300,33 @@
           "query": "Next.js authentication",
           "libraryName": "next.js"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "nextjs_auth",
+          "tool_name": "resolve-library-id",
+          "arguments": {
+            "query": "Next.js authentication",
+            "libraryName": "next.js"
+          }
+        },
+        {
+          "id": "react_hooks",
+          "tool_name": "resolve-library-id",
+          "arguments": {
+            "query": "React hooks state management",
+            "libraryName": "react"
+          }
+        },
+        {
+          "id": "tailwind_responsive",
+          "tool_name": "resolve-library-id",
+          "arguments": {
+            "query": "Tailwind CSS responsive layout",
+            "libraryName": "tailwindcss"
+          }
+        }
+      ]
     },
     {
       "id": 7,
@@ -202,15 +350,34 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": "nix",
+        "tool_name": "search",
         "arguments": {
-          "action": "search",
-          "query": "firefox",
-          "source": "nixos",
-          "type": "packages",
-          "limit": 5
+          "query": "ethereum"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "search_ethereum",
+          "tool_name": "search",
+          "arguments": {
+            "query": "ethereum"
+          }
+        },
+        {
+          "id": "search_solana",
+          "tool_name": "search",
+          "arguments": {
+            "query": "solana"
+          }
+        },
+        {
+          "id": "search_uniswap",
+          "tool_name": "search",
+          "arguments": {
+            "query": "uniswap"
+          }
+        }
+      ]
     },
     {
       "id": 8,
@@ -239,7 +406,30 @@
         "arguments": {
           "fruit_name": "banana"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "banana_nutrition",
+          "tool_name": "get_fruit_nutrition",
+          "arguments": {
+            "fruit_name": "banana"
+          }
+        },
+        {
+          "id": "apple_nutrition",
+          "tool_name": "get_fruit_nutrition",
+          "arguments": {
+            "fruit_name": "apple"
+          }
+        },
+        {
+          "id": "orange_nutrition",
+          "tool_name": "get_fruit_nutrition",
+          "arguments": {
+            "fruit_name": "orange"
+          }
+        }
+      ]
     },
     {
       "id": 9,
@@ -264,15 +454,26 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": "nix",
-        "arguments": {
-          "action": "search",
-          "query": "firefox",
-          "source": "nixos",
-          "type": "packages",
-          "limit": 5
+        "tool_name": "get_api_health",
+        "arguments": {}
+      },
+      "probe_variants": [
+        {
+          "id": "game_api_health",
+          "tool_name": "get_api_health",
+          "arguments": {}
+        },
+        {
+          "id": "steam_top_sellers",
+          "tool_name": "get_steam_top_sellers",
+          "arguments": {}
+        },
+        {
+          "id": "epic_free_games",
+          "tool_name": "get_epic_free_games",
+          "arguments": {}
         }
-      }
+      ]
     },
     {
       "id": 10,
@@ -307,7 +508,45 @@
           "keyword": "restaurant",
           "radius": 500
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "times_square_restaurants",
+          "tool_name": "maps_search_nearby",
+          "arguments": {
+            "center": {
+              "value": "40.7580,-73.9855",
+              "isCoordinates": true
+            },
+            "keyword": "restaurant",
+            "radius": 500
+          }
+        },
+        {
+          "id": "times_square_cafes",
+          "tool_name": "maps_search_nearby",
+          "arguments": {
+            "center": {
+              "value": "40.7580,-73.9855",
+              "isCoordinates": true
+            },
+            "keyword": "cafe",
+            "radius": 500
+          }
+        },
+        {
+          "id": "union_square_bookstores",
+          "tool_name": "maps_search_nearby",
+          "arguments": {
+            "center": {
+              "value": "37.7879,-122.4074",
+              "isCoordinates": true
+            },
+            "keyword": "bookstore",
+            "radius": 600
+          }
+        }
+      ]
     },
     {
       "id": 11,
@@ -335,7 +574,30 @@
         "arguments": {
           "platform": "react"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "react_usage",
+          "tool_name": "get_platform_usage",
+          "arguments": {
+            "platform": "react"
+          }
+        },
+        {
+          "id": "vue_usage",
+          "tool_name": "get_platform_usage",
+          "arguments": {
+            "platform": "vue"
+          }
+        },
+        {
+          "id": "svelte_usage",
+          "tool_name": "get_platform_usage",
+          "arguments": {
+            "platform": "svelte"
+          }
+        }
+      ]
     },
     {
       "id": 12,
@@ -364,7 +626,30 @@
         "arguments": {
           "query": "text-generation"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "hf_text_generation",
+          "tool_name": "search-models",
+          "arguments": {
+            "query": "text-generation"
+          }
+        },
+        {
+          "id": "hf_sentence_transformers",
+          "tool_name": "search-models",
+          "arguments": {
+            "query": "sentence-transformers"
+          }
+        },
+        {
+          "id": "hf_vision_models",
+          "tool_name": "search-models",
+          "arguments": {
+            "query": "image-classification"
+          }
+        }
+      ]
     },
     {
       "id": 13,
@@ -392,7 +677,30 @@
         "arguments": {
           "target": "example.com"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "whois_example",
+          "tool_name": "whois_lookup",
+          "arguments": {
+            "target": "example.com"
+          }
+        },
+        {
+          "id": "whois_openai",
+          "tool_name": "whois_lookup",
+          "arguments": {
+            "target": "openai.com"
+          }
+        },
+        {
+          "id": "whois_github",
+          "tool_name": "whois_lookup",
+          "arguments": {
+            "target": "github.com"
+          }
+        }
+      ]
     },
     {
       "id": 14,
@@ -416,9 +724,37 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
-      }
+        "tool_name": "map_calculator",
+        "arguments": {
+          "sbp": 120,
+          "dbp": 80
+        }
+      },
+      "probe_variants": [
+        {
+          "id": "map_normal_bp",
+          "tool_name": "map_calculator",
+          "arguments": {
+            "sbp": 120,
+            "dbp": 80
+          }
+        },
+        {
+          "id": "bmi_bsa_adult",
+          "tool_name": "bmi_bsa_calculator",
+          "arguments": {
+            "weight_kg": 70,
+            "height_cm": 175
+          }
+        },
+        {
+          "id": "maintenance_fluids_child",
+          "tool_name": "maintenance_fluids",
+          "arguments": {
+            "weight_kg": 20
+          }
+        }
+      ]
     },
     {
       "id": 15,
@@ -442,9 +778,43 @@
       "required_env": [],
       "expected_tools": [],
       "probe": {
-        "tool_name": null,
-        "arguments": {}
-      }
+        "tool_name": "search-museum-objects",
+        "arguments": {
+          "q": "sunflowers",
+          "hasImages": true,
+          "pageSize": 5
+        }
+      },
+      "probe_variants": [
+        {
+          "id": "met_sunflowers",
+          "tool_name": "search-museum-objects",
+          "arguments": {
+            "q": "sunflowers",
+            "hasImages": true,
+            "pageSize": 5
+          }
+        },
+        {
+          "id": "met_armor",
+          "tool_name": "search-museum-objects",
+          "arguments": {
+            "q": "armor",
+            "hasImages": true,
+            "pageSize": 5
+          }
+        },
+        {
+          "id": "met_monet",
+          "tool_name": "search-museum-objects",
+          "arguments": {
+            "q": "Monet",
+            "artistOrCulture": true,
+            "hasImages": true,
+            "pageSize": 5
+          }
+        }
+      ]
     },
     {
       "id": 16,
@@ -472,7 +842,30 @@
         "arguments": {
           "keyword": "space"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "space_movies",
+          "tool_name": "get_movies",
+          "arguments": {
+            "keyword": "space"
+          }
+        },
+        {
+          "id": "ocean_movies",
+          "tool_name": "get_movies",
+          "arguments": {
+            "keyword": "ocean"
+          }
+        },
+        {
+          "id": "robot_movies",
+          "tool_name": "get_movies",
+          "arguments": {
+            "keyword": "robot"
+          }
+        }
+      ]
     },
     {
       "id": 17,
@@ -503,7 +896,30 @@
         "arguments": {
           "q": "Yellowstone"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "yellowstone_search",
+          "tool_name": "findParks",
+          "arguments": {
+            "q": "Yellowstone"
+          }
+        },
+        {
+          "id": "grand_canyon_search",
+          "tool_name": "findParks",
+          "arguments": {
+            "q": "Grand Canyon"
+          }
+        },
+        {
+          "id": "yosemite_search",
+          "tool_name": "findParks",
+          "arguments": {
+            "q": "Yosemite"
+          }
+        }
+      ]
     },
     {
       "id": 18,
@@ -534,7 +950,30 @@
           "id": "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/main/examples/v3.0/petstore.json"
         }
       },
-      "notes": "Local stdio adapter added for Lambda zip/runtime packaging; WSL+npx remains fallback on Windows."
+      "notes": "Local stdio adapter added for Lambda zip/runtime packaging; WSL+npx remains fallback on Windows.",
+      "probe_variants": [
+        {
+          "id": "petstore_json",
+          "tool_name": "getApiOverview",
+          "arguments": {
+            "id": "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/main/examples/v3.0/petstore.json"
+          }
+        },
+        {
+          "id": "petstore_yaml",
+          "tool_name": "getApiOverview",
+          "arguments": {
+            "id": "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/main/examples/v3.0/petstore.yaml"
+          }
+        },
+        {
+          "id": "swagger_petstore",
+          "tool_name": "getApiOverview",
+          "arguments": {
+            "id": "https://petstore3.swagger.io/api/v3/openapi.json"
+          }
+        }
+      ]
     },
     {
       "id": 19,
@@ -596,7 +1035,42 @@
           "type": "packages",
           "limit": 5
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "search_firefox",
+          "tool_name": "nix",
+          "arguments": {
+            "action": "search",
+            "query": "firefox",
+            "source": "nixos",
+            "type": "packages",
+            "limit": 5
+          }
+        },
+        {
+          "id": "search_neovim",
+          "tool_name": "nix",
+          "arguments": {
+            "action": "search",
+            "query": "neovim",
+            "source": "nixos",
+            "type": "packages",
+            "limit": 5
+          }
+        },
+        {
+          "id": "search_git",
+          "tool_name": "nix",
+          "arguments": {
+            "action": "search",
+            "query": "git",
+            "source": "nixos",
+            "type": "packages",
+            "limit": 5
+          }
+        }
+      ]
     },
     {
       "id": 21,
@@ -625,7 +1099,30 @@
         "arguments": {
           "instrument": "BTC-USDT"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "btc_price",
+          "tool_name": "get_price",
+          "arguments": {
+            "instrument": "BTC-USDT"
+          }
+        },
+        {
+          "id": "eth_price",
+          "tool_name": "get_price",
+          "arguments": {
+            "instrument": "ETH-USDT"
+          }
+        },
+        {
+          "id": "sol_price",
+          "tool_name": "get_price",
+          "arguments": {
+            "instrument": "SOL-USDT"
+          }
+        }
+      ]
     },
     {
       "id": 22,
@@ -655,35 +1152,6 @@
           "query": "transformer attention mechanism",
           "max_results_per_source": 5
         }
-      }
-    },
-    {
-      "id": 23,
-      "slug": "mcp-reddit",
-      "display_name": "Reddit",
-      "category": "Social & Intelligence",
-      "domain": "social_intelligence",
-      "tool_count": 2,
-      "repo_url": "https://github.com/dumyCq/mcp-reddit",
-      "repo_dir": "mcp-reddit",
-      "runtime": "python",
-      "deploy_target": "ec2",
-      "start_commands": [
-        "python servers/src/entrypoints/mcp_reddit_stdio.py",
-        "python servers/mcp-reddit/src/mcp_reddit/__main__.py"
-      ],
-      "build_commands": [
-        "npm install",
-        "npm run build"
-      ],
-      "required_env": [
-        "REDDIT_CLIENT_ID",
-        "REDDIT_CLIENT_SECRET"
-      ],
-      "expected_tools": [],
-      "probe": {
-        "tool_name": null,
-        "arguments": {}
       }
     },
     {
@@ -718,6 +1186,42 @@
           ]
         }
       },
+      "probe_variants": [
+        {
+          "id": "gradient_quadratic_3d",
+          "tool_name": "gradient",
+          "arguments": {
+            "f_str": "x^2 + y^2 + z^2",
+            "point": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "id": "gradient_trig_2d",
+          "tool_name": "gradient",
+          "arguments": {
+            "f_str": "sin(x) + cos(y)",
+            "point": [
+              0.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "id": "gradient_mixed_2d",
+          "tool_name": "gradient",
+          "arguments": {
+            "f_str": "x*y + exp(x)",
+            "point": [
+              1.0,
+              2.0
+            ]
+          }
+        }
+      ],
       "notes": "Tensor-operator validation is workflow-based. Use gradient as stateless reachability probe; tensor creation/view flows may be blocked or require multi-step stateful execution in some environments."
     },
     {
@@ -747,7 +1251,30 @@
         "arguments": {
           "timezone": "UTC"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "utc_now",
+          "tool_name": "get_current_time",
+          "arguments": {
+            "timezone": "UTC"
+          }
+        },
+        {
+          "id": "ny_now",
+          "tool_name": "get_current_time",
+          "arguments": {
+            "timezone": "America/New_York"
+          }
+        },
+        {
+          "id": "tokyo_now",
+          "tool_name": "get_current_time",
+          "arguments": {
+            "timezone": "Asia/Tokyo"
+          }
+        }
+      ]
     },
     {
       "id": 26,
@@ -778,7 +1305,36 @@
           "from_unit": "meter",
           "to_unit": "foot"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "meters_to_feet",
+          "tool_name": "convert_length",
+          "arguments": {
+            "value": 10,
+            "from_unit": "meter",
+            "to_unit": "foot"
+          }
+        },
+        {
+          "id": "km_to_miles",
+          "tool_name": "convert_length",
+          "arguments": {
+            "value": 5,
+            "from_unit": "kilometer",
+            "to_unit": "mile"
+          }
+        },
+        {
+          "id": "c_to_f",
+          "tool_name": "convert_temperature",
+          "arguments": {
+            "value": 20,
+            "from_unit": "celsius",
+            "to_unit": "fahrenheit"
+          }
+        }
+      ]
     },
     {
       "id": 27,
@@ -808,7 +1364,30 @@
         "arguments": {
           "city": "Detroit"
         }
-      }
+      },
+      "probe_variants": [
+        {
+          "id": "detroit_weather",
+          "tool_name": "get_current_weather_tool",
+          "arguments": {
+            "city": "Detroit"
+          }
+        },
+        {
+          "id": "seattle_weather",
+          "tool_name": "get_current_weather_tool",
+          "arguments": {
+            "city": "Seattle"
+          }
+        },
+        {
+          "id": "london_weather",
+          "tool_name": "get_current_weather_tool",
+          "arguments": {
+            "city": "London"
+          }
+        }
+      ]
     },
     {
       "id": 28,

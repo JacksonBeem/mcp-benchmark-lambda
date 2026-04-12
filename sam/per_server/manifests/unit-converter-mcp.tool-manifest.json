@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "unit-converter-mcp",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 16,
+  "tools": [
+    {
+      "name": "unit-converter-mcp__convert_temperature",
+      "description": "Tool convert_temperature from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_temperature"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_angle",
+      "description": "Tool convert_angle from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_angle"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_length",
+      "description": "Tool convert_length from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_length"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_energy",
+      "description": "Tool convert_energy from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_energy"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_force",
+      "description": "Tool convert_force from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_force"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_pressure",
+      "description": "Tool convert_pressure from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_pressure"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_power",
+      "description": "Tool convert_power from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_power"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_speed",
+      "description": "Tool convert_speed from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_speed"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_area",
+      "description": "Tool convert_area from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_area"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_mass",
+      "description": "Tool convert_mass from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_mass"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_volume",
+      "description": "Tool convert_volume from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_volume"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_computer_data",
+      "description": "Tool convert_computer_data from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_computer_data"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_density",
+      "description": "Tool convert_density from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_density"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_time",
+      "description": "Tool convert_time from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_time"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__convert_batch",
+      "description": "Tool convert_batch from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/convert_batch"
+      }
+    },
+    {
+      "name": "unit-converter-mcp__list_supported_units",
+      "description": "Tool list_supported_units from unit-converter-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "unit-converter-mcp/list_supported_units"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "unit-converter-mcp": [
+      "convert_temperature",
+      "convert_angle",
+      "convert_length",
+      "convert_energy",
+      "convert_force",
+      "convert_pressure",
+      "convert_power",
+      "convert_speed",
+      "convert_area",
+      "convert_mass",
+      "convert_volume",
+      "convert_computer_data",
+      "convert_density",
+      "convert_time",
+      "convert_batch",
+      "list_supported_units"
+    ]
+  }
+}

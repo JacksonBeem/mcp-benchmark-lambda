@@ -11,3 +11,19 @@ capabilities = "CAPABILITY_IAM"
 confirm_changeset = true
 disable_rollback = false
 parameter_overrides = "ColdStartNonce=initial"
+
+[per_server]
+[per_server.build.parameters]
+template_file = "sam/per_server/template.generated.yaml"
+
+[per_server.deploy]
+[per_server.deploy.parameters]
+stack_name = "mcp-benchmark-per-server"
+template_file = "sam/per_server/template.generated.yaml"
+resolve_s3 = true
+s3_prefix = "mcp-benchmark-per-server"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+disable_rollback = false
+parameter_overrides = "ColdStartNonce=initial"

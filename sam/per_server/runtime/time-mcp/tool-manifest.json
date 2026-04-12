@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "time-mcp",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 2,
+  "tools": [
+    {
+      "name": "time-mcp__get_current_time",
+      "description": "Tool get_current_time from time-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "time-mcp/get_current_time"
+      }
+    },
+    {
+      "name": "time-mcp__convert_time",
+      "description": "Tool convert_time from time-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "time-mcp/convert_time"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "time-mcp": [
+      "get_current_time",
+      "convert_time"
+    ]
+  }
+}

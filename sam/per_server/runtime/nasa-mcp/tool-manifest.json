@@ -1,0 +1,267 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/heavy.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "nasa-mcp",
+  "sourceTier": "heavy",
+  "serverCount": 1,
+  "toolCount": 21,
+  "tools": [
+    {
+      "name": "nasa-mcp__get_astronomy_picture_of_day",
+      "description": "Tool get_astronomy_picture_of_day from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_astronomy_picture_of_day"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_asteroids_feed",
+      "description": "Tool get_asteroids_feed from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_asteroids_feed"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_asteroid_lookup",
+      "description": "Tool get_asteroid_lookup from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_asteroid_lookup"
+      }
+    },
+    {
+      "name": "nasa-mcp__browse_asteroids",
+      "description": "Tool browse_asteroids from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/browse_asteroids"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_coronal_mass_ejection",
+      "description": "Tool get_coronal_mass_ejection from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_coronal_mass_ejection"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_geomagnetic_storm",
+      "description": "Tool get_geomagnetic_storm from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_geomagnetic_storm"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_solar_flare",
+      "description": "Tool get_solar_flare from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_solar_flare"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_solar_energetic_particle",
+      "description": "Tool get_solar_energetic_particle from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_solar_energetic_particle"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_magnetopause_crossing",
+      "description": "Tool get_magnetopause_crossing from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_magnetopause_crossing"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_radiation_belt_enhancement",
+      "description": "Tool get_radiation_belt_enhancement from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_radiation_belt_enhancement"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_hight_speed_stream",
+      "description": "Tool get_hight_speed_stream from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_hight_speed_stream"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_wsa_enlil_simulation",
+      "description": "Tool get_wsa_enlil_simulation from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_wsa_enlil_simulation"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_notifications",
+      "description": "Tool get_notifications from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_notifications"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_earth_imagery",
+      "description": "Tool get_earth_imagery from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_earth_imagery"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_earth_assets",
+      "description": "Tool get_earth_assets from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_earth_assets"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_epic_imagery",
+      "description": "Tool get_epic_imagery from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_epic_imagery"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_epic_imagery_by_date",
+      "description": "Tool get_epic_imagery_by_date from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_epic_imagery_by_date"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_epic_dates",
+      "description": "Tool get_epic_dates from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_epic_dates"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_exoplanet_data",
+      "description": "Tool get_exoplanet_data from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_exoplanet_data"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_mars_rover_photos",
+      "description": "Tool get_mars_rover_photos from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_mars_rover_photos"
+      }
+    },
+    {
+      "name": "nasa-mcp__get_mars_rover_manifest",
+      "description": "Tool get_mars_rover_manifest from nasa-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "nasa-mcp/get_mars_rover_manifest"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "nasa-mcp": [
+      "get_astronomy_picture_of_day",
+      "get_asteroids_feed",
+      "get_asteroid_lookup",
+      "browse_asteroids",
+      "get_coronal_mass_ejection",
+      "get_geomagnetic_storm",
+      "get_solar_flare",
+      "get_solar_energetic_particle",
+      "get_magnetopause_crossing",
+      "get_radiation_belt_enhancement",
+      "get_hight_speed_stream",
+      "get_wsa_enlil_simulation",
+      "get_notifications",
+      "get_earth_imagery",
+      "get_earth_assets",
+      "get_epic_imagery",
+      "get_epic_imagery_by_date",
+      "get_epic_dates",
+      "get_exoplanet_data",
+      "get_mars_rover_photos",
+      "get_mars_rover_manifest"
+    ]
+  }
+}

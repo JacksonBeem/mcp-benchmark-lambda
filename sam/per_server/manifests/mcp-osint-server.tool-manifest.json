@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "mcp-osint-server",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 7,
+  "tools": [
+    {
+      "name": "mcp-osint-server__whois_lookup",
+      "description": "Tool whois_lookup from mcp-osint-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-osint-server/whois_lookup"
+      }
+    },
+    {
+      "name": "mcp-osint-server__nmap_scan",
+      "description": "Tool nmap_scan from mcp-osint-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-osint-server/nmap_scan"
+      }
+    },
+    {
+      "name": "mcp-osint-server__dnsrecon_lookup",
+      "description": "Tool dnsrecon_lookup from mcp-osint-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-osint-server/dnsrecon_lookup"
+      }
+    },
+    {
+      "name": "mcp-osint-server__dnstwist_lookup",
+      "description": "Tool dnstwist_lookup from mcp-osint-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-osint-server/dnstwist_lookup"
+      }
+    },
+    {
+      "name": "mcp-osint-server__dig_lookup",
+      "description": "Tool dig_lookup from mcp-osint-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-osint-server/dig_lookup"
+      }
+    },
+    {
+      "name": "mcp-osint-server__host_lookup",
+      "description": "Tool host_lookup from mcp-osint-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-osint-server/host_lookup"
+      }
+    },
+    {
+      "name": "mcp-osint-server__osint_overview",
+      "description": "Tool osint_overview from mcp-osint-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-osint-server/osint_overview"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "mcp-osint-server": [
+      "whois_lookup",
+      "nmap_scan",
+      "dnsrecon_lookup",
+      "dnstwist_lookup",
+      "dig_lookup",
+      "host_lookup",
+      "osint_overview"
+    ]
+  }
+}

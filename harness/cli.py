@@ -347,7 +347,7 @@ def deployed_compatibility(
     output: Path,
 ) -> None:
     """
-    Probe the deployed Lambda MCP transport directly via /light|medium|heavy/mcp.
+    Probe the deployed MCP transport directly via the routes assigned in the SAM template.
     Writes a stable pass/fail matrix for the current cloud deployment.
     """
     from harness.deployed_compatibility import run_deployed_compatibility_audit_sync
@@ -360,6 +360,8 @@ def deployed_compatibility(
     )
     click.echo(f"Deployed compatibility report written to: {output}")
     click.echo(f"Endpoint: {endpoint}")
+    if report.deployment_mode:
+        click.echo(f"Deployment mode: {report.deployment_mode}")
     click.echo(f"Total servers: {report.total_servers}")
     for tier_status in report.tier_transport:
         click.echo(
@@ -428,7 +430,7 @@ def deployed_eval(
     aws_region: str,
 ) -> None:
     """
-    Run deterministic deployed MCP evaluation against every assigned server.
+    Run deterministic deployed MCP evaluation against every server assigned in the SAM template.
     Supports single-step probes and built-in chained tool scenarios.
     """
     from harness.deployed_chains import run_deployed_chain_report_sync
@@ -445,6 +447,8 @@ def deployed_eval(
     )
     click.echo(f"Deployed evaluation report written to: {output}")
     click.echo(f"Endpoint: {endpoint}")
+    if report.deployment_mode:
+        click.echo(f"Deployment mode: {report.deployment_mode}")
     click.echo(f"Mode: {mode}")
     click.echo(f"Total servers: {report.total_servers}")
     if report.lambda_metrics_enabled:

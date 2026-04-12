@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "mcp-server-nationalparks",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 6,
+  "tools": [
+    {
+      "name": "mcp-server-nationalparks__findParks",
+      "description": "Tool findParks from mcp-server-nationalparks",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-server-nationalparks/findParks"
+      }
+    },
+    {
+      "name": "mcp-server-nationalparks__getParkDetails",
+      "description": "Tool getParkDetails from mcp-server-nationalparks",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-server-nationalparks/getParkDetails"
+      }
+    },
+    {
+      "name": "mcp-server-nationalparks__getAlerts",
+      "description": "Tool getAlerts from mcp-server-nationalparks",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-server-nationalparks/getAlerts"
+      }
+    },
+    {
+      "name": "mcp-server-nationalparks__getVisitorCenters",
+      "description": "Tool getVisitorCenters from mcp-server-nationalparks",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-server-nationalparks/getVisitorCenters"
+      }
+    },
+    {
+      "name": "mcp-server-nationalparks__getCampgrounds",
+      "description": "Tool getCampgrounds from mcp-server-nationalparks",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-server-nationalparks/getCampgrounds"
+      }
+    },
+    {
+      "name": "mcp-server-nationalparks__getEvents",
+      "description": "Tool getEvents from mcp-server-nationalparks",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-server-nationalparks/getEvents"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "mcp-server-nationalparks": [
+      "findParks",
+      "getParkDetails",
+      "getAlerts",
+      "getVisitorCenters",
+      "getCampgrounds",
+      "getEvents"
+    ]
+  }
+}

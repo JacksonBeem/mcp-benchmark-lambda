@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "context7",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 2,
+  "tools": [
+    {
+      "name": "context7__resolve-library-id",
+      "description": "Tool resolve-library-id from context7",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "context7/resolve-library-id"
+      }
+    },
+    {
+      "name": "context7__query-docs",
+      "description": "Tool query-docs from context7",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "context7/query-docs"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "context7": [
+      "resolve-library-id",
+      "query-docs"
+    ]
+  }
+}

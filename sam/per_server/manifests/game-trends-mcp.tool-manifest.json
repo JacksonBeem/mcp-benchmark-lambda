@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "game-trends-mcp",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 7,
+  "tools": [
+    {
+      "name": "game-trends-mcp__get_steam_trending_games",
+      "description": "Tool get_steam_trending_games from game-trends-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "game-trends-mcp/get_steam_trending_games"
+      }
+    },
+    {
+      "name": "game-trends-mcp__get_steam_top_sellers",
+      "description": "Tool get_steam_top_sellers from game-trends-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "game-trends-mcp/get_steam_top_sellers"
+      }
+    },
+    {
+      "name": "game-trends-mcp__get_steam_most_played",
+      "description": "Tool get_steam_most_played from game-trends-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "game-trends-mcp/get_steam_most_played"
+      }
+    },
+    {
+      "name": "game-trends-mcp__get_epic_free_games",
+      "description": "Tool get_epic_free_games from game-trends-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "game-trends-mcp/get_epic_free_games"
+      }
+    },
+    {
+      "name": "game-trends-mcp__get_epic_trending_games",
+      "description": "Tool get_epic_trending_games from game-trends-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "game-trends-mcp/get_epic_trending_games"
+      }
+    },
+    {
+      "name": "game-trends-mcp__get_all_trending_games",
+      "description": "Tool get_all_trending_games from game-trends-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "game-trends-mcp/get_all_trending_games"
+      }
+    },
+    {
+      "name": "game-trends-mcp__get_api_health",
+      "description": "Tool get_api_health from game-trends-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "game-trends-mcp/get_api_health"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "game-trends-mcp": [
+      "get_steam_trending_games",
+      "get_steam_top_sellers",
+      "get_steam_most_played",
+      "get_epic_free_games",
+      "get_epic_trending_games",
+      "get_all_trending_games",
+      "get_api_health"
+    ]
+  }
+}

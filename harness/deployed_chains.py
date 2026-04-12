@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import re
 import shutil
 import statistics
 import subprocess
@@ -15,11 +14,11 @@ from pydantic import BaseModel, Field
 
 from harness.client import McpHttpClient
 from harness.compatibility_audit import RegistryDocument, ServerRegistryEntry, _load_registry_document
+from harness.deployment_config import load_deployment_config
 from harness.deployed_compatibility import (
     DeployedToolDefinition,
     _extract_tools,
     _tier_probe_tool,
-    parse_template_assignments,
 )
 
 
@@ -64,8 +63,13 @@ class ServerChainResult(BaseModel):
 
 class LambdaFunctionConfig(BaseModel):
     tier: str
+    logical_id: str | None = None
     function_name: str
     log_group_name: str
+    route_prefix: str | None = None
+    deployment_mode: str | None = None
+    source_tier: str | None = None
+    server_slug: str | None = None
     configured_memory_mb: int | None = None
     configured_timeout_s: int | None = None
 
@@ -95,6 +99,7 @@ class DeployedChainReport(BaseModel):
     generated_at: str
     started_at: str | None = None
     finished_at: str | None = None
+    deployment_mode: str | None = None
     endpoint_url: str
     registry_path: str
     template_path: str
@@ -179,68 +184,25 @@ CHAIN_SCENARIOS: dict[str, list[ScenarioStepSpec]] = {
 
 
 def _parse_lambda_functions(template_path: Path) -> list[LambdaFunctionConfig]:
-    content = template_path.read_text(encoding="utf-8")
-    lines = content.splitlines()
-    global_timeout_match = re.search(r"(?m)^    Timeout:\s*(\d+)\s*$", content)
-    global_timeout = int(global_timeout_match.group(1)) if global_timeout_match else None
-    function_to_tier = {
-        "LightFunction": "light",
-        "MediumFunction": "medium",
-        "HeavyFunction": "heavy",
-    }
-    function_pattern = re.compile(r"^  (LightFunction|MediumFunction|HeavyFunction):\s*$")
-    function_name_pattern = re.compile(r"^\s*FunctionName:\s*([A-Za-z0-9._-]+)\s*$")
-    memory_pattern = re.compile(r"^\s*MemorySize:\s*(\d+)\s*$")
-    timeout_pattern = re.compile(r"^\s*Timeout:\s*(\d+)\s*$")
-
+    deployment = load_deployment_config(template_path)
     configs: list[LambdaFunctionConfig] = []
-    current_function: str | None = None
-    current_function_name: str | None = None
-    current_memory: int | None = None
-    current_timeout: int | None = None
-
-    def flush() -> None:
-        nonlocal current_function, current_function_name, current_memory, current_timeout
-        if current_function and current_function_name:
-            configs.append(
-                LambdaFunctionConfig(
-                    tier=function_to_tier[current_function],
-                    function_name=current_function_name,
-                    log_group_name=f"/aws/lambda/{current_function_name}",
-                    configured_memory_mb=current_memory,
-                    configured_timeout_s=current_timeout if current_timeout is not None else global_timeout,
-                )
+    for fn in deployment.route_functions():
+        if not fn.function_name:
+            continue
+        configs.append(
+            LambdaFunctionConfig(
+                tier=fn.source_tier or fn.route_prefix or "root",
+                logical_id=fn.logical_id,
+                function_name=fn.function_name,
+                log_group_name=f"/aws/lambda/{fn.function_name}",
+                route_prefix=fn.route_prefix,
+                deployment_mode=fn.deployment_mode or deployment.deployment_mode,
+                source_tier=fn.source_tier,
+                server_slug=fn.server_slug,
+                configured_memory_mb=fn.configured_memory_mb,
+                configured_timeout_s=fn.configured_timeout_s,
             )
-        current_function = None
-        current_function_name = None
-        current_memory = None
-        current_timeout = None
-
-    for line in lines:
-        function_match = function_pattern.match(line)
-        if function_match:
-            flush()
-            current_function = function_match.group(1)
-            continue
-
-        if current_function and line.startswith("  ") and not line.startswith("    "):
-            flush()
-            continue
-
-        if not current_function:
-            continue
-
-        if (match := function_name_pattern.match(line)) is not None:
-            current_function_name = match.group(1)
-            continue
-        if (match := memory_pattern.match(line)) is not None:
-            current_memory = int(match.group(1))
-            continue
-        if (match := timeout_pattern.match(line)) is not None and line.startswith("      "):
-            current_timeout = int(match.group(1))
-            continue
-
-    flush()
+        )
     return configs
 
 
@@ -637,16 +599,18 @@ async def run_deployed_chain_report(
 ) -> DeployedChainReport:
     started_at = datetime.now(timezone.utc)
     registry: RegistryDocument = _load_registry_document(registry_path)
-    assignments = parse_template_assignments(template_path)
+    deployment = load_deployment_config(template_path)
+    assignments = deployment.server_route_assignments()
+    route_function_map = {fn.route_prefix or "": fn for fn in deployment.route_functions()}
     lambda_functions = _parse_lambda_functions(template_path)
     include_filter = {item.strip() for item in include_servers or [] if item.strip()}
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     client = McpHttpClient(endpoint_url)
     try:
-        tier_tools = {
-            tier: await _list_tools_for_tier(client, tier)
-            for tier in ("light", "medium", "heavy")
+        route_tools = {
+            fn.route_prefix or "": await _list_tools_for_tier(client, fn.route_prefix or "")
+            for fn in deployment.route_functions()
         }
 
         results: list[ServerChainResult] = []
@@ -654,8 +618,8 @@ async def run_deployed_chain_report(
             if include_filter and entry.slug not in include_filter:
                 continue
 
-            tier = assignments.get(entry.slug)
-            if tier is None:
+            route_prefix = assignments.get(entry.slug)
+            if route_prefix is None:
                 results.append(
                     ServerChainResult(
                         id=entry.id,
@@ -663,13 +627,19 @@ async def run_deployed_chain_report(
                         display_name=entry.display_name,
                         mode=mode,
                         status="not_deployed",
-                        error="Server not assigned in sam/poc/template.yaml",
+                        error=f"Server not assigned in {template_path}",
                         notes=entry.notes,
                     )
                 )
                 continue
 
-            tools = tier_tools[tier]
+            function_config = route_function_map.get(route_prefix or "")
+            display_group = (
+                function_config.source_tier
+                if function_config and function_config.source_tier
+                else (route_prefix or "root")
+            )
+            tools = route_tools[route_prefix]
             listed_tools = [
                 tool.name
                 for tool in tools
@@ -695,7 +665,7 @@ async def run_deployed_chain_report(
                         id=entry.id,
                         slug=entry.slug,
                         display_name=entry.display_name,
-                        tier=tier,
+                        tier=display_group,
                         mode=mode,
                         scenario_name=scenario_name,
                         listed_tools=listed_tools,
@@ -706,7 +676,7 @@ async def run_deployed_chain_report(
                 )
                 continue
 
-            session = await client.mcp_initialize_session(tier)
+            session = await client.mcp_initialize_session(route_prefix)
             session_id = session.get("session_id")
             session_value = session_id if isinstance(session_id, str) else None
 
@@ -751,7 +721,7 @@ async def run_deployed_chain_report(
 
                 call_result, attempt_count = await _call_tool_with_retries(
                     client=client,
-                    tier=tier,
+                    tier=route_prefix,
                     tool_name=tool_def.name,
                     arguments=resolved_args,
                     session_id=session_value,
@@ -817,7 +787,7 @@ async def run_deployed_chain_report(
                     id=entry.id,
                     slug=entry.slug,
                     display_name=entry.display_name,
-                    tier=tier,
+                    tier=display_group,
                     mode=mode,
                     scenario_name=scenario_name,
                     listed_tools=listed_tools,
@@ -844,6 +814,7 @@ async def run_deployed_chain_report(
             generated_at=finished_at.isoformat(),
             started_at=started_at.isoformat(),
             finished_at=finished_at.isoformat(),
+            deployment_mode=deployment.deployment_mode,
             endpoint_url=endpoint_url,
             registry_path=str(registry_path),
             template_path=str(template_path),

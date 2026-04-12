@@ -1,0 +1,327 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/heavy.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "scientific_computation_mcp",
+  "sourceTier": "heavy",
+  "serverCount": 1,
+  "toolCount": 26,
+  "tools": [
+    {
+      "name": "scientific_computation_mcp__create_tensor",
+      "description": "Tool create_tensor from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/create_tensor"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__view_tensor",
+      "description": "Tool view_tensor from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/view_tensor"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__delete_tensor",
+      "description": "Tool delete_tensor from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/delete_tensor"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__add_matrices",
+      "description": "Tool add_matrices from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/add_matrices"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__subtract_matrices",
+      "description": "Tool subtract_matrices from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/subtract_matrices"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__multiply_matrices",
+      "description": "Tool multiply_matrices from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/multiply_matrices"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__scale_matrix",
+      "description": "Tool scale_matrix from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/scale_matrix"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__matrix_inverse",
+      "description": "Tool matrix_inverse from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/matrix_inverse"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__transpose",
+      "description": "Tool transpose from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/transpose"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__determinant",
+      "description": "Tool determinant from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/determinant"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__rank",
+      "description": "Tool rank from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/rank"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__compute_eigen",
+      "description": "Tool compute_eigen from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/compute_eigen"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__qr_decompose",
+      "description": "Tool qr_decompose from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/qr_decompose"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__svd_decompose",
+      "description": "Tool svd_decompose from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/svd_decompose"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__find_orthonormal_basis",
+      "description": "Tool find_orthonormal_basis from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/find_orthonormal_basis"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__change_basis",
+      "description": "Tool change_basis from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/change_basis"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__vector_project",
+      "description": "Tool vector_project from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/vector_project"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__vector_dot_product",
+      "description": "Tool vector_dot_product from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/vector_dot_product"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__vector_cross_product",
+      "description": "Tool vector_cross_product from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/vector_cross_product"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__gradient",
+      "description": "Tool gradient from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/gradient"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__curl",
+      "description": "Tool curl from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/curl"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__divergence",
+      "description": "Tool divergence from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/divergence"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__laplacian",
+      "description": "Tool laplacian from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/laplacian"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__directional_deriv",
+      "description": "Tool directional_deriv from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/directional_deriv"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__plot_vector_field",
+      "description": "Tool plot_vector_field from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/plot_vector_field"
+      }
+    },
+    {
+      "name": "scientific_computation_mcp__plot_function",
+      "description": "Tool plot_function from scientific_computation_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "scientific_computation_mcp/plot_function"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "scientific_computation_mcp": [
+      "create_tensor",
+      "view_tensor",
+      "delete_tensor",
+      "add_matrices",
+      "subtract_matrices",
+      "multiply_matrices",
+      "scale_matrix",
+      "matrix_inverse",
+      "transpose",
+      "determinant",
+      "rank",
+      "compute_eigen",
+      "qr_decompose",
+      "svd_decompose",
+      "find_orthonormal_basis",
+      "change_basis",
+      "vector_project",
+      "vector_dot_product",
+      "vector_cross_product",
+      "gradient",
+      "curl",
+      "divergence",
+      "laplacian",
+      "directional_deriv",
+      "plot_vector_field",
+      "plot_function"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/heavy.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "dexpaprika-mcp",
+  "sourceTier": "heavy",
+  "serverCount": 1,
+  "toolCount": 14,
+  "tools": [
+    {
+      "name": "dexpaprika-mcp__getNetworks",
+      "description": "Tool getNetworks from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getNetworks"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getCapabilities",
+      "description": "Tool getCapabilities from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getCapabilities"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getNetworkDexes",
+      "description": "Tool getNetworkDexes from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getNetworkDexes"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getNetworkPools",
+      "description": "Tool getNetworkPools from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getNetworkPools"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getDexPools",
+      "description": "Tool getDexPools from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getDexPools"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getNetworkPoolsFilter",
+      "description": "Tool getNetworkPoolsFilter from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getNetworkPoolsFilter"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getPoolDetails",
+      "description": "Tool getPoolDetails from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getPoolDetails"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getPoolOHLCV",
+      "description": "Tool getPoolOHLCV from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getPoolOHLCV"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getPoolTransactions",
+      "description": "Tool getPoolTransactions from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getPoolTransactions"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getTokenDetails",
+      "description": "Tool getTokenDetails from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getTokenDetails"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getTokenPools",
+      "description": "Tool getTokenPools from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getTokenPools"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getTokenMultiPrices",
+      "description": "Tool getTokenMultiPrices from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getTokenMultiPrices"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__search",
+      "description": "Tool search from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/search"
+      }
+    },
+    {
+      "name": "dexpaprika-mcp__getStats",
+      "description": "Tool getStats from dexpaprika-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "dexpaprika-mcp/getStats"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "dexpaprika-mcp": [
+      "getNetworks",
+      "getCapabilities",
+      "getNetworkDexes",
+      "getNetworkPools",
+      "getDexPools",
+      "getNetworkPoolsFilter",
+      "getPoolDetails",
+      "getPoolOHLCV",
+      "getPoolTransactions",
+      "getTokenDetails",
+      "getTokenPools",
+      "getTokenMultiPrices",
+      "search",
+      "getStats"
+    ]
+  }
+}

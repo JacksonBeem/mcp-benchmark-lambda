@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "metmuseum-mcp",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 4,
+  "tools": [
+    {
+      "name": "metmuseum-mcp__list-departments",
+      "description": "Tool list-departments from metmuseum-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "metmuseum-mcp/list-departments"
+      }
+    },
+    {
+      "name": "metmuseum-mcp__search-museum-objects",
+      "description": "Tool search-museum-objects from metmuseum-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "metmuseum-mcp/search-museum-objects"
+      }
+    },
+    {
+      "name": "metmuseum-mcp__get-museum-object",
+      "description": "Tool get-museum-object from metmuseum-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "metmuseum-mcp/get-museum-object"
+      }
+    },
+    {
+      "name": "metmuseum-mcp__open-met-explorer",
+      "description": "Tool open-met-explorer from metmuseum-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "metmuseum-mcp/open-met-explorer"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "metmuseum-mcp": [
+      "list-departments",
+      "search-museum-objects",
+      "get-museum-object",
+      "open-met-explorer"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "bibliomantic-mcp-server",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 4,
+  "tools": [
+    {
+      "name": "bibliomantic-mcp-server__i_ching_divination",
+      "description": "Tool i_ching_divination from bibliomantic-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "bibliomantic-mcp-server/i_ching_divination"
+      }
+    },
+    {
+      "name": "bibliomantic-mcp-server__bibliomantic_consultation",
+      "description": "Tool bibliomantic_consultation from bibliomantic-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "bibliomantic-mcp-server/bibliomantic_consultation"
+      }
+    },
+    {
+      "name": "bibliomantic-mcp-server__get_hexagram_details",
+      "description": "Tool get_hexagram_details from bibliomantic-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "bibliomantic-mcp-server/get_hexagram_details"
+      }
+    },
+    {
+      "name": "bibliomantic-mcp-server__server_statistics",
+      "description": "Tool server_statistics from bibliomantic-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "bibliomantic-mcp-server/server_statistics"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "bibliomantic-mcp-server": [
+      "i_ching_divination",
+      "bibliomantic_consultation",
+      "get_hexagram_details",
+      "server_statistics"
+    ]
+  }
+}

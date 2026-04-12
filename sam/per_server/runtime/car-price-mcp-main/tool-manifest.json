@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "car-price-mcp-main",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 3,
+  "tools": [
+    {
+      "name": "car-price-mcp-main__get_car_brands",
+      "description": "Tool get_car_brands from car-price-mcp-main",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "car-price-mcp-main/get_car_brands"
+      }
+    },
+    {
+      "name": "car-price-mcp-main__search_car_price",
+      "description": "Tool search_car_price from car-price-mcp-main",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "car-price-mcp-main/search_car_price"
+      }
+    },
+    {
+      "name": "car-price-mcp-main__get_vehicles_by_type",
+      "description": "Tool get_vehicles_by_type from car-price-mcp-main",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "car-price-mcp-main/get_vehicles_by_type"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "car-price-mcp-main": [
+      "get_car_brands",
+      "search_car_price",
+      "get_vehicles_by_type"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "okx-mcp",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 2,
+  "tools": [
+    {
+      "name": "okx-mcp__get_price",
+      "description": "Tool get_price from okx-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "okx-mcp/get_price"
+      }
+    },
+    {
+      "name": "okx-mcp__get_candlesticks",
+      "description": "Tool get_candlesticks from okx-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "okx-mcp/get_candlesticks"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "okx-mcp": [
+      "get_price",
+      "get_candlesticks"
+    ]
+  }
+}

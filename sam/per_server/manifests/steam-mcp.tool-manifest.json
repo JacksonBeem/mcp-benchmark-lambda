@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "steam-mcp",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 10,
+  "tools": [
+    {
+      "name": "steam-mcp__getCurrentPlayers",
+      "description": "Tool getCurrentPlayers from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getCurrentPlayers"
+      }
+    },
+    {
+      "name": "steam-mcp__getAppList",
+      "description": "Tool getAppList from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getAppList"
+      }
+    },
+    {
+      "name": "steam-mcp__getGameSchema",
+      "description": "Tool getGameSchema from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getGameSchema"
+      }
+    },
+    {
+      "name": "steam-mcp__getAppDetails",
+      "description": "Tool getAppDetails from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getAppDetails"
+      }
+    },
+    {
+      "name": "steam-mcp__getGameNews",
+      "description": "Tool getGameNews from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getGameNews"
+      }
+    },
+    {
+      "name": "steam-mcp__getPlayerAchievements",
+      "description": "Tool getPlayerAchievements from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getPlayerAchievements"
+      }
+    },
+    {
+      "name": "steam-mcp__getUserStatsForGame",
+      "description": "Tool getUserStatsForGame from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getUserStatsForGame"
+      }
+    },
+    {
+      "name": "steam-mcp__getGlobalStatsForGame",
+      "description": "Tool getGlobalStatsForGame from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getGlobalStatsForGame"
+      }
+    },
+    {
+      "name": "steam-mcp__getSupportedApiList",
+      "description": "Tool getSupportedApiList from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getSupportedApiList"
+      }
+    },
+    {
+      "name": "steam-mcp__getGlobalAchievementPercentages",
+      "description": "Tool getGlobalAchievementPercentages from steam-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "steam-mcp/getGlobalAchievementPercentages"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "steam-mcp": [
+      "getCurrentPlayers",
+      "getAppList",
+      "getGameSchema",
+      "getAppDetails",
+      "getGameNews",
+      "getPlayerAchievements",
+      "getUserStatsForGame",
+      "getGlobalStatsForGame",
+      "getSupportedApiList",
+      "getGlobalAchievementPercentages"
+    ]
+  }
+}

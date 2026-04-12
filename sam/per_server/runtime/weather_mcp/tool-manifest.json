@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "weather_mcp",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 4,
+  "tools": [
+    {
+      "name": "weather_mcp__get_current_weather_tool",
+      "description": "Tool get_current_weather_tool from weather_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "weather_mcp/get_current_weather_tool"
+      }
+    },
+    {
+      "name": "weather_mcp__get_weather_forecast_tool",
+      "description": "Tool get_weather_forecast_tool from weather_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "weather_mcp/get_weather_forecast_tool"
+      }
+    },
+    {
+      "name": "weather_mcp__search_locations_tool",
+      "description": "Tool search_locations_tool from weather_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "weather_mcp/search_locations_tool"
+      }
+    },
+    {
+      "name": "weather_mcp__get_live_temp",
+      "description": "Tool get_live_temp from weather_mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "weather_mcp/get_live_temp"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "weather_mcp": [
+      "get_current_weather_tool",
+      "get_weather_forecast_tool",
+      "search_locations_tool",
+      "get_live_temp"
+    ]
+  }
+}

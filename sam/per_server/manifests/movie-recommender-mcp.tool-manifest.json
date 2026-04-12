@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "movie-recommender-mcp",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 1,
+  "tools": [
+    {
+      "name": "movie-recommender-mcp__get_movies",
+      "description": "Tool get_movies from movie-recommender-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "movie-recommender-mcp/get_movies"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "movie-recommender-mcp": [
+      "get_movies"
+    ]
+  }
+}

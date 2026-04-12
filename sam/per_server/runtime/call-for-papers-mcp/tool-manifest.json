@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "call-for-papers-mcp",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 1,
+  "tools": [
+    {
+      "name": "call-for-papers-mcp__get_events",
+      "description": "Tool get_events from call-for-papers-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "call-for-papers-mcp/get_events"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "call-for-papers-mcp": [
+      "get_events"
+    ]
+  }
+}

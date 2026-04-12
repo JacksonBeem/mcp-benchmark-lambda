@@ -1,0 +1,279 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "math-mcp",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 22,
+  "tools": [
+    {
+      "name": "math-mcp__add",
+      "description": "Tool add from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/add"
+      }
+    },
+    {
+      "name": "math-mcp__subtract",
+      "description": "Tool subtract from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/subtract"
+      }
+    },
+    {
+      "name": "math-mcp__multiply",
+      "description": "Tool multiply from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/multiply"
+      }
+    },
+    {
+      "name": "math-mcp__division",
+      "description": "Tool division from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/division"
+      }
+    },
+    {
+      "name": "math-mcp__sum",
+      "description": "Tool sum from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/sum"
+      }
+    },
+    {
+      "name": "math-mcp__modulo",
+      "description": "Tool modulo from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/modulo"
+      }
+    },
+    {
+      "name": "math-mcp__mean",
+      "description": "Tool mean from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/mean"
+      }
+    },
+    {
+      "name": "math-mcp__median",
+      "description": "Tool median from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/median"
+      }
+    },
+    {
+      "name": "math-mcp__mode",
+      "description": "Tool mode from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/mode"
+      }
+    },
+    {
+      "name": "math-mcp__min",
+      "description": "Tool min from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/min"
+      }
+    },
+    {
+      "name": "math-mcp__max",
+      "description": "Tool max from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/max"
+      }
+    },
+    {
+      "name": "math-mcp__floor",
+      "description": "Tool floor from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/floor"
+      }
+    },
+    {
+      "name": "math-mcp__ceiling",
+      "description": "Tool ceiling from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/ceiling"
+      }
+    },
+    {
+      "name": "math-mcp__round",
+      "description": "Tool round from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/round"
+      }
+    },
+    {
+      "name": "math-mcp__sin",
+      "description": "Tool sin from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/sin"
+      }
+    },
+    {
+      "name": "math-mcp__arcsin",
+      "description": "Tool arcsin from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/arcsin"
+      }
+    },
+    {
+      "name": "math-mcp__cos",
+      "description": "Tool cos from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/cos"
+      }
+    },
+    {
+      "name": "math-mcp__arccos",
+      "description": "Tool arccos from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/arccos"
+      }
+    },
+    {
+      "name": "math-mcp__tan",
+      "description": "Tool tan from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/tan"
+      }
+    },
+    {
+      "name": "math-mcp__arctan",
+      "description": "Tool arctan from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/arctan"
+      }
+    },
+    {
+      "name": "math-mcp__radiansToDegrees",
+      "description": "Tool radiansToDegrees from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/radiansToDegrees"
+      }
+    },
+    {
+      "name": "math-mcp__degreesToRadians",
+      "description": "Tool degreesToRadians from math-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "math-mcp/degreesToRadians"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "math-mcp": [
+      "add",
+      "subtract",
+      "multiply",
+      "division",
+      "sum",
+      "modulo",
+      "mean",
+      "median",
+      "mode",
+      "min",
+      "max",
+      "floor",
+      "ceiling",
+      "round",
+      "sin",
+      "arcsin",
+      "cos",
+      "arccos",
+      "tan",
+      "arctan",
+      "radiansToDegrees",
+      "degreesToRadians"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/heavy.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "arxiv-mcp-server",
+  "sourceTier": "heavy",
+  "serverCount": 1,
+  "toolCount": 4,
+  "tools": [
+    {
+      "name": "arxiv-mcp-server__search_papers",
+      "description": "Tool search_papers from arxiv-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "arxiv-mcp-server/search_papers"
+      }
+    },
+    {
+      "name": "arxiv-mcp-server__download_paper",
+      "description": "Tool download_paper from arxiv-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "arxiv-mcp-server/download_paper"
+      }
+    },
+    {
+      "name": "arxiv-mcp-server__list_papers",
+      "description": "Tool list_papers from arxiv-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "arxiv-mcp-server/list_papers"
+      }
+    },
+    {
+      "name": "arxiv-mcp-server__read_paper",
+      "description": "Tool read_paper from arxiv-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "arxiv-mcp-server/read_paper"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "arxiv-mcp-server": [
+      "search_papers",
+      "download_paper",
+      "list_papers",
+      "read_paper"
+    ]
+  }
+}

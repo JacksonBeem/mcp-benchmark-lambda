@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/medium.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "openapi-mcp-server",
+  "sourceTier": "medium",
+  "serverCount": 1,
+  "toolCount": 2,
+  "tools": [
+    {
+      "name": "openapi-mcp-server__getApiOverview",
+      "description": "Tool getApiOverview from openapi-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "openapi-mcp-server/getApiOverview"
+      }
+    },
+    {
+      "name": "openapi-mcp-server__getApiOperation",
+      "description": "Tool getApiOperation from openapi-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "openapi-mcp-server/getApiOperation"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "openapi-mcp-server": [
+      "getApiOverview",
+      "getApiOperation"
+    ]
+  }
+}

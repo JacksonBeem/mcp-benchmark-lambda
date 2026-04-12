@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "wikipedia-mcp",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 14,
+  "tools": [
+    {
+      "name": "wikipedia-mcp__search_wikipedia",
+      "description": "Tool search_wikipedia from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/search_wikipedia"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_search_wikipedia",
+      "description": "Tool wikipedia_search_wikipedia from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_search_wikipedia"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__test_wikipedia_connectivity",
+      "description": "Tool test_wikipedia_connectivity from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/test_wikipedia_connectivity"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_test_wikipedia_connectivity",
+      "description": "Tool wikipedia_test_wikipedia_connectivity from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_test_wikipedia_connectivity"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_article",
+      "description": "Tool get_article from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_article"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_article",
+      "description": "Tool wikipedia_get_article from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_article"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_summary",
+      "description": "Tool get_summary from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_summary"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_summary",
+      "description": "Tool wikipedia_get_summary from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_summary"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_sections",
+      "description": "Tool get_sections from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_sections"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_sections",
+      "description": "Tool wikipedia_get_sections from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_sections"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_links",
+      "description": "Tool get_links from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_links"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_links",
+      "description": "Tool wikipedia_get_links from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_links"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__get_coordinates",
+      "description": "Tool get_coordinates from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/get_coordinates"
+      }
+    },
+    {
+      "name": "wikipedia-mcp__wikipedia_get_coordinates",
+      "description": "Tool wikipedia_get_coordinates from wikipedia-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "wikipedia-mcp/wikipedia_get_coordinates"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "wikipedia-mcp": [
+      "search_wikipedia",
+      "wikipedia_search_wikipedia",
+      "test_wikipedia_connectivity",
+      "wikipedia_test_wikipedia_connectivity",
+      "get_article",
+      "wikipedia_get_article",
+      "get_summary",
+      "wikipedia_get_summary",
+      "get_sections",
+      "wikipedia_get_sections",
+      "get_links",
+      "wikipedia_get_links",
+      "get_coordinates",
+      "wikipedia_get_coordinates"
+    ]
+  }
+}

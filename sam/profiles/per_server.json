@@ -1,0 +1,50 @@
+{
+  "profile_name": "per_server",
+  "deployment_mode": "per_server",
+  "stack_name": "mcp-benchmark-per-server",
+  "template_output_path": "sam/per_server/template.generated.yaml",
+  "runtime_root": "sam/per_server/runtime",
+  "manifest_root": "sam/per_server/manifests",
+  "defaults": {
+    "timeout_s": 900,
+    "memory_mb_by_source_tier": {
+      "light": 512,
+      "medium": 512,
+      "heavy": 1024
+    }
+  },
+  "functions": [
+    { "slug": "fruityvice-mcp", "source_tier": "light", "route_prefix": "fruityvice-mcp", "function_name": "mcp-bench-fruityvice-mcp" },
+    { "slug": "math-mcp", "source_tier": "light", "route_prefix": "math-mcp", "function_name": "mcp-bench-math-mcp" },
+    { "slug": "call-for-papers-mcp", "source_tier": "light", "route_prefix": "call-for-papers-mcp", "function_name": "mcp-bench-call-for-papers-mcp" },
+    { "slug": "mcp-hn", "source_tier": "light", "route_prefix": "mcp-hn", "function_name": "mcp-bench-mcp-hn" },
+    { "slug": "hugeicons-mcp-server", "source_tier": "light", "route_prefix": "hugeicons-mcp-server", "function_name": "mcp-bench-hugeicons-mcp-server" },
+    { "slug": "movie-recommender-mcp", "source_tier": "light", "route_prefix": "movie-recommender-mcp", "function_name": "mcp-bench-movie-recommender-mcp" },
+    { "slug": "time-mcp", "source_tier": "light", "route_prefix": "time-mcp", "function_name": "mcp-bench-time-mcp" },
+    { "slug": "unit-converter-mcp", "source_tier": "light", "route_prefix": "unit-converter-mcp", "function_name": "mcp-bench-unit-converter-mcp" },
+    { "slug": "okx-mcp", "source_tier": "light", "route_prefix": "okx-mcp", "function_name": "mcp-bench-okx-mcp" },
+    { "slug": "wikipedia-mcp", "source_tier": "light", "route_prefix": "wikipedia-mcp", "function_name": "mcp-bench-wikipedia-mcp" },
+
+    { "slug": "bibliomantic-mcp-server", "source_tier": "medium", "route_prefix": "bibliomantic-mcp-server", "function_name": "mcp-bench-bibliomantic-mcp-server" },
+    { "slug": "car-price-mcp-main", "source_tier": "medium", "route_prefix": "car-price-mcp-main", "function_name": "mcp-bench-car-price-mcp-main" },
+    { "slug": "game-trends-mcp", "source_tier": "medium", "route_prefix": "game-trends-mcp", "function_name": "mcp-bench-game-trends-mcp" },
+    { "slug": "metmuseum-mcp", "source_tier": "medium", "route_prefix": "metmuseum-mcp", "function_name": "mcp-bench-metmuseum-mcp" },
+    { "slug": "mcp-server-nationalparks", "source_tier": "medium", "route_prefix": "mcp-server-nationalparks", "function_name": "mcp-bench-mcp-server-nationalparks" },
+    { "slug": "openapi-mcp-server", "source_tier": "medium", "route_prefix": "openapi-mcp-server", "function_name": "mcp-bench-openapi-mcp-server" },
+    { "slug": "weather_mcp", "source_tier": "medium", "route_prefix": "weather_mcp", "function_name": "mcp-bench-weather-mcp" },
+    { "slug": "mcp-osint-server", "source_tier": "medium", "route_prefix": "mcp-osint-server", "function_name": "mcp-bench-mcp-osint-server" },
+    { "slug": "context7", "source_tier": "medium", "route_prefix": "context7", "function_name": "mcp-bench-context7" },
+    { "slug": "steam-mcp", "source_tier": "medium", "route_prefix": "steam-mcp", "function_name": "mcp-bench-steam-mcp" },
+
+    { "slug": "biomcp", "source_tier": "heavy", "route_prefix": "biomcp", "function_name": "mcp-bench-biomcp" },
+    { "slug": "dexpaprika-mcp", "source_tier": "heavy", "route_prefix": "dexpaprika-mcp", "function_name": "mcp-bench-dexpaprika-mcp" },
+    { "slug": "mcp-google-map", "source_tier": "heavy", "route_prefix": "mcp-google-map", "function_name": "mcp-bench-mcp-google-map" },
+    { "slug": "nasa-mcp", "source_tier": "heavy", "route_prefix": "nasa-mcp", "function_name": "mcp-bench-nasa-mcp" },
+    { "slug": "mcp-nixos", "source_tier": "heavy", "route_prefix": "mcp-nixos", "function_name": "mcp-bench-mcp-nixos" },
+    { "slug": "paper-search-mcp", "source_tier": "heavy", "route_prefix": "paper-search-mcp", "function_name": "mcp-bench-paper-search-mcp" },
+    { "slug": "scientific_computation_mcp", "source_tier": "heavy", "route_prefix": "scientific-computation-mcp", "function_name": "mcp-bench-scientific-computation-mcp" },
+    { "slug": "medcalc", "source_tier": "heavy", "route_prefix": "medcalc", "function_name": "mcp-bench-medcalc" },
+    { "slug": "arxiv-mcp-server", "source_tier": "heavy", "route_prefix": "arxiv-mcp-server", "function_name": "mcp-bench-arxiv-mcp-server" },
+    { "slug": "huggingface-mcp-server", "source_tier": "heavy", "route_prefix": "huggingface-mcp-server", "function_name": "mcp-bench-huggingface-mcp-server" }
+  ]
+}

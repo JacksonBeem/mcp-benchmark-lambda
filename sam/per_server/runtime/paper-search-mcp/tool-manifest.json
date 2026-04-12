@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/heavy.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "paper-search-mcp",
+  "sourceTier": "heavy",
+  "serverCount": 1,
+  "toolCount": 6,
+  "tools": [
+    {
+      "name": "paper-search-mcp__search_papers",
+      "description": "Tool search_papers from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_papers"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_arxiv",
+      "description": "Tool search_arxiv from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_arxiv"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_semantic",
+      "description": "Tool search_semantic from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_semantic"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_openalex",
+      "description": "Tool search_openalex from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_openalex"
+      }
+    },
+    {
+      "name": "paper-search-mcp__search_pubmed",
+      "description": "Tool search_pubmed from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/search_pubmed"
+      }
+    },
+    {
+      "name": "paper-search-mcp__download_with_fallback",
+      "description": "Tool download_with_fallback from paper-search-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "paper-search-mcp/download_with_fallback"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "paper-search-mcp": [
+      "search_papers",
+      "search_arxiv",
+      "search_semantic",
+      "search_openalex",
+      "search_pubmed",
+      "download_with_fallback"
+    ]
+  }
+}

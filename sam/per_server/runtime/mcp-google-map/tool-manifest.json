@@ -1,0 +1,219 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/heavy.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "mcp-google-map",
+  "sourceTier": "heavy",
+  "serverCount": 1,
+  "toolCount": 17,
+  "tools": [
+    {
+      "name": "mcp-google-map__maps_search_nearby",
+      "description": "Tool maps_search_nearby from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_search_nearby"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_place_details",
+      "description": "Tool maps_place_details from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_place_details"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_geocode",
+      "description": "Tool maps_geocode from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_geocode"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_reverse_geocode",
+      "description": "Tool maps_reverse_geocode from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_reverse_geocode"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_distance_matrix",
+      "description": "Tool maps_distance_matrix from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_distance_matrix"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_directions",
+      "description": "Tool maps_directions from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_directions"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_elevation",
+      "description": "Tool maps_elevation from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_elevation"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_search_places",
+      "description": "Tool maps_search_places from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_search_places"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_timezone",
+      "description": "Tool maps_timezone from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_timezone"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_weather",
+      "description": "Tool maps_weather from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_weather"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_explore_area",
+      "description": "Tool maps_explore_area from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_explore_area"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_plan_route",
+      "description": "Tool maps_plan_route from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_plan_route"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_compare_places",
+      "description": "Tool maps_compare_places from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_compare_places"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_air_quality",
+      "description": "Tool maps_air_quality from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_air_quality"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_static_map",
+      "description": "Tool maps_static_map from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_static_map"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_batch_geocode",
+      "description": "Tool maps_batch_geocode from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_batch_geocode"
+      }
+    },
+    {
+      "name": "mcp-google-map__maps_search_along_route",
+      "description": "Tool maps_search_along_route from mcp-google-map",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-google-map/maps_search_along_route"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "mcp-google-map": [
+      "maps_search_nearby",
+      "maps_place_details",
+      "maps_geocode",
+      "maps_reverse_geocode",
+      "maps_distance_matrix",
+      "maps_directions",
+      "maps_elevation",
+      "maps_search_places",
+      "maps_timezone",
+      "maps_weather",
+      "maps_explore_area",
+      "maps_plan_route",
+      "maps_compare_places",
+      "maps_air_quality",
+      "maps_static_map",
+      "maps_batch_geocode",
+      "maps_search_along_route"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "profile_name": "tiered",
+  "deployment_mode": "tiered",
+  "stack_name": "mcp-benchmark",
+  "template_path": "sam/poc/template.yaml",
+  "functions": [
+    {
+      "logical_id": "LightFunction",
+      "function_name": "mcp-bench-light",
+      "route_prefix": "light",
+      "memory_mb": 512,
+      "timeout_s": 900,
+      "servers": [
+        "fruityvice-mcp",
+        "math-mcp",
+        "call-for-papers-mcp",
+        "mcp-hn",
+        "hugeicons-mcp-server",
+        "movie-recommender-mcp",
+        "time-mcp",
+        "unit-converter-mcp",
+        "okx-mcp",
+        "wikipedia-mcp"
+      ]
+    },
+    {
+      "logical_id": "MediumFunction",
+      "function_name": "mcp-bench-medium",
+      "route_prefix": "medium",
+      "memory_mb": 512,
+      "timeout_s": 900,
+      "servers": [
+        "bibliomantic-mcp-server",
+        "car-price-mcp-main",
+        "game-trends-mcp",
+        "metmuseum-mcp",
+        "mcp-server-nationalparks",
+        "openapi-mcp-server",
+        "weather_mcp",
+        "mcp-osint-server",
+        "context7",
+        "steam-mcp"
+      ]
+    },
+    {
+      "logical_id": "HeavyFunction",
+      "function_name": "mcp-bench-heavy",
+      "route_prefix": "heavy",
+      "memory_mb": 1024,
+      "timeout_s": 900,
+      "servers": [
+        "biomcp",
+        "dexpaprika-mcp",
+        "mcp-google-map",
+        "nasa-mcp",
+        "mcp-nixos",
+        "paper-search-mcp",
+        "scientific_computation_mcp",
+        "medcalc",
+        "arxiv-mcp-server",
+        "huggingface-mcp-server"
+      ]
+    }
+  ]
+}

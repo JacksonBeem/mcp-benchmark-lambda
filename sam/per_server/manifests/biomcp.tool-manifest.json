@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/heavy.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "biomcp",
+  "sourceTier": "heavy",
+  "serverCount": 1,
+  "toolCount": 3,
+  "tools": [
+    {
+      "name": "biomcp__search_trial",
+      "description": "Tool search_trial from biomcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "biomcp/search_trial"
+      }
+    },
+    {
+      "name": "biomcp__search_trials",
+      "description": "Tool search_trials from biomcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "biomcp/search_trials"
+      }
+    },
+    {
+      "name": "biomcp__get_trial",
+      "description": "Tool get_trial from biomcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "biomcp/get_trial"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "biomcp": [
+      "search_trial",
+      "search_trials",
+      "get_trial"
+    ]
+  }
+}

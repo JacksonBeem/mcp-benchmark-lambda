@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "mcp-hn",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 4,
+  "tools": [
+    {
+      "name": "mcp-hn__get_stories",
+      "description": "Tool get_stories from mcp-hn",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-hn/get_stories"
+      }
+    },
+    {
+      "name": "mcp-hn__get_user_info",
+      "description": "Tool get_user_info from mcp-hn",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-hn/get_user_info"
+      }
+    },
+    {
+      "name": "mcp-hn__search_stories",
+      "description": "Tool search_stories from mcp-hn",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-hn/search_stories"
+      }
+    },
+    {
+      "name": "mcp-hn__get_story_info",
+      "description": "Tool get_story_info from mcp-hn",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-hn/get_story_info"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "mcp-hn": [
+      "get_stories",
+      "get_user_info",
+      "search_stories",
+      "get_story_info"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "fruityvice-mcp",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 1,
+  "tools": [
+    {
+      "name": "fruityvice-mcp__get_fruit_nutrition",
+      "description": "Tool get_fruit_nutrition from fruityvice-mcp",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "fruityvice-mcp/get_fruit_nutrition"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "fruityvice-mcp": [
+      "get_fruit_nutrition"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/heavy.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "mcp-nixos",
+  "sourceTier": "heavy",
+  "serverCount": 1,
+  "toolCount": 2,
+  "tools": [
+    {
+      "name": "mcp-nixos__nix",
+      "description": "Tool nix from mcp-nixos",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-nixos/nix"
+      }
+    },
+    {
+      "name": "mcp-nixos__nix_versions",
+      "description": "Tool nix_versions from mcp-nixos",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "mcp-nixos/nix_versions"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "mcp-nixos": [
+      "nix",
+      "nix_versions"
+    ]
+  }
+}

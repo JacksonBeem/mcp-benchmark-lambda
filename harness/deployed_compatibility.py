@@ -5,13 +5,13 @@ import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-import re
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 from harness.client import McpHttpClient
 from harness.compatibility_audit import RegistryDocument, ServerRegistryEntry, _load_registry_document
+from harness.deployment_config import load_deployment_config
 
 
 class DeployedToolDefinition(BaseModel):
@@ -22,6 +22,12 @@ class DeployedToolDefinition(BaseModel):
 
 class TierTransportStatus(BaseModel):
     tier: str
+    logical_id: str | None = None
+    function_name: str | None = None
+    route_prefix: str | None = None
+    deployment_mode: str | None = None
+    source_tier: str | None = None
+    server_slug: str | None = None
     head_status: int | None = None
     initialize_status: int | None = None
     initialized_notification_status: int | None = None
@@ -51,6 +57,7 @@ class DeployedCompatibilityResult(BaseModel):
 
 class DeployedCompatibilityReport(BaseModel):
     generated_at: str
+    deployment_mode: str | None = None
     registry_path: str
     template_path: str
     endpoint_url: str
@@ -61,38 +68,7 @@ class DeployedCompatibilityReport(BaseModel):
 
 
 def parse_template_assignments(template_path: Path) -> dict[str, str]:
-    content = template_path.read_text(encoding="utf-8")
-    assignments: dict[str, str] = {}
-    function_name: str | None = None
-    function_to_tier = {
-        "LightFunction": "light",
-        "MediumFunction": "medium",
-        "HeavyFunction": "heavy",
-    }
-    function_pattern = re.compile(r"^  ([A-Za-z0-9]+Function):\s*$")
-    mcp_pattern = re.compile(r'^\s*MCP_SERVERS:\s*"([^"]*)"\s*$')
-
-    for raw_line in content.splitlines():
-        function_match = function_pattern.match(raw_line)
-        if function_match:
-            function_name = function_match.group(1)
-            continue
-
-        mcp_match = mcp_pattern.match(raw_line)
-        if not mcp_match or function_name not in function_to_tier:
-            continue
-
-        tier = function_to_tier[function_name]
-        for spec in mcp_match.group(1).split(","):
-            part = spec.strip()
-            if not part:
-                continue
-            server_name = part.split(":", 1)[0].strip()
-            if server_name:
-                assignments[server_name] = tier
-        function_name = None
-
-    return assignments
+    return load_deployment_config(template_path).server_route_assignments()
 
 
 def _extract_tools(raw_result: dict[str, Any]) -> list[DeployedToolDefinition]:
@@ -175,30 +151,43 @@ async def run_deployed_compatibility_audit(
     output_path: Path,
 ) -> DeployedCompatibilityReport:
     registry: RegistryDocument = _load_registry_document(registry_path)
-    template_assignments = parse_template_assignments(template_path)
+    deployment = load_deployment_config(template_path)
+    template_assignments = deployment.server_route_assignments()
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     client = McpHttpClient(endpoint_url)
     try:
-        tier_tools: dict[str, list[DeployedToolDefinition]] = {}
+        route_tools: dict[str, list[DeployedToolDefinition]] = {}
         tier_status_map: dict[str, TierTransportStatus] = {}
 
-        for tier in ("light", "medium", "heavy"):
-            status = TierTransportStatus(tier=tier)
+        for fn in deployment.route_functions():
+            if not fn.route_prefix:
+                continue
+            route_prefix = fn.route_prefix
+            display_group = route_prefix or "root"
+            status = TierTransportStatus(
+                tier=fn.source_tier or display_group,
+                logical_id=fn.logical_id,
+                function_name=fn.function_name,
+                route_prefix=fn.route_prefix,
+                deployment_mode=fn.deployment_mode or deployment.deployment_mode,
+                source_tier=fn.source_tier,
+                server_slug=fn.server_slug,
+            )
 
-            head_result = await client.mcp_head(tier)
+            head_result = await client.mcp_head(route_prefix)
             status.head_status = int(head_result["status"])
             if head_result.get("error"):
                 status.error = str(head_result["error"])
 
-            init_result = await client.mcp_request(tier, "initialize", params={}, rpc_id=1)
+            init_result = await client.mcp_request(route_prefix, "initialize", params={}, rpc_id=1)
             status.initialize_status = int(init_result["status"])
             session_id = init_result.get("session_id")
             if isinstance(session_id, str) and session_id:
                 status.session_id = session_id
 
             notify_result = await client.mcp_request(
-                tier,
+                route_prefix,
                 "notifications/initialized",
                 params={},
                 rpc_id=None,
@@ -211,7 +200,7 @@ async def run_deployed_compatibility_audit(
                     status.session_id = notify_session
 
             list_result = await client.mcp_request(
-                tier,
+                route_prefix,
                 "tools/list",
                 params={},
                 rpc_id=2,
@@ -232,27 +221,27 @@ async def run_deployed_compatibility_audit(
                 elif list_result.get("error"):
                     status.error = str(list_result["error"])
 
-            tier_tools[tier] = tools
-            tier_status_map[tier] = status
+            route_tools[route_prefix] = tools
+            tier_status_map[route_prefix] = status
 
         results: list[DeployedCompatibilityResult] = []
         for entry in registry.servers:
-            tier = template_assignments.get(entry.slug)
-            if tier is None:
+            route_prefix = template_assignments.get(entry.slug)
+            if route_prefix is None:
                 results.append(
                     DeployedCompatibilityResult(
                         id=entry.id,
                         slug=entry.slug,
                         display_name=entry.display_name,
                         status="not_deployed",
-                        error="Server not assigned in sam/poc/template.yaml",
+                        error=f"Server not assigned in {template_path}",
                         notes=entry.notes,
                     )
                 )
                 continue
 
-            transport_status = tier_status_map[tier]
-            tools = tier_tools[tier]
+            transport_status = tier_status_map[route_prefix]
+            tools = route_tools[route_prefix]
             server_tools = [
                 tool
                 for tool in tools
@@ -266,7 +255,7 @@ async def run_deployed_compatibility_audit(
                         id=entry.id,
                         slug=entry.slug,
                         display_name=entry.display_name,
-                        tier=tier,
+                        tier=transport_status.tier,
                         listed=False,
                         status="tier_list_failed",
                         error=transport_status.error or "tools/list failed for tier",
@@ -283,7 +272,7 @@ async def run_deployed_compatibility_audit(
                         id=entry.id,
                         slug=entry.slug,
                         display_name=entry.display_name,
-                        tier=tier,
+                        tier=transport_status.tier,
                         listed=bool(server_tools),
                         listed_tools=listed_names,
                         status="listed_no_probe_tool" if server_tools else "not_listed",
@@ -298,7 +287,7 @@ async def run_deployed_compatibility_audit(
                 continue
 
             call_result = await client.mcp_request(
-                tier,
+                route_prefix,
                 "tools/call",
                 params={"name": probe_tool.name, "arguments": payload},
                 rpc_id=3,
@@ -328,7 +317,7 @@ async def run_deployed_compatibility_audit(
                     id=entry.id,
                     slug=entry.slug,
                     display_name=entry.display_name,
-                    tier=tier,
+                    tier=transport_status.tier,
                     listed=bool(server_tools),
                     listed_tools=listed_names,
                     probe_tool=probe_tool.name,
@@ -346,12 +335,13 @@ async def run_deployed_compatibility_audit(
         counts = Counter(item.status for item in results)
         report = DeployedCompatibilityReport(
             generated_at=datetime.now(timezone.utc).isoformat(),
+            deployment_mode=deployment.deployment_mode,
             registry_path=str(registry_path),
             template_path=str(template_path),
             endpoint_url=endpoint_url,
             total_servers=len(results),
             status_counts=dict(sorted(counts.items(), key=lambda kv: kv[0])),
-            tier_transport=[tier_status_map[tier] for tier in ("light", "medium", "heavy")],
+            tier_transport=[tier_status_map[fn.route_prefix] for fn in deployment.route_functions() if fn.route_prefix],
             results=results,
         )
         output_path.write_text(report.model_dump_json(indent=2), encoding="utf-8")

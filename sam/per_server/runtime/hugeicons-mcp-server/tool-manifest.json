@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-03-26T15:25:34.990843+00:00",
+  "source": "sam/poc/manifests/light.tool-manifest.json",
+  "profile": "sam/profiles/per_server.json",
+  "server": "hugeicons-mcp-server",
+  "sourceTier": "light",
+  "serverCount": 1,
+  "toolCount": 5,
+  "tools": [
+    {
+      "name": "hugeicons-mcp-server__list_icons",
+      "description": "Tool list_icons from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/list_icons"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__search_icons",
+      "description": "Tool search_icons from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/search_icons"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__get_platform_usage",
+      "description": "Tool get_platform_usage from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/get_platform_usage"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__get_icon_glyphs",
+      "description": "Tool get_icon_glyphs from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/get_icon_glyphs"
+      }
+    },
+    {
+      "name": "hugeicons-mcp-server__get_icon_glyph_by_style",
+      "description": "Tool get_icon_glyph_by_style from hugeicons-mcp-server",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "annotations": {
+        "legacy_name": "hugeicons-mcp-server/get_icon_glyph_by_style"
+      }
+    }
+  ],
+  "toolsByServer": {
+    "hugeicons-mcp-server": [
+      "list_icons",
+      "search_icons",
+      "get_platform_usage",
+      "get_icon_glyphs",
+      "get_icon_glyph_by_style"
+    ]
+  }
+}

@@ -1,0 +1,1042 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: MCP Benchmark - one Lambda per deployed server
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Architectures: [x86_64]
+    Timeout: 900
+    Handler: wrapper/dist/lambda-handler.handler
+
+Parameters:
+  ColdStartNonce:
+    Type: String
+    Default: "initial"
+    Description: Change this value to force cold starts on all Lambdas
+  GoogleMapsApiKeyParam:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional value for GOOGLE_MAPS_API_KEY
+  NasaApiKeyParam:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional value for NASA_API_KEY
+  NpsApiKeyParam:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional value for NPS_API_KEY
+  SteamApiKeyParam:
+    Type: String
+    Default: ""
+    NoEcho: true
+    Description: Optional value for STEAM_API_KEY
+
+Resources:
+  McpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: prod
+
+  FruityviceMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-fruityvice-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/fruityvice-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "fruityvice-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "fruityvice-mcp:node servers/fruityvice-mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/fruityvice-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/fruityvice-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/fruityvice-mcp/health"
+            Method: GET
+
+  MathMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-math-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/math-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "math-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "math-mcp:node servers/math-mcp/build/index.js"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/math-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/math-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/math-mcp/health"
+            Method: GET
+
+  CallForPapersMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-call-for-papers-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/call-for-papers-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "call-for-papers-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "call-for-papers-mcp:node servers/call-for-papers-mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/call-for-papers-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/call-for-papers-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/call-for-papers-mcp/health"
+            Method: GET
+
+  McpHnFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-mcp-hn"
+      MemorySize: 512
+      CodeUri: "runtime/mcp-hn"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "mcp-hn"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "mcp-hn:node servers/mcp-hn/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-hn/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-hn/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-hn/health"
+            Method: GET
+
+  HugeiconsMcpServerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-hugeicons-mcp-server"
+      MemorySize: 512
+      CodeUri: "runtime/hugeicons-mcp-server"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "hugeicons-mcp-server"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "hugeicons-mcp-server:node servers/hugeicons-mcp-server/build/index.js"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/hugeicons-mcp-server/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/hugeicons-mcp-server/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/hugeicons-mcp-server/health"
+            Method: GET
+
+  MovieRecommenderMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-movie-recommender-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/movie-recommender-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "movie-recommender-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "movie-recommender-mcp:node servers/movie-recommender-mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/movie-recommender-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/movie-recommender-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/movie-recommender-mcp/health"
+            Method: GET
+
+  TimeMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-time-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/time-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "time-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "time-mcp:node servers/time-mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/time-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/time-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/time-mcp/health"
+            Method: GET
+
+  UnitConverterMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-unit-converter-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/unit-converter-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "unit-converter-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "unit-converter-mcp:node servers/unit-converter-mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/unit-converter-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/unit-converter-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/unit-converter-mcp/health"
+            Method: GET
+
+  OkxMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-okx-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/okx-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "okx-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "okx-mcp:node servers/okx-mcp/build/index.js"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/okx-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/okx-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/okx-mcp/health"
+            Method: GET
+
+  WikipediaMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-wikipedia-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/wikipedia-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "light"
+          SERVER_SLUG: "wikipedia-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "wikipedia-mcp:node servers/wikipedia-mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/wikipedia-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/wikipedia-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/wikipedia-mcp/health"
+            Method: GET
+
+  BibliomanticMcpServerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-bibliomantic-mcp-server"
+      MemorySize: 512
+      CodeUri: "runtime/bibliomantic-mcp-server"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "bibliomantic-mcp-server"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "bibliomantic-mcp-server:node servers/bibliomantic-mcp-server/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/bibliomantic-mcp-server/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/bibliomantic-mcp-server/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/bibliomantic-mcp-server/health"
+            Method: GET
+
+  CarPriceMcpMainFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-car-price-mcp-main"
+      MemorySize: 512
+      CodeUri: "runtime/car-price-mcp-main"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "car-price-mcp-main"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "car-price-mcp-main:node servers/car-price-mcp-main/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/car-price-mcp-main/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/car-price-mcp-main/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/car-price-mcp-main/health"
+            Method: GET
+
+  GameTrendsMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-game-trends-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/game-trends-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "game-trends-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "game-trends-mcp:node servers/game-trends-mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/game-trends-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/game-trends-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/game-trends-mcp/health"
+            Method: GET
+
+  MetmuseumMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-metmuseum-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/metmuseum-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "metmuseum-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "metmuseum-mcp:node servers/metmuseum-mcp/dist/index.js"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/metmuseum-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/metmuseum-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/metmuseum-mcp/health"
+            Method: GET
+
+  McpServerNationalparksFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-mcp-server-nationalparks"
+      MemorySize: 512
+      CodeUri: "runtime/mcp-server-nationalparks"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "mcp-server-nationalparks"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "mcp-server-nationalparks:node servers/mcp-server-nationalparks/build/index.js"
+          NPS_API_KEY: !Ref NpsApiKeyParam
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-server-nationalparks/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-server-nationalparks/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-server-nationalparks/health"
+            Method: GET
+
+  OpenapiMcpServerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-openapi-mcp-server"
+      MemorySize: 512
+      CodeUri: "runtime/openapi-mcp-server"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "openapi-mcp-server"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "openapi-mcp-server:node servers/openapi-mcp-server/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/openapi-mcp-server/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/openapi-mcp-server/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/openapi-mcp-server/health"
+            Method: GET
+
+  WeatherMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-weather-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/weather_mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "weather_mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "weather_mcp:node servers/weather_mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/weather_mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/weather_mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/weather_mcp/health"
+            Method: GET
+
+  McpOsintServerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-mcp-osint-server"
+      MemorySize: 512
+      CodeUri: "runtime/mcp-osint-server"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "mcp-osint-server"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "mcp-osint-server:node servers/mcp-osint-server/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-osint-server/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-osint-server/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-osint-server/health"
+            Method: GET
+
+  Context7Function:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-context7"
+      MemorySize: 512
+      CodeUri: "runtime/context7"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "context7"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "context7:node servers/context7/dist/index.js"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/context7/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/context7/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/context7/health"
+            Method: GET
+
+  SteamMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-steam-mcp"
+      MemorySize: 512
+      CodeUri: "runtime/steam-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "medium"
+          SERVER_SLUG: "steam-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "steam-mcp:node servers/steam-mcp/build/index.js"
+          STEAM_API_KEY: !Ref SteamApiKeyParam
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/steam-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/steam-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/steam-mcp/health"
+            Method: GET
+
+  BiomcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-biomcp"
+      MemorySize: 1024
+      CodeUri: "runtime/biomcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "biomcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "biomcp:node servers/biomcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/biomcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/biomcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/biomcp/health"
+            Method: GET
+
+  DexpaprikaMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-dexpaprika-mcp"
+      MemorySize: 1024
+      CodeUri: "runtime/dexpaprika-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "dexpaprika-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "dexpaprika-mcp:node servers/dexpaprika-mcp/dist/index.js"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/dexpaprika-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/dexpaprika-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/dexpaprika-mcp/health"
+            Method: GET
+
+  McpGoogleMapFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-mcp-google-map"
+      MemorySize: 1024
+      CodeUri: "runtime/mcp-google-map"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "mcp-google-map"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "mcp-google-map:node servers/mcp-google-map/dist/cli.js --stdio"
+          GOOGLE_MAPS_API_KEY: !Ref GoogleMapsApiKeyParam
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-google-map/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-google-map/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-google-map/health"
+            Method: GET
+
+  NasaMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-nasa-mcp"
+      MemorySize: 1024
+      CodeUri: "runtime/nasa-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "nasa-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "nasa-mcp:node servers/nasa-mcp/stdio-adapter.mjs"
+          NASA_API_KEY: !Ref NasaApiKeyParam
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/nasa-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/nasa-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/nasa-mcp/health"
+            Method: GET
+
+  McpNixosFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-mcp-nixos"
+      MemorySize: 1024
+      CodeUri: "runtime/mcp-nixos"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "mcp-nixos"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "mcp-nixos:node servers/mcp-nixos/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-nixos/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-nixos/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/mcp-nixos/health"
+            Method: GET
+
+  PaperSearchMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-paper-search-mcp"
+      MemorySize: 1024
+      CodeUri: "runtime/paper-search-mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "paper-search-mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "paper-search-mcp:node servers/paper-search-mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/paper-search-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/paper-search-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/paper-search-mcp/health"
+            Method: GET
+
+  ScientificComputationMcpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-scientific-computation-mcp"
+      MemorySize: 1024
+      CodeUri: "runtime/scientific_computation_mcp"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "scientific_computation_mcp"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "scientific_computation_mcp:node servers/scientific_computation_mcp/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/scientific-computation-mcp/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/scientific-computation-mcp/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/scientific-computation-mcp/health"
+            Method: GET
+
+  MedcalcFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-medcalc"
+      MemorySize: 1024
+      CodeUri: "runtime/medcalc"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "medcalc"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "medcalc:node servers/medcalc/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/medcalc/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/medcalc/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/medcalc/health"
+            Method: GET
+
+  ArxivMcpServerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-arxiv-mcp-server"
+      MemorySize: 1024
+      CodeUri: "runtime/arxiv-mcp-server"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "arxiv-mcp-server"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "arxiv-mcp-server:node servers/arxiv-mcp-server/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/arxiv-mcp-server/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/arxiv-mcp-server/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/arxiv-mcp-server/health"
+            Method: GET
+
+  HuggingfaceMcpServerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: "mcp-bench-huggingface-mcp-server"
+      MemorySize: 1024
+      CodeUri: "runtime/huggingface-mcp-server"
+      Environment:
+        Variables:
+          DEPLOYMENT_MODE: "per_server"
+          TIER: "heavy"
+          SERVER_SLUG: "huggingface-mcp-server"
+          COLD_START_NONCE: !Ref ColdStartNonce
+          MCP_SERVERS: "huggingface-mcp-server:node servers/huggingface-mcp-server/stdio-adapter.mjs"
+      Events:
+        McpTransport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/huggingface-mcp-server/mcp"
+            Method: POST
+        McpTransportHead:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/huggingface-mcp-server/mcp"
+            Method: HEAD
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref McpApi
+            Path: "/huggingface-mcp-server/health"
+            Method: GET
+
+Outputs:
+  ApiEndpoint:
+    Value: !Sub "https://${McpApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  FunctionCount:
+    Value: "30"

@@ -59,12 +59,18 @@ def _infer_report_config_label(report: dict[str, Any]) -> str:
         return "per_server"
     if deployment_mode == "tiered":
         return "tiered"
+    if deployment_mode in {"ec2_shared", "ec2_tiered", "ec2_both"}:
+        return deployment_mode
 
     template_path = str(report.get("template_path") or "").replace("/", "\\").lower()
     if template_path.endswith(r"sam\per_server\template.generated.yaml"):
         return "per_server"
     if template_path.endswith(r"sam\poc\template.yaml"):
         return "tiered"
+    if "ec2_template" in template_path and "shared" in template_path:
+        return "ec2_shared"
+    if "ec2_template" in template_path and "tiered" in template_path:
+        return "ec2_tiered"
     return deployment_mode or "custom"
 
 

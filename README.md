@@ -228,6 +228,37 @@ Provision EC2 benchmark target:
 python sam/ec2/provision.py --config-name G_micro --repo-url <repo-url> --key-name <keypair> --harness-ip <your-ip> --server-profile all
 ```
 
+Provision EC2 MCP benchmark target with both a shared 30-server route and Lambda-mirrored tiered routes:
+
+```bash
+python sam/ec2/provision.py --config-name G_micro --repo-url <repo-url> --key-name <keypair> --harness-ip <your-ip> --server-profile all --transport mcp --layout both
+```
+
+Verify the EC2 MCP routes after provision:
+
+```bash
+python orchestrator/ec2_mcp_health.py --endpoint http://<ec2-ip>:3000 --layout both
+```
+
+Generate local EC2 MCP route configs and a synthetic harness template without provisioning:
+
+```bash
+python servers/registry_tools.py ec2-config --profile all --layout shared --output results/ec2_route_config_all_shared.json --template-output results/ec2_template_all_shared.yaml
+python servers/registry_tools.py ec2-config --profile all --layout tiered --output results/ec2_route_config_all_tiered.json --template-output results/ec2_template_all_tiered.yaml
+```
+
+Run the current deployed evaluation harness against the EC2 shared MCP endpoint:
+
+```bash
+python -m harness.cli deployed-eval --endpoint http://<ec2-ip>:3000 --registry servers/registry.yaml --template results/ec2_template_all_shared.yaml --mode auto --output results/deployed_chain_report_ec2_shared.json
+```
+
+Run the current deployed evaluation harness against the EC2 tiered MCP endpoints:
+
+```bash
+python -m harness.cli deployed-eval --endpoint http://<ec2-ip>:3000 --registry servers/registry.yaml --template results/ec2_template_all_tiered.yaml --mode auto --output results/deployed_chain_report_ec2_tiered.json
+```
+
 Run deployment health checks:
 
 ```bash

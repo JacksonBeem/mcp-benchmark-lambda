@@ -192,6 +192,20 @@ def parse_template_assignments(template_path: Path) -> dict[str, list[str]]:
     return assignments
 
 
+def load_template_tier_assignments(template_path: Path) -> dict[str, str]:
+    assignments = parse_template_assignments(template_path)
+    slug_to_tier: dict[str, str] = {}
+    function_to_tier = {
+        "LightFunction": "light",
+        "MediumFunction": "medium",
+        "HeavyFunction": "heavy",
+    }
+    for function_name, tier_name in function_to_tier.items():
+        for slug in assignments.get(function_name, []):
+            slug_to_tier[slug] = tier_name
+    return slug_to_tier
+
+
 def build_manifest(
     servers: list[RegistryServer],
     template_path: Path,
@@ -305,6 +319,108 @@ def _command_from_entry(entry: dict[str, Any]) -> str | None:
         if command:
             return command
     return None
+
+
+def command_for_server(server: RegistryServer) -> str | None:
+    if server.slug in LAMBDA_COMMAND_OVERRIDES:
+        return LAMBDA_COMMAND_OVERRIDES[server.slug]
+    for command in server.start_commands:
+        normalized = str(command).strip()
+        if normalized:
+            return normalized
+    return None
+
+
+def build_ec2_route_configs(
+    servers: list[RegistryServer],
+    profile: str,
+    layout: str,
+    template_path: Path | None = None,
+) -> dict[str, list[dict[str, str]]]:
+    selected = select_servers(servers, profile=profile)
+    routes: dict[str, list[dict[str, str]]] = {}
+    template_tiers = load_template_tier_assignments(template_path) if template_path is not None else {}
+
+    if layout in {"shared", "both"}:
+        routes["shared"] = []
+    if layout in {"tiered", "both"}:
+        routes["light"] = []
+        routes["medium"] = []
+        routes["heavy"] = []
+
+    for server in selected:
+        command = command_for_server(server)
+        if not command:
+            continue
+        payload = {"name": server.slug, "command": command}
+        if layout in {"shared", "both"}:
+            routes["shared"].append(payload)
+        if layout in {"tiered", "both"}:
+            route_tier = template_tiers.get(server.slug)
+            if route_tier is None:
+                route_tier = LAMBDA_TIER_OVERRIDES.get(server.slug, suggested_tier(server))
+            routes[route_tier].append(payload)
+
+    for route_name in list(routes.keys()):
+        routes[route_name] = sorted(routes[route_name], key=lambda item: item["name"])
+
+    return routes
+
+
+def build_ec2_template(
+    servers: list[RegistryServer],
+    profile: str,
+    layout: str,
+    template_path: Path | None = None,
+) -> str:
+    route_configs = build_ec2_route_configs(servers, profile=profile, layout=layout, template_path=template_path)
+    deployment_mode = f"ec2_{layout}"
+    lines = [
+        'AWSTemplateFormatVersion: "2010-09-09"',
+        "Transform: AWS::Serverless-2016-10-31",
+        f"Description: Synthetic deployment config for EC2 {layout} MCP evaluation",
+        "",
+        "Globals:",
+        "  Function:",
+        "    Timeout: 900",
+        "",
+        "Resources:",
+    ]
+
+    for route_name, route_servers in route_configs.items():
+        logical_name = "Ec2SharedFunction" if route_name == "shared" else f"Ec2{route_name.capitalize()}Function"
+        route_path = "/mcp" if route_name == "shared" else f"/{route_name}/mcp"
+        health_path = "/health" if route_name == "shared" else f"/{route_name}/health"
+        server_env = ",".join(f'{item["name"]}:{item["command"]}' for item in route_servers)
+        source_tier = "ec2" if route_name == "shared" else route_name
+        lines.extend(
+            [
+                f"  {logical_name}:",
+                "    Type: AWS::Serverless::Function",
+                "    Properties:",
+                f'      FunctionName: "ec2-{route_name}-mcp"',
+                "      MemorySize: 1024",
+                "      Timeout: 900",
+                "      Environment:",
+                "        Variables:",
+                f'          DEPLOYMENT_MODE: "{deployment_mode}"',
+                f'          TIER: "{source_tier}"',
+                f'          MCP_SERVERS: "{server_env}"',
+                "      Events:",
+                "        Mcp:",
+                "          Type: HttpApi",
+                "          Properties:",
+                f"            Path: {route_path}",
+                "            Method: POST",
+                "        Health:",
+                "          Type: HttpApi",
+                "          Properties:",
+                f"            Path: {health_path}",
+                "            Method: GET",
+            ]
+        )
+
+    return "\n".join(lines) + "\n"
 
 
 def cmd_lambda_env(args: argparse.Namespace) -> int:
@@ -431,6 +547,39 @@ def cmd_apply_template_env(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_ec2_config(args: argparse.Namespace) -> int:
+    registry = load_registry(args.registry)
+    route_configs = build_ec2_route_configs(
+        registry,
+        profile=args.profile,
+        layout=args.layout,
+        template_path=args.template,
+    )
+    payload = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "profile": args.profile,
+        "layout": args.layout,
+        "route_configs": route_configs,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"Wrote EC2 route config: {args.output}")
+    for route_name, route_servers in route_configs.items():
+        print(f"  {route_name}: {len(route_servers)} servers")
+
+    if args.template_output is not None:
+        template_text = build_ec2_template(
+            registry,
+            profile=args.profile,
+            layout=args.layout,
+            template_path=args.template,
+        )
+        args.template_output.parent.mkdir(parents=True, exist_ok=True)
+        args.template_output.write_text(template_text, encoding="utf-8")
+        print(f"Wrote synthetic EC2 template: {args.template_output}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Registry utilities for MCP server orchestration.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -500,6 +649,32 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path(__file__).resolve().parents[1] / "sam" / "poc" / "template.yaml",
     )
     apply_env.set_defaults(func=cmd_apply_template_env)
+
+    ec2_config = sub.add_parser(
+        "ec2-config",
+        help="Generate shared and/or tiered EC2 MCP route configs from the registry.",
+    )
+    ec2_config.add_argument("--registry", type=Path, default=Path(__file__).with_name("registry.yaml"))
+    ec2_config.add_argument("--profile", choices=("poc", "all"), default="all")
+    ec2_config.add_argument("--layout", choices=("shared", "tiered", "both"), default="both")
+    ec2_config.add_argument(
+        "--template",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "sam" / "poc" / "template.yaml",
+        help="Template used to mirror Light/Medium/Heavy assignments when generating tiered routes.",
+    )
+    ec2_config.add_argument(
+        "--output",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "results" / "ec2_route_config_all.json",
+    )
+    ec2_config.add_argument(
+        "--template-output",
+        type=Path,
+        default=None,
+        help="Optional synthetic deployment template for harness evaluation.",
+    )
+    ec2_config.set_defaults(func=cmd_ec2_config)
 
     return parser
 
